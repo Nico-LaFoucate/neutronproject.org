@@ -30,7 +30,7 @@ You'll want these in place first:
 Then open the file you downloaded, `Collider-x86_64.AppImage`, from the Downloads folder in your file manager. On GNOME, Cinnamon and COSMIC, clicking it in your browser's download list won't start it.
 
 - **KDE Plasma:** in Dolphin, double-click the file, then click **Launch** and **Continue**.
-- **GNOME (Ubuntu, Fedora Workstation):** in Files, right-click the file, choose **Properties** and turn on **Executable as Program**. Close the window, then double-click the file.
+- **GNOME (Ubuntu, Fedora Workstation):** in Files, right-click the file and choose **Properties**. On Ubuntu, the first item in that menu is **Open With Disk Image Mounter**; skip it. In the Properties window, scroll down and turn on **Executable as Program**. Close the window, then double-click the file.
 - **Cinnamon (Linux Mint):** in the file manager, right-click the file, choose **Properties**, open **Permissions** and tick **Allow executing file as program**. Close the window, then double-click the file.
 - **COSMIC (Pop!_OS):** in COSMIC Files, double-click the file and click **Set and launch**.
 
