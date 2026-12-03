@@ -129,12 +129,14 @@ def markdown(text):
 VERIFIED = SRC / "data" / "verified.json"
 APP_NAMES = {"PHSP": "Photoshop", "PPRO": "Premiere Pro", "AEFT": "After Effects", "ILST": "Illustrator",
              "LTRM": "Lightroom Classic", "AME": "Media Encoder", "FLPR": "Animate", "AUDT": "Audition",
-             "IDSN": "InDesign"}
+             "IDSN": "InDesign", "KBRG": "Bridge", "AICY": "InCopy"}
 # The yearly name of each app's major version (Adobe's own naming); apps not here show the version only.
 APP_YEARS = {("PHSP", "27"): 2026, ("PHSP", "26"): 2025, ("PPRO", "26"): 2026, ("PPRO", "25"): 2025,
              ("AEFT", "26"): 2026, ("AEFT", "25"): 2025, ("ILST", "30"): 2026, ("ILST", "29"): 2025,
              ("AME", "26"): 2026, ("AME", "25"): 2025, ("FLPR", "24"): 2024, ("AUDT", "26"): 2026,
-             ("IDSN", "21"): 2026}
+             ("IDSN", "21"): 2026, ("PHSP", "28"): 2027, ("PPRO", "27"): 2027, ("AEFT", "27"): 2027,
+             ("ILST", "31"): 2027, ("AME", "27"): 2027, ("FLPR", "27"): 2027, ("AUDT", "27"): 2027,
+             ("IDSN", "22"): 2027, ("KBRG", "17"): 2027, ("AICY", "22"): 2027}
 
 
 def _when(iso):

@@ -24,6 +24,7 @@
   <url><loc>https://neutronproject.org/wiki/neutron/architecture/where-fixes-live/</loc></url>
   <url><loc>https://neutronproject.org/wiki/neutron/features/</loc></url>
   <url><loc>https://neutronproject.org/wiki/neutron/features/plugins/</loc></url>
+  <url><loc>https://neutronproject.org/wiki/neutron/features/programs/</loc></url>
   <url><loc>https://neutronproject.org/wiki/neutron/fixes/</loc></url>
   <url><loc>https://neutronproject.org/wiki/neutron/fixes/notable-fixes/</loc></url>
   <url><loc>https://neutronproject.org/wiki/neutron/fixes/edit-in-lag/</loc></url>
@@ -35,6 +36,8 @@
   <url><loc>https://neutronproject.org/wiki/collider/</loc></url>
   <url><loc>https://neutronproject.org/wiki/collider/overview/</loc></url>
   <url><loc>https://neutronproject.org/wiki/collider/overview/what-it-is/</loc></url>
+  <url><loc>https://neutronproject.org/wiki/collider/features/</loc></url>
+  <url><loc>https://neutronproject.org/wiki/collider/features/app-widgets/</loc></url>
   <url><loc>https://neutronproject.org/wiki/collider/setup/</loc></url>
   <url><loc>https://neutronproject.org/wiki/collider/setup/install/</loc></url>
   <url><loc>https://neutronproject.org/wiki/collider/issues/</loc></url>

@@ -10,7 +10,7 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 
 - [What is Neutron?](https://neutronproject.org/wiki/start/basics/what-is-neutron/): Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro on Linux. Its three pieces, in one minute.
 - [What Neutron does today](https://neutronproject.org/wiki/start/basics/what-neutron-does/): Run Adobe Photoshop, Premiere Pro, After Effects, Illustrator and Lightroom Classic on Linux: installed from Adobe, GPU acceleration, pen tablets and plugins.
-- [Tested Adobe builds](https://neutronproject.org/wiki/start/basics/tested-builds/): The Adobe app builds tested on Linux with Neutron, with dates: Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate.
+- [Tested Adobe builds](https://neutronproject.org/wiki/start/basics/tested-builds/): The Adobe app builds tested on Linux with Neutron, with dates: Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder, Animate, Audition, InDesign, Bridge and InCopy.
 - [Installing Collider](https://neutronproject.org/wiki/start/basics/install-collider/): Install Neutron on Linux and get Adobe Photoshop, Premiere Pro and the other Creative Cloud apps running: requirements and steps, end to end.
 - [Choosing a display scale](https://neutronproject.org/wiki/start/basics/display-scale/): Use a Windows scale step: 100, 125, 150, 175, 200, 225, 250 or 300%.
 - [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/): You clicked Launch — here’s what to expect, and how to get to real work.
@@ -26,6 +26,7 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 - [What Neutron does](https://neutronproject.org/wiki/neutron/overview/what-it-is/): The engine, and the one rule that holds it together.
 - [Where the fixes live](https://neutronproject.org/wiki/neutron/architecture/where-fixes-live/): Adobe's apps aren't broken: they run fine on Windows. Wherever they misbehave under Wine, the gap is on Wine's side, and that's where Neutron patches.
 - [Plugins and extensions](https://neutronproject.org/wiki/neutron/features/plugins/): Third-party panels and audio plugins, in daily use.
+- [Windows programs](https://neutronproject.org/wiki/neutron/features/programs/): Install other Windows programs, such as DaVinci Resolve, VEGAS Pro, Avid Pro Tools and AutoCAD, into your Adobe prefix on Linux with Neutron.
 - [Notable fixes](https://neutronproject.org/wiki/neutron/fixes/notable-fixes/): Problems you’d have seen on earlier builds, one line each.
 - [The ten-second menu](https://neutronproject.org/wiki/neutron/fixes/edit-in-lag/): Why Lightroom’s “Edit in Photoshop” hung — and how a quarter-second file read explains it.
 - [How runtimes are versioned](https://neutronproject.org/wiki/neutron/runtimes/versioned-runtimes/): Proton-style: the repo is the recipe, releases are prebuilt trees.
@@ -34,12 +35,13 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 ## Collider
 
 - [What Collider is](https://neutronproject.org/wiki/collider/overview/what-it-is/): The launcher, and why it deliberately knows nothing about fixes.
+- [Per-app widgets](https://neutronproject.org/wiki/collider/features/app-widgets/): A card for each installed app, and for the Windows programs beside them.
 - [Installing Collider](https://neutronproject.org/wiki/collider/setup/install/): Collider is installed by neutron setup.
 
 ## Mud Hut
 
 - [What Mud Hut is](https://neutronproject.org/wiki/mudhut/overview/what-it-is/): Installs Adobe apps without hand-building a prefix.
-- [Capabilities](https://neutronproject.org/wiki/mudhut/features/placeholder/): Three ways to get Adobe apps in.
+- [Capabilities](https://neutronproject.org/wiki/mudhut/features/placeholder/): Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop's language.
 - [Common install problems](https://neutronproject.org/wiki/mudhut/troubleshooting/placeholder/): When an install doesn’t go cleanly.
 
 ## Photoshop

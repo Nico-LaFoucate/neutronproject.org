@@ -84,24 +84,47 @@
 <h2>All apps</h2>
 <ul>
 <li><strong>At a display scale that isn't a Windows step, parts of the interface land slightly off.</strong> In Premiere Pro, the marked in/out range on the timeline ruler drifts to the right of the selection. Set your desktop to 100, 125, 150, 175, 200, 225, 250 or 300% (see <a class="ln" href="/wiki/start/basics/display-scale/">Choosing a display scale</a>). This comes from inside the app, not from Neutron.</li>
+<li><strong>With your panel at the top, a window or dialog that remembers its place can open one panel's height lower than you left it, once, the first time after the update.</strong> Move it and it reopens where you leave it. KDE Plasma only.</li>
+<li><strong>Color emoji are not drawn in program windows</strong> (Cavalry, for one).</li>
+<li><strong>On an X11 session, Neutron stays Experimental:</strong> the window fixes in beta 2 are made for Wayland.</li>
 </ul>
 <h2>Animate</h2>
 <ul>
 <li><strong>The home screen is sometimes blank.</strong> Start from File → New or File → Open. This is a bug that also happens on Windows.</li>
 <li><strong>File → New does nothing for about the first 15 seconds after launch.</strong> Wait, or try again after a moment. This comes from inside the app, not from Neutron.</li>
 </ul>
+<h2>InCopy</h2>
+<ul>
+<li><strong>InCopy can, rarely, open without drawing its page and then freeze when you switch back to it.</strong> Restarting InCopy fixes it.</li>
+</ul>
+<h2>InDesign</h2>
+<ul>
+<li><strong>InDesign's Home screen sometimes opens as an empty gray area</strong> and draws a little later.</li>
+</ul>
 <h2>Lightroom Classic</h2>
 <ul>
 <li><strong>The interface takes several seconds to paint in when the app starts.</strong> Wait for it to finish. This comes from inside the app, not from Neutron.</li>
+<li><strong>Lightroom Classic can flash a small window in the middle of the screen for a split second when it starts,</strong> before it opens at its saved place. KDE Plasma only.</li>
 </ul>
 <h2>Photoshop</h2>
 <ul>
 <li><strong>The Camera Raw Filter window can open with its title bar above the top of the screen, so it can't be moved.</strong> Camera Raw still works: OK and Cancel are at the bottom, and F switches it to full screen. To get the title bar back, <a class="ln" href="/wiki/start/help/report-a-problem/">report it</a> and we'll fix the saved window position for you.</li>
+<li><strong>Photoshop can crash at the Type tool now and then</strong> (Adobe Error Report). We saw it in 2 of about 100 lab runs and are still looking for the cause.</li>
+<li><strong>A click on the main window while the Image Size dialog is open brings the main window to the front.</strong> Windows keeps the dialog in front.</li>
+<li><strong>Liquify's round brush outline can move less smoothly than on Windows.</strong></li>
 </ul>
 <h2>Premiere Pro</h2>
 <ul>
 <li><strong>Fast wheel-scrubbing on the timeline feels a bit late and jumpy.</strong> No workaround yet.</li>
 <li><strong>In Premiere Pro 2026, a sequence's thumbnail in the Project panel can show "Media pending" after you close a project and open it again.</strong> Hover over the thumbnail and the frame appears.</li>
+</ul>
+<h2>Windows programs</h2>
+<ul>
+<li><strong>AutoCAD 2027: after typing in the command line, the first click on the close button is ignored.</strong> The second one works.</li>
+<li><strong>DaVinci Resolve on AMD GPUs can't render AV1 through AMD's encoder yet.</strong></li>
+<li><strong>VEGAS Pro can ask whether it should open .veg files.</strong></li>
+<li><strong>vMix: 4K recording with x264 on the FFMPEG page can fail on a computer with many CPU cores,</strong> because vMix runs that encoder as a 32-bit program. 4K ProRes and the MP4 page work.</li>
+<li><strong>WMV: vMix can't record in its WMV formats yet, and VEGAS Pro can't render to WMV</strong> (it says "the template is invalid"). Neutron doesn't have the Windows Media encoders yet.</li>
 </ul>
   </main>
 </div>

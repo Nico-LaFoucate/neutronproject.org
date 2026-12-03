@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Per-app widgets — Neutron Wiki</title>
-<meta name="description" content="A tinted tile for each installed app.">
+<meta name="description" content="A card for each installed app, and for the Windows programs beside them.">
 <link rel="canonical" href="https://neutronproject.org/wiki/collider/features/app-widgets/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Neutron">
 <meta property="og:title" content="Per-app widgets — Neutron Wiki">
-<meta property="og:description" content="A tinted tile for each installed app.">
+<meta property="og:description" content="A card for each installed app, and for the Windows programs beside them.">
 <meta property="og:url" content="https://neutronproject.org/wiki/collider/features/app-widgets/">
 <meta property="og:image" content="https://neutronproject.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wiki","item":"https://neutronproject.org/wiki/"},{"@type":"ListItem","position":2,"name":"Collider","item":"https://neutronproject.org/wiki/collider/"},{"@type":"ListItem","position":3,"name":"Features","item":"https://neutronproject.org/wiki/collider/features/"},{"@type":"ListItem","position":4,"name":"Per-app widgets","item":"https://neutronproject.org/wiki/collider/features/app-widgets/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wiki","item":"https://neutronproject.org/wiki/"},{"@type":"ListItem","position":2,"name":"Collider","item":"https://neutronproject.org/wiki/collider/"},{"@type":"ListItem","position":3,"name":"Features","item":"https://neutronproject.org/wiki/collider/features/"},{"@type":"ListItem","position":4,"name":"Per-app widgets","item":"https://neutronproject.org/wiki/collider/features/app-widgets/"}]},{"@type":"TechArticle","headline":"Per-app widgets","description":"A card for each installed app, and for the Windows programs beside them.","url":"https://neutronproject.org/wiki/collider/features/app-widgets/","inLanguage":"en-US","isPartOf":{"@id":"https://neutronproject.org/#website"},"about":{"@id":"https://neutronproject.org/#software"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -58,6 +58,8 @@
 <div class="snode"><a href="/wiki/neutron/">Neutron<span class="kind">Engine</span></a></div>
 <div class="snode active"><a href="/wiki/collider/">Collider<span class="kind">Launcher</span></a></div>
 <div class="cat"><a href="/wiki/collider/overview/">Overview</a></div>
+<div class="cat active"><a href="/wiki/collider/features/">Features</a></div>
+<div class="arts"><a class="active" aria-current="page" href="/wiki/collider/features/app-widgets/"><span class="dot feature"></span>Per-app widgets</a></div>
 <div class="cat"><a href="/wiki/collider/setup/">Setup</a></div>
 <div class="cat"><a href="/wiki/collider/issues/">Known Issues</a></div>
 <div class="snode"><a href="/wiki/mudhut/">Mud Hut<span class="kind">Installer</span></a></div>
@@ -77,10 +79,20 @@
   </aside>
   <main class="content" id="content">
 <nav class="crumb"><a href="/wiki/">Wiki</a> <span class="sep">/</span><a href="/wiki/collider/">Collider</a> <span class="sep">/</span><a href="/wiki/collider/features/">Features</a> <span class="sep">/</span><span>Per-app widgets</span></nav>
-<div><span class="badge b-stub">Being written</span></div>
+<div><span class="badge b-feature">Feature</span></div>
 <h1 class="title">Per-app widgets</h1>
-<p class="subtitle">A tinted tile for each installed app.</p>
-<div class="stub-note"><b>This page is being written.</b> The structure is in place; the content is on its way. If you have notes or hit something relevant here, that feedback shapes what gets written first.</div>
+<p class="subtitle">A card for each installed app, and for the Windows programs beside them.</p>
+<p>All apps shows a card for each Adobe app in your prefix. Beneath the Adobe apps, a <strong>Programs</strong> section holds the other Windows programs installed in the same prefix. Programs need Collider 0.1.20 and Neutron 1.0.0-beta.44 or newer.</p>
+<h2>Programs</h2>
+<ul>
+<li><strong>Install a program…</strong> runs the installer you pick in your Adobe prefix. When it finishes, Collider says the program is installed.</li>
+<li>Each program it installs gets a card with its icon, labeled "Windows program", with Launch, Running and Force quit like the Adobe apps.</li>
+<li>The Plugins panel points you to All apps > Programs for installing a whole program.</li>
+<li>With a Neutron older than 1.0.0-beta.44, Collider says so and asks you to update it in Preferences.</li>
+</ul>
+<p>The same install works from a terminal: see <a class="ln" href="/wiki/neutron/features/programs/">Windows programs</a>.</p>
+<h2>Microsoft .NET Framework 4.8</h2>
+<p>When a program in the prefix needs Microsoft .NET Framework 4.8 and the prefix doesn't have it, the Programs section says so: the program "needs Microsoft .NET Framework 4.8, which Windows has built in. Add it to this prefix: about 120 MB from Microsoft, a few minutes." Click <strong>Add .NET Framework 4.8</strong> beside it. When it's done, Collider says "Microsoft .NET Framework 4.8 is now in this prefix."</p>
   </main>
 </div>
 

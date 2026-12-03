@@ -17,7 +17,7 @@ Neutron has three parts: the `neutron` command line with its Wine runtime (the e
 - **Media Encoder** (Beta): Renders and displays correctly, and a full export completed and muxed properly end to end. Usable for real encoding work.
 - **Audition** (Likely): Tested on Creative Cloud 2026 (see the 2026 tab). Its fixes are in Neutron's Wine, so the 2025 build should run as well, but it hasn't been tried.
 - **InDesign** (Likely): Tested on Creative Cloud 2026 (see the 2026 tab). Its fixes are in Neutron's Wine, so the 2025 build should run as well, but it hasn't been tried.
-- **Lightroom CC** (Planned): Planned. Distinct from Lightroom Classic. You can try it early with an experimental, unsupported profile.
+- **Lightroom CC** (Beta): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
 - **Dynamic Link** (Beta): A full round trip between Premiere Pro and After Effects works, and either app can open the other from its Dynamic Link menu (runtime 11.10-118 or later). Comps update live across the link.
 
 ### Creative Cloud 2026
@@ -31,8 +31,40 @@ Neutron has three parts: the `neutron` command line with its Wine runtime (the e
 - **Media Encoder** (Beta): Installs and runs on this release.
 - **Audition** (Beta): Runs on this release: recording, playback and effects work, and its Learn panel renders.
 - **InDesign** (Beta): Runs on this release: new documents, typing and the Type → Font menu work.
-- **Lightroom CC** (Planned): Planned. Distinct from Lightroom Classic. You can try it early with an experimental, unsupported profile.
+- **Lightroom CC** (Beta): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
 - **Dynamic Link** (Beta): A full round trip between Premiere Pro and After Effects works on this release, and either app can open the other from its Dynamic Link menu — tested both ways (runtime 11.10-118 or later).
+
+### Creative Cloud 2027
+
+- **Photoshop** (Beta): Runs on this release the same as 2026. Its tip videos play with runtime 11.10-206 or later.
+- **Premiere Pro** (Beta): Runs on this release the same as 2026: projects, playback, Effect Controls and export.
+- **Lightroom Classic** (Beta): Lightroom Classic 16 runs the same as 15.6: Library, Develop, AI Denoise, export and Edit In.
+- **Illustrator** (Beta): Runs on this release the same as 2026.
+- **Animate** (Beta): Runs on this release the same as 2026: canvas, drawing, frames and playback.
+- **After Effects** (Beta): Runs on this release the same as 2026: compositions, preview and Render Queue export.
+- **Media Encoder** (Beta): Runs on this release the same as 2026: queue and export.
+- **Audition** (Beta): Playback with level meters, effects and multitrack sessions, the same as 2026.
+- **InDesign** (Beta): New documents, typing, the Type → Font menu and PDF export. On its first launch InDesign analyzes every installed font once, in the background, for about 10 to 15 minutes; it can be used meanwhile.
+- **Bridge** (Beta): Adobe's file browser, which brings Camera Raw with it. On Neutron's tested list. Camera Raw from Bridge runs at about 60 frames per second when you pan or drag a slider.
+- **InCopy** (Beta): InDesign's companion for editors. On Neutron's tested list.
+- **Lightroom CC** (Beta): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
+- **Acrobat** (Experimental): Acrobat's Protected Mode sandbox cannot run under Wine, and with it on Acrobat does not open, so Neutron turns Protected Mode off when it sets up the prefix and at each launch.
+- **Avid Media Composer** (Works): Starts and gets past every start-up step. Tested in our lab and on our own desktop.
+- **Avid Pro Tools** (Works): Audio devices work in exclusive mode, and files dragged in from your file manager import. Tested in our lab and on our own desktop.
+- **FL Studio 2026** (Works): Tested in our lab.
+- **VEGAS Pro 2027** (Works): It needs Microsoft .NET Framework 4.8, which Neutron adds on request. On NVIDIA, clips decode on the GPU and “Hardware Encoder: NVIDIA” renders on the GPU.
+- **Toon Boom Harmony 27.1** (Works): Moving it to another monitor lays it out for that monitor's scale.
+- **Toon Boom Storyboard Pro 27.1** (Works): Tested in our lab.
+- **AutoCAD 2027** (Works): Installs from Autodesk's web installer, and the Autodesk sign-in comes back from your browser.
+- **DaVinci Resolve 21.2** (Works): Editing, playback, and rendering to DNxHR, H.264 and H.265.
+- **Affinity** (Works): The UI and the canvas both draw, and the Welcome window stays in front of the main window.
+- **Cavalry** (Works): Its sign-in comes back from your browser.
+- **Ableton Live 12** (Works): Its sign-in comes back from your browser.
+- **vMix 29** (Works): Recording (MP4, AVI and the FFMPEG page) and GT Title Designer work.
+- **CapCut** (Works): On NVIDIA, it exports H.264 and H.265.
+- **Filmora** (Works): It keeps GPU acceleration on.
+- **VSDC** (Works): Tested in our lab.
+- **Topaz Photo** (Up to sign-in): Installs and opens; we tested it up to sign-in.
 
 ---
 
@@ -64,8 +96,10 @@ Neutron runs the Adobe Creative Cloud apps on Linux. You install them straight f
 
 ## The apps
 
-- **Premiere Pro, Photoshop, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate** run on Creative Cloud 2026 and 2025.
-- **Audition and InDesign** run on Creative Cloud 2026.
+- **Premiere Pro, Photoshop, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate** run on Creative Cloud 2027, 2026 and 2025.
+- **Audition and InDesign** run on Creative Cloud 2027 and 2026.
+- **Bridge and InCopy** run on Creative Cloud 2027, and **Lightroom**, the cloud app, runs too.
+- **Other Windows programs** run beside the Adobe apps, in the same prefix: DaVinci Resolve, VEGAS Pro, Avid Media Composer and Pro Tools, AutoCAD, FL Studio, Ableton Live and more. See [Windows programs](https://neutronproject.org/wiki/neutron/features/programs/).
 - **Dynamic Link** works both ways between Premiere Pro and After Effects.
 - Premiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder have been used for paid client work.
 
@@ -112,25 +146,47 @@ https://neutronproject.org/wiki/start/basics/tested-builds/
 
 *Every Adobe build Neutron has tested, with its date. Generated from the signed list Mud Hut installs from.*
 
-When you install or update an app, Mud Hut uses the newest build on this list. A newer build from Adobe is labeled "Not yet tested by Neutron" and stays your choice. This page is generated from the same signed list Mud Hut reads ([verified.json](https://github.com/Nico-LaFoucate/Mud-Hut/blob/main/ledger/verified.json)), last updated October 25, 2026.
+When you install or update an app, Mud Hut uses the newest build on this list. A newer build from Adobe is labeled "Not yet tested by Neutron" and stays your choice. This page is generated from the same signed list Mud Hut reads ([verified.json](https://github.com/Nico-LaFoucate/Mud-Hut/blob/main/ledger/verified.json)), last updated December 3, 2026.
 
 ## After Effects
 
 - **After Effects 2026:** 26.5.0.89, tested October 25, 2026
 - **After Effects 2026:** 26.3.0.87, tested October 16, 2026
+- **After Effects 2027:** 27.0.0.78, tested November 14, 2026
 
 ## Animate
 
 - **Animate 2024:** 24.0.15.5, tested October 25, 2026
 - **Animate 2024:** 24.0.13.5, tested October 16, 2026
+- **Animate 2027:** 27.0.0.33, tested November 14, 2026
+
+## Audition
+
+- **Audition 2026:** 26.5.0.82, tested October 28, 2026
+- **Audition 2027:** 27.0.0.67, tested November 14, 2026
+
+## Bridge
+
+- **Bridge 2027:** 17.0.0.92, tested December 3, 2026
 
 ## Illustrator
 
 - **Illustrator 2026:** 30.8.2.7, tested October 25, 2026
 - **Illustrator 2026:** 30.6.0.109, tested October 16, 2026
+- **Illustrator 2027:** 31.0.0.84, tested November 14, 2026
+
+## InCopy
+
+- **InCopy 2027:** 22.0.0.104, tested December 3, 2026
+
+## InDesign
+
+- **InDesign 2026:** 21.6.0.057, tested October 28, 2026
+- **InDesign 2027:** 22.0.0.104, tested November 14, 2026
 
 ## Lightroom Classic
 
+- **Lightroom Classic:** 16.0.0 (build 202611041403), tested November 14, 2026
 - **Lightroom Classic:** 15.6.0 (build 202609251514), tested October 16, 2026
 - **Lightroom Classic:** 15.4.1 (build 202606201310), tested October 16, 2026
 
@@ -138,16 +194,19 @@ When you install or update an app, Mud Hut uses the newest build on this list. A
 
 - **Media Encoder 2026:** 26.5.2.2, tested October 25, 2026
 - **Media Encoder 2026:** 26.3.1.1, tested October 16, 2026
+- **Media Encoder 2027:** 27.0.0.72, tested November 14, 2026
 
 ## Photoshop
 
 - **Photoshop 2026:** 27.11.0.26, tested October 16, 2026
 - **Photoshop 2026:** 27.8.0.13, tested October 16, 2026
+- **Photoshop 2027:** 28.0.0.20, tested November 14, 2026
 
 ## Premiere Pro
 
 - **Premiere Pro 2026:** 26.5.2.5, tested October 25, 2026
 - **Premiere Pro 2026:** 26.3.0.93, tested October 16, 2026
+- **Premiere Pro 2027:** 27.0.0.88, tested November 14, 2026
 
 Per-app status, including what works in each app, is on the [status board](https://neutronproject.org/#status).
 
@@ -409,7 +468,6 @@ https://neutronproject.org/wiki/start/basics/planned/
 
 *What’s planned but not built yet. No dates.*
 
-- Lightroom (cloud) support
 - Per-app GPU and color controls
 - Distro packages (AUR)
 
@@ -482,24 +540,47 @@ Only problems seen on current builds are listed here. Problems that have been fi
 ## All apps
 
 - **At a display scale that isn't a Windows step, parts of the interface land slightly off.** In Premiere Pro, the marked in/out range on the timeline ruler drifts to the right of the selection. Set your desktop to 100, 125, 150, 175, 200, 225, 250 or 300% (see [Choosing a display scale](https://neutronproject.org/wiki/start/basics/display-scale/)). This comes from inside the app, not from Neutron.
+- **With your panel at the top, a window or dialog that remembers its place can open one panel's height lower than you left it, once, the first time after the update.** Move it and it reopens where you leave it. KDE Plasma only.
+- **Color emoji are not drawn in program windows** (Cavalry, for one).
+- **On an X11 session, Neutron stays Experimental:** the window fixes in beta 2 are made for Wayland.
 
 ## Animate
 
 - **The home screen is sometimes blank.** Start from File → New or File → Open. This is a bug that also happens on Windows.
 - **File → New does nothing for about the first 15 seconds after launch.** Wait, or try again after a moment. This comes from inside the app, not from Neutron.
 
+## InCopy
+
+- **InCopy can, rarely, open without drawing its page and then freeze when you switch back to it.** Restarting InCopy fixes it.
+
+## InDesign
+
+- **InDesign's Home screen sometimes opens as an empty gray area** and draws a little later.
+
 ## Lightroom Classic
 
 - **The interface takes several seconds to paint in when the app starts.** Wait for it to finish. This comes from inside the app, not from Neutron.
+- **Lightroom Classic can flash a small window in the middle of the screen for a split second when it starts,** before it opens at its saved place. KDE Plasma only.
 
 ## Photoshop
 
 - **The Camera Raw Filter window can open with its title bar above the top of the screen, so it can't be moved.** Camera Raw still works: OK and Cancel are at the bottom, and F switches it to full screen. To get the title bar back, [report it](https://neutronproject.org/wiki/start/help/report-a-problem/) and we'll fix the saved window position for you.
+- **Photoshop can crash at the Type tool now and then** (Adobe Error Report). We saw it in 2 of about 100 lab runs and are still looking for the cause.
+- **A click on the main window while the Image Size dialog is open brings the main window to the front.** Windows keeps the dialog in front.
+- **Liquify's round brush outline can move less smoothly than on Windows.**
 
 ## Premiere Pro
 
 - **Fast wheel-scrubbing on the timeline feels a bit late and jumpy.** No workaround yet.
 - **In Premiere Pro 2026, a sequence's thumbnail in the Project panel can show "Media pending" after you close a project and open it again.** Hover over the thumbnail and the frame appears.
+
+## Windows programs
+
+- **AutoCAD 2027: after typing in the command line, the first click on the close button is ignored.** The second one works.
+- **DaVinci Resolve on AMD GPUs can't render AV1 through AMD's encoder yet.**
+- **VEGAS Pro can ask whether it should open .veg files.**
+- **vMix: 4K recording with x264 on the FFMPEG page can fail on a computer with many CPU cores,** because vMix runs that encoder as a 32-bit program. 4K ProRes and the MP4 page work.
+- **WMV: vMix can't record in its WMV formats yet, and VEGAS Pro can't render to WMV** (it says "the template is invalid"). Neutron doesn't have the Windows Media encoders yet.
 
 ---
 
@@ -630,6 +711,52 @@ Most panels work. If one comes up blank, [report it](https://neutronproject.org/
 The aescripts + aeplugins manager runs. Installing plugins through it into your Adobe apps hasn't been tested yet; [reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
 
 If a plugin won't activate, or keeps asking to be activated again, see [Troubleshooting](https://neutronproject.org/wiki/start/help/troubleshooting/).
+
+---
+
+## Windows programs
+
+https://neutronproject.org/wiki/neutron/features/programs/
+
+*Other Windows programs beside the Adobe apps, in the same prefix.*
+
+Neutron installs other Windows programs into your Adobe prefix, the way programs share one Windows install. Each program gets its own entry in your app menu. This needs Neutron 1.0.0-beta.44 or newer, and the fixes for these programs are in runtime 11.10-238. In Collider, use **Install a program…** under All apps > Programs (see [Per-app widgets](https://neutronproject.org/wiki/collider/features/app-widgets/)).
+
+## Install a program
+
+`neutron programs install ` runs the program's `.exe` or `.msi` installer in the prefix, and each program the installer puts in the Start menu gets its own entry in your app menu.
+
+- **A program another program installs gets its menu entry too.** While a program you started through Neutron runs, and once more after it closes, Neutron adds what it puts in the Start menu. VEGAS Pro installed from Boris FX Hub gets its entry about 20 seconds after the Hub installs it, while the Hub is still open.
+- **Sign-in links come back to the program.** When a program signs in through your browser (Cavalry, Ableton Live, the Mister Horse Product Manager, AutoCAD's Autodesk sign-in), the browser hands the link back to that program, as on Windows.
+- **An MSI installer that fails leaves Windows Installer's full log**, which names the step that failed.
+
+## List and launch
+
+- `neutron programs list` shows the programs installed this way.
+- `neutron programs launch ` starts one the way its menu entry does. Use its id or its name, as `neutron programs list` shows them.
+
+## Microsoft .NET Framework 4.8
+
+`neutron programs dotnet` adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. `neutron programs install` says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.
+
+## Tested programs
+
+These were tested in our lab during the beta 2 work, the Avid apps also on our own desktop:
+
+- **Avid Media Composer and Pro Tools**: work.
+- **FL Studio 2026**: works.
+- **VEGAS Pro 2027**: works. It needs Microsoft .NET Framework 4.8, which `neutron programs dotnet` adds.
+- **Toon Boom Harmony 27.1 and Storyboard Pro 27.1**: work.
+- **AutoCAD 2027**: works.
+- **DaVinci Resolve 21.2**: works: editing, playback, and rendering to DNxHR, H.264 and H.265.
+- **Affinity**: works.
+- **Cavalry**: works.
+- **Ableton Live 12**: works.
+- **vMix 29**: works, including recording (MP4, AVI and the FFMPEG page) and GT Title Designer.
+- **CapCut, Filmora and VSDC**: work.
+- **Topaz Photo**: installs and opens; we tested it up to sign-in.
+
+Their known issues are under Windows programs on [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
 
 ---
 
@@ -766,6 +893,29 @@ That separation is the point: the launcher can be rewritten or replaced without 
 
 ---
 
+## Per-app widgets
+
+https://neutronproject.org/wiki/collider/features/app-widgets/
+
+*A card for each installed app, and for the Windows programs beside them.*
+
+All apps shows a card for each Adobe app in your prefix. Beneath the Adobe apps, a **Programs** section holds the other Windows programs installed in the same prefix. Programs need Collider 0.1.20 and Neutron 1.0.0-beta.44 or newer.
+
+## Programs
+
+- **Install a program…** runs the installer you pick in your Adobe prefix. When it finishes, Collider says the program is installed.
+- Each program it installs gets a card with its icon, labeled "Windows program", with Launch, Running and Force quit like the Adobe apps.
+- The Plugins panel points you to All apps > Programs for installing a whole program.
+- With a Neutron older than 1.0.0-beta.44, Collider says so and asks you to update it in Preferences.
+
+The same install works from a terminal: see [Windows programs](https://neutronproject.org/wiki/neutron/features/programs/).
+
+## Microsoft .NET Framework 4.8
+
+When a program in the prefix needs Microsoft .NET Framework 4.8 and the prefix doesn't have it, the Programs section says so: the program "needs Microsoft .NET Framework 4.8, which Windows has built in. Add it to this prefix: about 120 MB from Microsoft, a few minutes." Click **Add .NET Framework 4.8** beside it. When it's done, Collider says "Microsoft .NET Framework 4.8 is now in this prefix."
+
+---
+
 ## Installing Collider
 
 https://neutronproject.org/wiki/collider/setup/install/
@@ -792,13 +942,25 @@ Under the hood it leans on Neutron's `prefix provision` — the single, reproduc
 
 https://neutronproject.org/wiki/mudhut/features/placeholder/
 
-*Three ways to get Adobe apps in.*
+*Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop's language.*
 
 Mud Hut installs Adobe apps three ways. None of them needs an Adobe sign-in to install.
 
 - **Copy from an existing Windows install** — point it at a licensed Windows Adobe install (a dual-boot drive, a backup, or a mounted C: drive) and copy the app in.
 - **Install from an offline package** — use an offline Adobe installer package or an `.iso` disc image you already have.
 - **Download from Adobe** — download straight from Adobe's servers. You sign in later, inside the app.
+
+## Bridge and InCopy
+
+Adobe Bridge 2027 and Adobe InCopy 2027 can be installed with `mudhut install bridge` and `mudhut install incopy`. Both are on Neutron's tested list: Bridge 17.0.0.92 and InCopy 22.0.0.104. Bridge is Adobe's file browser and brings Camera Raw with it; InCopy is InDesign's companion for editors. They need Mud Hut 0.3.13 or later (`neutron update` installs it).
+
+## Apps in your desktop's language
+
+When Adobe offers an app in the language your desktop uses, Mud Hut installs it in that language, the way Creative Cloud does on Windows. When Adobe has no build in it, the app installs in English and Mud Hut says so.
+
+- Tested with InDesign and Photoshop in German, Japanese, Simplified Chinese and Korean.
+- Japanese, Chinese and Korean menu bars need Neutron 1.0.0-beta.44 and runtime 11.10-238 (`neutron update` installs both).
+- The language is chosen when the app is installed: an app you already have stays in the language it was installed in.
 
 ---
 
@@ -916,9 +1078,9 @@ Neutron runs Adobe After Effects on Linux: After Effects 2026 and 2025, installe
 
 https://neutronproject.org/wiki/project/press/press-kit/
 
-*Facts, screenshots and logos for writing about Neutron. Everything here has been tested. Checked October 30, 2026.*
+*Facts, screenshots and logos for writing about Neutron. Everything here has been tested. Checked December 3, 2026.*
 
-Neutron runs Adobe's Creative Cloud apps on Linux: Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate. You install the apps straight from Adobe and sign in with your own account. Neutron is free, open source and in beta.
+Neutron runs Adobe's Creative Cloud apps on Linux: Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate. You install the apps straight from Adobe and sign in with your own account. Neutron is free, open source and in beta. Beta 2, released December 3, 2026, adds other Windows programs beside the Adobe apps, such as DaVinci Resolve, VEGAS Pro and Avid Pro Tools.
 
 I'm Nico LaFoucate, I'm a creative of over 10 years. You might know me as one of the talents involved with Smack Studio on YouTube. I decided to swear off of Windows entirely two years ago because of its increasingly worse user experience. I have been a long-time tinkerer of Wine and a daily driver of Linux for the past two years. After I lost my full-time job, I needed to be able to use my own computer to do client work. It was out of this necessity that Neutron was born.Nico LaFoucate, creator of Neutron
 
@@ -927,9 +1089,10 @@ I'm Nico LaFoucate, I'm a creative of over 10 years. You might know me as one of
 NameNeutron. Where the name could be confused with iZotope Neutron (an audio plugin) or OpenStack Neutron (cloud networking): “Neutron, the Adobe-on-Linux compatibility layer”.
 Made byNico LaFoucate and Ficus Media Group. An independent project, not affiliated with or endorsed by Adobe.
 First public releaseOctober 8, 2026
-StatusBeta
+StatusBeta 2, released December 3, 2026: runtime 11.10-238, Neutron 1.0.0-beta.44, Mud Hut 0.3.13 and Collider 0.1.20
 PriceFree. You need your own Adobe subscription.
-AppsPhotoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate, on Creative Cloud 2026 and 2025. Dynamic Link works both ways between Premiere Pro and After Effects. Audition and InDesign run on 2026. Lightroom (the cloud app) is planned. Status board
+AppsPhotoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate, on Creative Cloud 2027, 2026 and 2025. Dynamic Link works both ways between Premiere Pro and After Effects. Audition and InDesign run on 2027 and 2026, Bridge and InCopy on 2027. Lightroom (the cloud app) runs too. Acrobat is experimental. Status board
+Windows programsTested in our lab during the beta 2 work: Avid Media Composer and Pro Tools, FL Studio 2026, VEGAS Pro 2027, Toon Boom Harmony and Storyboard Pro 27.1, AutoCAD 2027, DaVinci Resolve 21.2, Affinity, Cavalry, Ableton Live 12, vMix 29, CapCut, Filmora and VSDC. Topaz Photo was tested up to sign-in. Windows programs
 Used for paid client workPremiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder
 Adobe builds testedEach one listed with the date it was tested: Tested Adobe builds
 The three partsNeutron, the engine, with its own Wine runtime and a command line. Collider, the desktop app that sets everything up and launches the apps. Mud Hut, the installer that gets the apps from Adobe and keeps them updated.
@@ -1010,4 +1173,4 @@ Collider app icon
 
 Press and interviews: **contact@neutronproject.org**
 
-Adobe, Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom, Media Encoder, Animate, Audition and InDesign are trademarks of Adobe Inc.
+Adobe, Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom, Media Encoder, Animate, Audition, InDesign, Bridge, InCopy and Acrobat are trademarks of Adobe Inc.

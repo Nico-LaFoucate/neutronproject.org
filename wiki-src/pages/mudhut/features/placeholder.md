@@ -1,7 +1,7 @@
 ---
 title: Capabilities
 status: feature
-sub: Three ways to get Adobe apps in.
+sub: Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop's language.
 ---
 
 Mud Hut installs Adobe apps three ways. None of them needs an Adobe sign-in to install.
@@ -9,3 +9,15 @@ Mud Hut installs Adobe apps three ways. None of them needs an Adobe sign-in to i
 - **Copy from an existing Windows install** — point it at a licensed Windows Adobe install (a dual-boot drive, a backup, or a mounted C: drive) and copy the app in.
 - **Install from an offline package** — use an offline Adobe installer package or an `.iso` disc image you already have.
 - **Download from Adobe** — download straight from Adobe's servers. You sign in later, inside the app.
+
+## Bridge and InCopy
+
+Adobe Bridge 2027 and Adobe InCopy 2027 can be installed with `mudhut install bridge` and `mudhut install incopy`. Both are on Neutron's tested list: Bridge 17.0.0.92 and InCopy 22.0.0.104. Bridge is Adobe's file browser and brings Camera Raw with it; InCopy is InDesign's companion for editors. They need Mud Hut 0.3.13 or later (`neutron update` installs it).
+
+## Apps in your desktop's language
+
+When Adobe offers an app in the language your desktop uses, Mud Hut installs it in that language, the way Creative Cloud does on Windows. When Adobe has no build in it, the app installs in English and Mud Hut says so.
+
+- Tested with InDesign and Photoshop in German, Japanese, Simplified Chinese and Korean.
+- Japanese, Chinese and Korean menu bars need Neutron 1.0.0-beta.44 and runtime 11.10-238 (`neutron update` installs both).
+- The language is chosen when the app is installed: an app you already have stays in the language it was installed in.
