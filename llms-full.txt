@@ -1,54 +1,57 @@
 # Neutron: the full wiki
 
-> Neutron runs Adobe Creative Cloud apps on Linux: Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate (Creative Cloud 2026 and 2025), plus Audition and InDesign on 2026. It is free, open source and in beta, and built on its own patched Wine runtime. The apps are installed straight from Adobe with Adobe's own installer, and you sign in with your own Adobe account.
+> Neutron runs Adobe Creative Cloud apps and other Windows creative programs on Linux. Adobe: Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate (Creative Cloud 2027, 2026 and 2025), Audition and InDesign (2027 and 2026), Bridge and InCopy (2027), and Lightroom (the cloud app). Other programs tested for beta 2: DaVinci Resolve, VEGAS Pro, Avid Pro Tools and Media Composer, FL Studio, Ableton Live, Toon Boom Harmony and Storyboard Pro, AutoCAD, Affinity, Cavalry, vMix, CapCut, Filmora and VSDC. It is free, open source and in beta (beta 2, December 2026), and built on its own patched Wine runtime. The Adobe apps are installed straight from Adobe with Adobe's own installer, and you sign in with your own Adobe account.
 
-Neutron has three parts: the `neutron` command line with its Wine runtime (the engine), Collider (the desktop app) and Mud Hut (the installer and updater). It is developed on CachyOS with KDE Plasma (Wayland); users also run it on Fedora, Ubuntu, Bazzite, Nobara and Arch, under GNOME and Hyprland, on NVIDIA, AMD and Intel GPUs. Neutron is not affiliated with Adobe. Not to be confused with OpenStack Neutron (cloud networking) or iZotope Neutron (an audio plugin).
+Neutron has three parts: the `neutron` command line with its Wine runtime (the engine), Collider (the desktop app) and Mud Hut (the installer and updater). It is developed on CachyOS with KDE Plasma (Wayland); users also run it on Fedora, Ubuntu, Bazzite, Nobara and Arch, under GNOME and Hyprland, on NVIDIA, AMD and Intel GPUs. Neutron is not affiliated with Adobe or the makers of the other programs. Not to be confused with OpenStack Neutron (cloud networking) or iZotope Neutron (an audio plugin).
 
 ## Status board (from https://neutronproject.org/#status)
 
 ### Creative Cloud 2025
 
-- **Premiere Pro** (Beta): Stable for editing and delivery. Used for paid client work. Playback pacing, panel rendering, and native export muxing are all solved.
-- **Photoshop** (Beta): Stable for day-to-day work.
-- **Lightroom Classic** (Beta): Stable for cataloging, developing, and export. The interface takes several seconds to paint in when the app starts; this comes from inside the app, not from Neutron.
-- **Illustrator** (Beta): Documents open and the artboard, panels and toolbars render correctly. A whole-window shear — the interface skewed a little further with every row — turned out to be Wine discarding the stride Illustrator supplies with its bitmaps.
-- **Animate** (Beta): Canvas, panels and playback all work. Its home screen is sometimes blank — a bug that also happens on Windows — so start from File → New.
-- **After Effects** (Beta): The composition viewer and its on-canvas overlays render, at display refresh rate.
-- **Media Encoder** (Beta): Renders and displays correctly, and a full export completed and muxed properly end to end. Usable for real encoding work.
+- **Premiere Pro** (Works): Stable for editing and delivery. Used for paid client work. Playback pacing, panel rendering, and native export muxing are all solved.
+- **Photoshop** (Works): Stable for day-to-day work.
+- **Lightroom Classic** (Works): Stable for cataloging, developing, and export. The interface takes several seconds to paint in when the app starts; this comes from inside the app, not from Neutron.
+- **Illustrator** (Works): Documents open and the artboard, panels and toolbars render correctly. A whole-window shear — the interface skewed a little further with every row — turned out to be Wine discarding the stride Illustrator supplies with its bitmaps.
+- **Animate** (Works): Canvas, panels and playback all work. Its home screen is sometimes blank — a bug that also happens on Windows — so start from File → New.
+- **After Effects** (Works): The composition viewer and its on-canvas overlays render, at display refresh rate.
+- **Media Encoder** (Works): Renders and displays correctly, and a full export completed and muxed properly end to end. Usable for real encoding work.
 - **Audition** (Likely): Tested on Creative Cloud 2026 (see the 2026 tab). Its fixes are in Neutron's Wine, so the 2025 build should run as well, but it hasn't been tried.
 - **InDesign** (Likely): Tested on Creative Cloud 2026 (see the 2026 tab). Its fixes are in Neutron's Wine, so the 2025 build should run as well, but it hasn't been tried.
-- **Lightroom CC** (Beta): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
-- **Dynamic Link** (Beta): A full round trip between Premiere Pro and After Effects works, and either app can open the other from its Dynamic Link menu (runtime 11.10-118 or later). Comps update live across the link.
+- **Lightroom CC** (Works): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
+- **Dynamic Link** (Works): A full round trip between Premiere Pro and After Effects works, and either app can open the other from its Dynamic Link menu (runtime 11.10-118 or later). Comps update live across the link.
 
 ### Creative Cloud 2026
 
-- **Photoshop** (Beta): Stable for day-to-day work on this release.
-- **Premiere Pro** (Beta): Runs on this release. It inherited the 2025 fixes without needing new engine work.
-- **Lightroom Classic** (Beta): Installed and launches on this release.
-- **Illustrator** (Beta): Installs and runs on this release.
-- **Animate** (Beta): Adobe stopped updating Animate in 2024, so Creative Cloud 2026 installs the same app as 2025. It runs on this release: canvas, panels and playback all work. Its home screen is sometimes blank — a bug that also happens on Windows — so start from File → New.
-- **After Effects** (Beta): Installs and runs on this release. It has been used for day-to-day work.
-- **Media Encoder** (Beta): Installs and runs on this release.
-- **Audition** (Beta): Runs on this release: recording, playback and effects work, and its Learn panel renders.
-- **InDesign** (Beta): Runs on this release: new documents, typing and the Type → Font menu work.
-- **Lightroom CC** (Beta): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
-- **Dynamic Link** (Beta): A full round trip between Premiere Pro and After Effects works on this release, and either app can open the other from its Dynamic Link menu — tested both ways (runtime 11.10-118 or later).
+- **Photoshop** (Works): Stable for day-to-day work on this release.
+- **Premiere Pro** (Works): Runs on this release. It inherited the 2025 fixes without needing new engine work.
+- **Lightroom Classic** (Works): Installed and launches on this release.
+- **Illustrator** (Works): Installs and runs on this release.
+- **Animate** (Works): Adobe stopped updating Animate in 2024, so Creative Cloud 2026 installs the same app as 2025. It runs on this release: canvas, panels and playback all work. Its home screen is sometimes blank — a bug that also happens on Windows — so start from File → New.
+- **After Effects** (Works): Installs and runs on this release. It has been used for day-to-day work.
+- **Media Encoder** (Works): Installs and runs on this release.
+- **Audition** (Works): Runs on this release: recording, playback and effects work, and its Learn panel renders.
+- **InDesign** (Works): Runs on this release: new documents, typing and the Type → Font menu work.
+- **Lightroom CC** (Works): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
+- **Dynamic Link** (Works): A full round trip between Premiere Pro and After Effects works on this release, and either app can open the other from its Dynamic Link menu — tested both ways (runtime 11.10-118 or later).
 
 ### Creative Cloud 2027
 
-- **Photoshop** (Beta): Runs on this release the same as 2026. Its tip videos play with runtime 11.10-206 or later.
-- **Premiere Pro** (Beta): Runs on this release the same as 2026: projects, playback, Effect Controls and export.
-- **Lightroom Classic** (Beta): Lightroom Classic 16 runs the same as 15.6: Library, Develop, AI Denoise, export and Edit In.
-- **Illustrator** (Beta): Runs on this release the same as 2026.
-- **Animate** (Beta): Runs on this release the same as 2026: canvas, drawing, frames and playback.
-- **After Effects** (Beta): Runs on this release the same as 2026: compositions, preview and Render Queue export.
-- **Media Encoder** (Beta): Runs on this release the same as 2026: queue and export.
-- **Audition** (Beta): Playback with level meters, effects and multitrack sessions, the same as 2026.
-- **InDesign** (Beta): New documents, typing, the Type → Font menu and PDF export. On its first launch InDesign analyzes every installed font once, in the background, for about 10 to 15 minutes; it can be used meanwhile.
-- **Bridge** (Beta): Adobe's file browser, which brings Camera Raw with it. On Neutron's tested list. Camera Raw from Bridge runs at about 60 frames per second when you pan or drag a slider.
-- **InCopy** (Beta): InDesign's companion for editors. On Neutron's tested list.
-- **Lightroom CC** (Beta): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
+- **Photoshop** (Works): Runs on this release the same as 2026. Its tip videos play with runtime 11.10-206 or later.
+- **Premiere Pro** (Works): Runs on this release the same as 2026: projects, playback, Effect Controls and export.
+- **Lightroom Classic** (Works): Lightroom Classic 16 runs the same as 15.6: Library, Develop, AI Denoise, export and Edit In.
+- **Illustrator** (Works): Runs on this release the same as 2026.
+- **Animate** (Works): Runs on this release the same as 2026: canvas, drawing, frames and playback.
+- **After Effects** (Works): Runs on this release the same as 2026: compositions, preview and Render Queue export.
+- **Media Encoder** (Works): Runs on this release the same as 2026: queue and export.
+- **Audition** (Works): Playback with level meters, effects and multitrack sessions, the same as 2026.
+- **InDesign** (Works): New documents, typing, the Type → Font menu and PDF export. On its first launch InDesign analyzes every installed font once, in the background, for about 10 to 15 minutes; it can be used meanwhile.
+- **Bridge** (Works): Adobe's file browser, which brings Camera Raw with it. On Neutron's tested list. Camera Raw from Bridge runs at about 60 frames per second when you pan or drag a slider.
+- **InCopy** (Works): InDesign's companion for editors. On Neutron's tested list.
+- **Lightroom CC** (Works): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
 - **Acrobat** (Experimental): Acrobat's Protected Mode sandbox cannot run under Wine, and with it on Acrobat does not open, so Neutron turns Protected Mode off when it sets up the prefix and at each launch.
+
+### Windows programs (beta 2)
+
 - **Avid Media Composer** (Works): Starts and gets past every start-up step. Tested in our lab and on our own desktop.
 - **Avid Pro Tools** (Works): Audio devices work in exclusive mode, and files dragged in from your file manager import. Tested in our lab and on our own desktop.
 - **FL Studio 2026** (Works): Tested in our lab.

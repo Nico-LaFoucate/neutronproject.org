@@ -438,15 +438,18 @@ def build():
 # ---------------------------------------------------------------- llms.txt (https://llmstxt.org)
 
 LLMS_SUMMARY = (
-    "Neutron runs Adobe Creative Cloud apps on Linux: Photoshop, Premiere Pro, After Effects, Illustrator, "
-    "Lightroom Classic, Media Encoder and Animate (Creative Cloud 2026 and 2025), plus Audition and InDesign on 2026. "
-    "It is free, open source and in beta, and built on its own patched Wine runtime. "
-    "The apps are installed straight from Adobe with Adobe's own installer, and you sign in with your own Adobe account.")
+    "Neutron runs Adobe Creative Cloud apps and other Windows creative programs on Linux. Adobe: Photoshop, "
+    "Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate (Creative Cloud 2027, 2026 "
+    "and 2025), Audition and InDesign (2027 and 2026), Bridge and InCopy (2027), and Lightroom (the cloud app). Other "
+    "programs tested for beta 2: DaVinci Resolve, VEGAS Pro, Avid Pro Tools and Media Composer, FL Studio, Ableton Live, "
+    "Toon Boom Harmony and Storyboard Pro, AutoCAD, Affinity, Cavalry, vMix, CapCut, Filmora and VSDC. "
+    "It is free, open source and in beta (beta 2, December 2026), and built on its own patched Wine runtime. "
+    "The Adobe apps are installed straight from Adobe with Adobe's own installer, and you sign in with your own Adobe account.")
 LLMS_ABOUT = (
     "Neutron has three parts: the `neutron` command line with its Wine runtime (the engine), Collider (the desktop "
     "app) and Mud Hut (the installer and updater). It is developed on CachyOS with KDE Plasma (Wayland); users also "
     "run it on Fedora, Ubuntu, Bazzite, Nobara and Arch, under GNOME and Hyprland, on NVIDIA, AMD and Intel GPUs. Neutron is not "
-    "affiliated with Adobe. Not to be confused with OpenStack Neutron (cloud networking) or iZotope Neutron (an audio "
+    "affiliated with Adobe or the makers of the other programs. Not to be confused with OpenStack Neutron (cloud networking) or iZotope Neutron (an audio "
     "plugin).")
 LLMS_REPOS = [("Neutron: the CLI, docs and issues", "https://github.com/Nico-LaFoucate/Neutron"),
               ("neutron-wine: the Wine runtime and every patch", "https://github.com/Nico-LaFoucate/neutron-wine"),
@@ -472,10 +475,18 @@ def status_board():
     page_html = (ROOT / "index.html").read_text(encoding="utf-8")
     out = []
     for rel in re.findall(r'data-rel="(\d{4})"', page_html):
-        block = re.search(r'data-rel="%s".*?(?=data-rel="\d{4}"|<div class="legend")' % rel, page_html, re.S).group(0)
+        block = re.search(r'data-rel="%s".*?(?=data-rel="\d{4}"|<div class="board board-programs"|<div class="legend")' % rel,
+                          page_html, re.S).group(0)
         out.append("### Creative Cloud %s\n" % rel)
         for app, tier, det in re.findall(r'<div class="app">(.*?)<span class="tier[^"]*">(.*?)</span>.*?'
                                          r'<div class="detail">(.*?)</div>', block, re.S):
+            out.append("- **%s** (%s): %s" % (plain(app), plain(tier), plain(det)))
+        out.append("")
+    block = re.search(r'<div class="board board-programs".*?(?=<div class="legend")', page_html, re.S)
+    if block:
+        out.append("### Windows programs (beta 2)\n")
+        for app, tier, det in re.findall(r'<div class="app">(.*?)<span class="tier[^"]*">(.*?)</span>.*?'
+                                         r'<div class="detail">(.*?)</div>', block.group(0), re.S):
             out.append("- **%s** (%s): %s" % (plain(app), plain(tier), plain(det)))
         out.append("")
     return "\n".join(out).strip()
