@@ -129,7 +129,7 @@ def markdown(text):
 VERIFIED = SRC / "data" / "verified.json"
 APP_NAMES = {"PHSP": "Photoshop", "PPRO": "Premiere Pro", "AEFT": "After Effects", "ILST": "Illustrator",
              "LTRM": "Lightroom Classic", "AME": "Media Encoder", "FLPR": "Animate", "AUDT": "Audition",
-             "IDSN": "InDesign", "KBRG": "Bridge", "AICY": "InCopy"}
+             "IDSN": "InDesign", "KBRG": "Bridge", "AICY": "InCopy", "LRCC": "Lightroom"}
 # The yearly name of each app's major version (Adobe's own naming); apps not here show the version only.
 APP_YEARS = {("PHSP", "27"): 2026, ("PHSP", "26"): 2025, ("PPRO", "26"): 2026, ("PPRO", "25"): 2025,
              ("AEFT", "26"): 2026, ("AEFT", "25"): 2025, ("ILST", "30"): 2026, ("ILST", "29"): 2025,
@@ -154,8 +154,7 @@ def _build(b):
 
 
 def tested_builds_md():
-    """The Markdown body of the Tested Adobe builds page, from the signed list. Apps the status board does not count
-    as supported (the Lightroom cloud app) are left out."""
+    """The Markdown body of the Tested Adobe builds page, from the signed list. Apps not in APP_NAMES are left out."""
     d = json.loads(VERIFIED.read_text(encoding="utf-8"))
     out = ["When you install or update an app, Mud Hut uses the newest build on this list. A newer build from Adobe is "
            "labeled \"Not yet tested by Neutron\" and stays your choice. This page is generated from the same signed "
@@ -173,6 +172,8 @@ def tested_builds_md():
             for b in v.get("blocked", []):
                 rows.append(("", "- **%s:** %s is held back: %s" % (APP_NAMES[code], _build(b.get("build", "?")),
                                                                     b.get("reason", "it has a known problem"))))
+        # Newest first across the yearly versions (2027 above 2026); held-back builds last.
+        rows.sort(key=lambda r: r[0], reverse=True)
         if rows:
             out += ["## %s" % APP_NAMES[code], ""] + [r for _, r in rows] + [""]
     out.append("Per-app status, including what works in each app, is on the [status board](/#status).")

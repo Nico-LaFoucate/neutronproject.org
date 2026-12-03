@@ -39,12 +39,12 @@ Neutron has three parts: the `neutron` command line with its Wine runtime (the e
 - **Photoshop** (Works): Runs on this release the same as 2026. Its tip videos play with runtime 11.10-206 or later.
 - **Premiere Pro** (Works): Runs on this release the same as 2026: projects, playback, Effect Controls and export.
 - **Lightroom Classic** (Works): Lightroom Classic 16 runs the same as 15.6: Library, Develop, AI Denoise, export and Edit In.
-- **Illustrator** (Works): Runs on this release the same as 2026.
+- **Illustrator** (Works): Runs on this release the same as 2026. Installing it needs Mud Hut 0.3.11 or later (neutron update installs it).
 - **Animate** (Works): Runs on this release the same as 2026: canvas, drawing, frames and playback.
-- **After Effects** (Works): Runs on this release the same as 2026: compositions, preview and Render Queue export.
+- **After Effects** (Works): Runs on this release the same as 2026: compositions, preview and Render Queue export. With After Effects 2026 installed beside it, use Neutron 1.0.0-beta.42 or later.
 - **Media Encoder** (Works): Runs on this release the same as 2026: queue and export.
-- **Audition** (Works): Playback with level meters, effects and multitrack sessions, the same as 2026.
-- **InDesign** (Works): New documents, typing, the Type → Font menu and PDF export. On its first launch InDesign analyzes every installed font once, in the background, for about 10 to 15 minutes; it can be used meanwhile.
+- **Audition** (Works): Runs on this release the same as 2026: playback with level meters, effects and multitrack sessions.
+- **InDesign** (Works): Runs on this release: new documents, typing, the Type → Font menu and PDF export. On its first launch InDesign analyzes every installed font once for its Find Similar Fonts feature. This runs in the background on one CPU core for about 10 to 15 minutes, and InDesign can be used meanwhile. If InDesign is closed before it finishes, it starts over on the next launch.
 - **Bridge** (Works): Adobe's file browser, which brings Camera Raw with it. On Neutron's tested list. Camera Raw from Bridge runs at about 60 frames per second when you pan or drag a slider.
 - **InCopy** (Works): InDesign's companion for editors. On Neutron's tested list.
 - **Lightroom CC** (Works): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
@@ -101,7 +101,7 @@ Neutron runs the Adobe Creative Cloud apps on Linux. You install them straight f
 
 - **Premiere Pro, Photoshop, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate** run on Creative Cloud 2027, 2026 and 2025.
 - **Audition and InDesign** run on Creative Cloud 2027 and 2026.
-- **Bridge and InCopy** run on Creative Cloud 2027, and **Lightroom**, the cloud app, runs too.
+- **Bridge and InCopy** run on Creative Cloud 2027, and **Lightroom**, the cloud app, runs too (runtime 11.10-206 or later).
 - **Other Windows programs** run beside the Adobe apps, in the same prefix: DaVinci Resolve, VEGAS Pro, Avid Media Composer and Pro Tools, AutoCAD, FL Studio, Ableton Live and more. See [Windows programs](https://neutronproject.org/wiki/neutron/features/programs/).
 - **Dynamic Link** works both ways between Premiere Pro and After Effects.
 - Premiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder have been used for paid client work.
@@ -153,20 +153,20 @@ When you install or update an app, Mud Hut uses the newest build on this list. A
 
 ## After Effects
 
+- **After Effects 2027:** 27.0.0.78, tested November 14, 2026
 - **After Effects 2026:** 26.5.0.89, tested October 25, 2026
 - **After Effects 2026:** 26.3.0.87, tested October 16, 2026
-- **After Effects 2027:** 27.0.0.78, tested November 14, 2026
 
 ## Animate
 
+- **Animate 2027:** 27.0.0.33, tested November 14, 2026
 - **Animate 2024:** 24.0.15.5, tested October 25, 2026
 - **Animate 2024:** 24.0.13.5, tested October 16, 2026
-- **Animate 2027:** 27.0.0.33, tested November 14, 2026
 
 ## Audition
 
-- **Audition 2026:** 26.5.0.82, tested October 28, 2026
 - **Audition 2027:** 27.0.0.67, tested November 14, 2026
+- **Audition 2026:** 26.5.0.82, tested October 28, 2026
 
 ## Bridge
 
@@ -174,9 +174,9 @@ When you install or update an app, Mud Hut uses the newest build on this list. A
 
 ## Illustrator
 
+- **Illustrator 2027:** 31.0.0.84, tested November 14, 2026
 - **Illustrator 2026:** 30.8.2.7, tested October 25, 2026
 - **Illustrator 2026:** 30.6.0.109, tested October 16, 2026
-- **Illustrator 2027:** 31.0.0.84, tested November 14, 2026
 
 ## InCopy
 
@@ -184,8 +184,13 @@ When you install or update an app, Mud Hut uses the newest build on this list. A
 
 ## InDesign
 
-- **InDesign 2026:** 21.6.0.057, tested October 28, 2026
 - **InDesign 2027:** 22.0.0.104, tested November 14, 2026
+- **InDesign 2026:** 21.6.0.057, tested October 28, 2026
+
+## Lightroom
+
+- **Lightroom:** 10.0.202610291525, tested November 14, 2026
+- **Lightroom:** 9.6.202609231659, tested October 16, 2026
 
 ## Lightroom Classic
 
@@ -195,21 +200,21 @@ When you install or update an app, Mud Hut uses the newest build on this list. A
 
 ## Media Encoder
 
+- **Media Encoder 2027:** 27.0.0.72, tested November 14, 2026
 - **Media Encoder 2026:** 26.5.2.2, tested October 25, 2026
 - **Media Encoder 2026:** 26.3.1.1, tested October 16, 2026
-- **Media Encoder 2027:** 27.0.0.72, tested November 14, 2026
 
 ## Photoshop
 
+- **Photoshop 2027:** 28.0.0.20, tested November 14, 2026
 - **Photoshop 2026:** 27.11.0.26, tested October 16, 2026
 - **Photoshop 2026:** 27.8.0.13, tested October 16, 2026
-- **Photoshop 2027:** 28.0.0.20, tested November 14, 2026
 
 ## Premiere Pro
 
+- **Premiere Pro 2027:** 27.0.0.88, tested November 14, 2026
 - **Premiere Pro 2026:** 26.5.2.5, tested October 25, 2026
 - **Premiere Pro 2026:** 26.3.0.93, tested October 16, 2026
-- **Premiere Pro 2027:** 27.0.0.88, tested November 14, 2026
 
 Per-app status, including what works in each app, is on the [status board](https://neutronproject.org/#status).
 
@@ -991,7 +996,7 @@ https://neutronproject.org/wiki/photoshop/status/overview/
 
 *What works in Adobe Photoshop on Linux with Neutron, and how to get it running.*
 
-Neutron runs Adobe Photoshop on Linux: Photoshop 2026 and 2025, installed straight from Adobe and signed in with your own Adobe account. It's in beta, stable for day-to-day work, and it has been used for paid client work.
+Neutron runs Adobe Photoshop on Linux: Photoshop 2027, 2026 and 2025, installed straight from Adobe and signed in with your own Adobe account. It's in beta, stable for day-to-day work, and it has been used for paid client work.
 
 ## What works
 
@@ -1047,7 +1052,7 @@ https://neutronproject.org/wiki/premiere/status/overview/
 
 *What works in Adobe Premiere Pro on Linux with Neutron, and how to get it running.*
 
-Neutron runs Adobe Premiere Pro on Linux: Premiere Pro 2026 and 2025, installed straight from Adobe and signed in with your own Adobe account. It's in beta, stable for editing and delivery, and it has been used for paid client work.
+Neutron runs Adobe Premiere Pro on Linux: Premiere Pro 2027, 2026 and 2025, installed straight from Adobe and signed in with your own Adobe account. It's in beta, stable for editing and delivery, and it has been used for paid client work.
 
 ## What works
 
@@ -1070,7 +1075,7 @@ https://neutronproject.org/wiki/aftereffects/status/overview/
 
 *What works in Adobe After Effects on Linux with Neutron, and how to get it running.*
 
-Neutron runs Adobe After Effects on Linux: After Effects 2026 and 2025, installed straight from Adobe and signed in with your own Adobe account. It's in beta, and it has been used for paid client work.
+Neutron runs Adobe After Effects on Linux: After Effects 2027, 2026 and 2025, installed straight from Adobe and signed in with your own Adobe account. It's in beta, and it has been used for paid client work.
 
 ## What works
 

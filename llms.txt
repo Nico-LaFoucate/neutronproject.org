@@ -46,7 +46,7 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 
 ## Photoshop
 
-- [Photoshop on Linux](https://neutronproject.org/wiki/photoshop/status/overview/): Run Adobe Photoshop 2026 and 2025 on Linux with Neutron: installed from Adobe, GPU canvas, pen tablets, filters and UXP plugins. Free and open source.
+- [Photoshop on Linux](https://neutronproject.org/wiki/photoshop/status/overview/): Run Adobe Photoshop 2027, 2026 and 2025 on Linux with Neutron: installed from Adobe, GPU canvas, pen tablets, filters and UXP plugins. Free and open source.
 
 ## Lightroom Classic
 
@@ -55,11 +55,11 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 
 ## Premiere Pro
 
-- [Premiere Pro on Linux](https://neutronproject.org/wiki/premiere/status/overview/): Run Adobe Premiere Pro 2026 and 2025 on Linux with Neutron: GPU rendering, NVENC export, Dynamic Link, panels and VST3 audio plugins. Free and open source.
+- [Premiere Pro on Linux](https://neutronproject.org/wiki/premiere/status/overview/): Run Adobe Premiere Pro 2027, 2026 and 2025 on Linux with Neutron: GPU rendering, NVENC export, Dynamic Link, panels and VST3 audio plugins. Free and open source.
 
 ## After Effects
 
-- [After Effects on Linux](https://neutronproject.org/wiki/aftereffects/status/overview/): Run Adobe After Effects 2026 and 2025 on Linux with Neutron: composition rendering, Dynamic Link with Premiere Pro, and third-party plugins. Free and open source.
+- [After Effects on Linux](https://neutronproject.org/wiki/aftereffects/status/overview/): Run Adobe After Effects 2027, 2026 and 2025 on Linux with Neutron: composition rendering, Dynamic Link with Premiere Pro, and third-party plugins. Free and open source.
 
 ## The project
 
