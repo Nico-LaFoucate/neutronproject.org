@@ -85,7 +85,7 @@
 <div><span class="badge b-guide">Guide</span></div>
 <h1 class="title">What Neutron does</h1>
 <p class="subtitle">The engine, and the one rule that holds it together.</p>
-<p>Neutron is the engine everything else calls. It bundles <strong>Neutron-Wine</strong> (an owned Wine fork), <strong>DXVK</strong> and <strong>vkd3d-proton</strong> (Direct3D → Vulkan), a <strong>DirectComposition bridge</strong>, and an <strong>nvcuda wrapper</strong> — plus every Adobe-specific fix, from locale-loader patches to display handling.</p>
+<p>Neutron is the engine everything else calls. It bundles <strong>Neutron-Wine</strong> (an owned Wine fork), <strong>DXVK</strong> and <strong>vkd3d-proton</strong> (Direct3D → Vulkan), a <strong>DirectComposition bridge</strong>, and an <strong>nvcuda wrapper</strong> — plus every fix for Adobe and the other creative apps, from locale-loader patches to display handling.</p>
 <p>All of it is exposed through a single command-line interface. There is no GUI requirement: the <code>neutron</code> CLI owns prefixes, environment, registry, and Wine-binary selection, and everything above it (Collider, Mud&nbsp;Hut, your terminal) just calls down into it.</p>
 <div class="callout"><p class="k">The one rule</p><p>The launcher never touches compatibility. Every fix lives in the engine, so it reaches all three entry points at once — and the launcher stays replaceable.</p></div>
   </main>

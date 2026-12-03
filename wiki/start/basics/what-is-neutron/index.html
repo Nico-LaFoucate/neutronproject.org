@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is Neutron? — Neutron Wiki</title>
-<meta name="description" content="Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro on Linux. Its three pieces, in one minute.">
+<meta name="description" content="Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro, and other Windows creative programs such as DaVinci Resolve and Pro Tools, on Linux. Its three pieces, in one minute.">
 <link rel="canonical" href="https://neutronproject.org/wiki/start/basics/what-is-neutron/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Neutron">
 <meta property="og:title" content="What is Neutron? — Neutron Wiki">
-<meta property="og:description" content="Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro on Linux. Its three pieces, in one minute.">
+<meta property="og:description" content="Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro, and other Windows creative programs such as DaVinci Resolve and Pro Tools, on Linux. Its three pieces, in one minute.">
 <meta property="og:url" content="https://neutronproject.org/wiki/start/basics/what-is-neutron/">
 <meta property="og:image" content="https://neutronproject.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wiki","item":"https://neutronproject.org/wiki/"},{"@type":"ListItem","position":2,"name":"Getting Started","item":"https://neutronproject.org/wiki/start/"},{"@type":"ListItem","position":3,"name":"Basics","item":"https://neutronproject.org/wiki/start/basics/"},{"@type":"ListItem","position":4,"name":"What is Neutron?","item":"https://neutronproject.org/wiki/start/basics/what-is-neutron/"}]},{"@type":"TechArticle","headline":"What is Neutron?","description":"Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro on Linux. Its three pieces, in one minute.","url":"https://neutronproject.org/wiki/start/basics/what-is-neutron/","inLanguage":"en-US","isPartOf":{"@id":"https://neutronproject.org/#website"},"about":{"@id":"https://neutronproject.org/#software"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wiki","item":"https://neutronproject.org/wiki/"},{"@type":"ListItem","position":2,"name":"Getting Started","item":"https://neutronproject.org/wiki/start/"},{"@type":"ListItem","position":3,"name":"Basics","item":"https://neutronproject.org/wiki/start/basics/"},{"@type":"ListItem","position":4,"name":"What is Neutron?","item":"https://neutronproject.org/wiki/start/basics/what-is-neutron/"}]},{"@type":"TechArticle","headline":"What is Neutron?","description":"Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro, and other Windows creative programs such as DaVinci Resolve and Pro Tools, on Linux. Its three pieces, in one minute.","url":"https://neutronproject.org/wiki/start/basics/what-is-neutron/","inLanguage":"en-US","isPartOf":{"@id":"https://neutronproject.org/#website"},"about":{"@id":"https://neutronproject.org/#software"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,14 +80,14 @@
 <div><span class="badge b-guide">Guide</span></div>
 <h1 class="title">What is Neutron?</h1>
 <p class="subtitle">The three pieces, in one minute.</p>
-<p>Neutron is a <strong>compatibility engine</strong> that runs Adobe Creative Suite applications on Linux. It is built on Wine, DXVK, and vkd3d-proton, and patched specifically for the way Adobe applications talk to Windows.</p>
+<p>Neutron is a <strong>compatibility engine</strong> that runs your creative apps on Linux: Adobe Creative Cloud apps such as Photoshop and Premiere Pro, and other Windows creative programs such as DaVinci Resolve, VEGAS Pro, Pro Tools and Ableton Live (<a class="ln" href="/wiki/neutron/features/programs/">Windows programs</a>). It is built on Wine, DXVK, and vkd3d-proton, and patched for the way these apps talk to Windows.</p>
 <p>It comes as three separate pieces, each owning one job:</p>
 <ul>
-<li><strong><a class="ln" href="/wiki/neutron/">Neutron</a></strong> — the engine. Neutron-Wine plus DXVK, vkd3d-proton, a DirectComposition bridge, an nvcuda wrapper, and every Adobe-specific fix. Driven entirely through a command line; no GUI required.</li>
+<li><strong><a class="ln" href="/wiki/neutron/">Neutron</a></strong> — the engine. Neutron-Wine plus DXVK, vkd3d-proton, a DirectComposition bridge, an nvcuda wrapper, and every fix for Adobe and the other creative apps. Driven entirely through a command line; no GUI required.</li>
 <li><strong><a class="ln" href="/wiki/collider/">Collider</a></strong> — the launcher. A desktop app that finds your installed apps, checks a prefix is healthy, launches it, and supervises it. It calls Neutron for anything compatibility-related and holds no fixes of its own.</li>
 <li><strong><a class="ln" href="/wiki/mudhut/">Mud Hut</a></strong> — the installer. Gets Adobe apps onto your machine without hand-building a prefix. Collider runs it from its Mud Hut tab; it also runs standalone in a terminal.</li>
 </ul>
-<p>Premiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder have been used for paid client work on this stack. See the <a class="ln" href="/#status">status board</a> for each application's current status, and <a class="ln" href="/wiki/start/basics/what-neutron-does/">What Neutron does today</a> for everything else it covers.</p>
+<p>Premiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder have been used for paid client work on this stack. See the <a class="ln" href="/#status">status board</a> for each application's and program's current status, and <a class="ln" href="/wiki/start/basics/what-neutron-does/">What Neutron does today</a> for everything else it covers.</p>
   </main>
 </div>
 

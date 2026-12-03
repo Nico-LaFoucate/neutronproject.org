@@ -8,7 +8,7 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 
 ## Getting Started
 
-- [What is Neutron?](https://neutronproject.org/wiki/start/basics/what-is-neutron/): Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro on Linux. Its three pieces, in one minute.
+- [What is Neutron?](https://neutronproject.org/wiki/start/basics/what-is-neutron/): Neutron is a free, open-source compatibility engine that runs Adobe Creative Cloud apps such as Photoshop and Premiere Pro, and other Windows creative programs such as DaVinci Resolve and Pro Tools, on Linux. Its three pieces, in one minute.
 - [What Neutron does today](https://neutronproject.org/wiki/start/basics/what-neutron-does/): Run Adobe Photoshop, Premiere Pro, After Effects, Illustrator and Lightroom Classic on Linux: installed from Adobe, GPU acceleration, pen tablets and plugins.
 - [Tested Adobe builds](https://neutronproject.org/wiki/start/basics/tested-builds/): The Adobe app builds tested on Linux with Neutron, with dates: Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder, Animate, Audition, InDesign, Bridge and InCopy.
 - [Installing Collider](https://neutronproject.org/wiki/start/basics/install-collider/): Install Neutron on Linux and get Adobe Photoshop, Premiere Pro and the other Creative Cloud apps running: requirements and steps, end to end.
@@ -16,7 +16,7 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 - [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/): You clicked Launch — here’s what to expect, and how to get to real work.
 - [Installing plugins](https://neutronproject.org/wiki/start/basics/plugins/): Third-party plugins, extension panels, scripts and audio plugins, from Collider or a terminal.
 - [Planned](https://neutronproject.org/wiki/start/basics/planned/): What’s planned but not built yet. No dates.
-- [Adobe apps on Linux: common questions](https://neutronproject.org/wiki/start/help/faq/): Can you run Adobe Photoshop, Premiere Pro and After Effects on Linux? Short answers on Neutron: requirements, GPUs, updates, plugins and cost.
+- [Adobe apps on Linux: common questions](https://neutronproject.org/wiki/start/help/faq/): Can you run Adobe Photoshop, Premiere Pro and After Effects on Linux? What about DaVinci Resolve, Pro Tools or Ableton Live? Short answers on Neutron: requirements, GPUs, updates, plugins and cost.
 - [Known issues](https://neutronproject.org/wiki/start/help/known-issues/): Current problems across the apps, and what to do about them.
 - [Troubleshooting](https://neutronproject.org/wiki/start/help/troubleshooting/): First steps when something goes wrong.
 - [Report a problem](https://neutronproject.org/wiki/start/help/report-a-problem/): Where each kind of problem goes, and what to include.

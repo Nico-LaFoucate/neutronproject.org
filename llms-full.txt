@@ -77,15 +77,15 @@ https://neutronproject.org/wiki/start/basics/what-is-neutron/
 
 *The three pieces, in one minute.*
 
-Neutron is a **compatibility engine** that runs Adobe Creative Suite applications on Linux. It is built on Wine, DXVK, and vkd3d-proton, and patched specifically for the way Adobe applications talk to Windows.
+Neutron is a **compatibility engine** that runs your creative apps on Linux: Adobe Creative Cloud apps such as Photoshop and Premiere Pro, and other Windows creative programs such as DaVinci Resolve, VEGAS Pro, Pro Tools and Ableton Live ([Windows programs](https://neutronproject.org/wiki/neutron/features/programs/)). It is built on Wine, DXVK, and vkd3d-proton, and patched for the way these apps talk to Windows.
 
 It comes as three separate pieces, each owning one job:
 
-- **[Neutron](https://neutronproject.org/wiki/neutron/)** — the engine. Neutron-Wine plus DXVK, vkd3d-proton, a DirectComposition bridge, an nvcuda wrapper, and every Adobe-specific fix. Driven entirely through a command line; no GUI required.
+- **[Neutron](https://neutronproject.org/wiki/neutron/)** — the engine. Neutron-Wine plus DXVK, vkd3d-proton, a DirectComposition bridge, an nvcuda wrapper, and every fix for Adobe and the other creative apps. Driven entirely through a command line; no GUI required.
 - **[Collider](https://neutronproject.org/wiki/collider/)** — the launcher. A desktop app that finds your installed apps, checks a prefix is healthy, launches it, and supervises it. It calls Neutron for anything compatibility-related and holds no fixes of its own.
 - **[Mud Hut](https://neutronproject.org/wiki/mudhut/)** — the installer. Gets Adobe apps onto your machine without hand-building a prefix. Collider runs it from its Mud Hut tab; it also runs standalone in a terminal.
 
-Premiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder have been used for paid client work on this stack. See the [status board](https://neutronproject.org/#status) for each application's current status, and [What Neutron does today](https://neutronproject.org/wiki/start/basics/what-neutron-does/) for everything else it covers.
+Premiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder have been used for paid client work on this stack. See the [status board](https://neutronproject.org/#status) for each application's and program's current status, and [What Neutron does today](https://neutronproject.org/wiki/start/basics/what-neutron-does/) for everything else it covers.
 
 ---
 
@@ -480,11 +480,19 @@ https://neutronproject.org/wiki/start/basics/planned/
 
 https://neutronproject.org/wiki/start/help/faq/
 
-*Short answers about running Photoshop, Premiere Pro and the other Adobe apps on Linux with Neutron.*
+*Short answers about running Photoshop, Premiere Pro, the other Adobe apps and other Windows creative programs on Linux with Neutron.*
 
 ### Can you run Adobe Photoshop and Premiere Pro on Linux?
 
-Yes, with Neutron. It runs Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate on Creative Cloud 2026 and 2025, plus Audition and InDesign on 2026. Neutron is in beta; the [status board](https://neutronproject.org/#status) shows where each app stands.
+Yes, with Neutron. It runs Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate on Creative Cloud 2027, 2026 and 2025, Audition and InDesign on 2027 and 2026, Bridge and InCopy on 2027, and Lightroom (the cloud app). Neutron is in beta; the [status board](https://neutronproject.org/#status) shows where each app stands.
+
+### Can I run other Windows programs, like DaVinci Resolve, Pro Tools or Ableton Live?
+
+Yes. Neutron installs other Windows programs into the same prefix as your Adobe apps, the way programs share one Windows install, and each gets its own entry in your app menu. Install one from Collider (**Install a program…** under All apps > Programs) or with `neutron programs install `. It needs Neutron 1.0.0-beta.44 or newer. See [Windows programs](https://neutronproject.org/wiki/neutron/features/programs/).
+
+### Which Windows programs have been tested?
+
+These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Composer, FL Studio 2026, Ableton Live 12, Toon Boom Harmony 27.1 and Storyboard Pro 27.1, AutoCAD 2027, Affinity, Cavalry, vMix 29, CapCut, Filmora and VSDC. Topaz Photo installs and opens; we tested it up to sign-in. The [status board](https://neutronproject.org/#status) has a line on each, and their known issues are on [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
 
 ### Do I need Windows or a virtual machine?
 
@@ -492,7 +500,7 @@ No. The apps run directly on Linux in Neutron's Wine runtime, with GPU accelerat
 
 ### Do I need an Adobe subscription?
 
-Yes. Bring your own Adobe subscription and sign in to your own Adobe account inside the apps. Neutron distributes no Adobe code.
+Yes. Bring your own Adobe subscription and sign in to your own Adobe account inside the apps. Neutron distributes no Adobe code. Other Windows programs need their own license from their maker, as on Windows.
 
 ### How do I install the Adobe apps?
 
@@ -659,7 +667,7 @@ https://neutronproject.org/wiki/neutron/overview/what-it-is/
 
 *The engine, and the one rule that holds it together.*
 
-Neutron is the engine everything else calls. It bundles **Neutron-Wine** (an owned Wine fork), **DXVK** and **vkd3d-proton** (Direct3D → Vulkan), a **DirectComposition bridge**, and an **nvcuda wrapper** — plus every Adobe-specific fix, from locale-loader patches to display handling.
+Neutron is the engine everything else calls. It bundles **Neutron-Wine** (an owned Wine fork), **DXVK** and **vkd3d-proton** (Direct3D → Vulkan), a **DirectComposition bridge**, and an **nvcuda wrapper** — plus every fix for Adobe and the other creative apps, from locale-loader patches to display handling.
 
 All of it is exposed through a single command-line interface. There is no GUI requirement: the `neutron` CLI owns prefixes, environment, registry, and Wine-binary selection, and everything above it (Collider, Mud Hut, your terminal) just calls down into it.
 
