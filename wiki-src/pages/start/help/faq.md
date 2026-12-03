@@ -18,13 +18,17 @@ Yes. Neutron installs other Windows programs into the same prefix as your Adobe 
 
 These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Composer, FL Studio 2026, Ableton Live 12, Toon Boom Harmony 27.1 and Storyboard Pro 27.1, AutoCAD 2027, Affinity, Cavalry, vMix 29, CapCut, Filmora and VSDC. Topaz Photo installs and opens; we tested it up to sign-in. The [status board](/#status) has a line on each, and their known issues are on [Known issues](/wiki/start/help/known-issues/).
 
+### Do I need Adobe apps or an Adobe subscription to run other Windows programs?
+
+No. Other Windows programs don't need any Adobe app or an Adobe account. Each program needs its own license from its maker, as on Windows.
+
 ### Do I need Windows or a virtual machine?
 
 No. The apps run directly on Linux in Neutron's Wine runtime, with GPU acceleration.
 
 ### Do I need an Adobe subscription?
 
-Yes. Bring your own Adobe subscription and sign in to your own Adobe account inside the apps. Neutron distributes no Adobe code. Other Windows programs need their own license from their maker, as on Windows.
+For the Adobe apps, yes. Bring your own Adobe subscription and sign in to your own Adobe account inside the apps. Neutron distributes no Adobe code. Other Windows programs need their own license from their maker, as on Windows.
 
 ### How do I install the Adobe apps?
 
