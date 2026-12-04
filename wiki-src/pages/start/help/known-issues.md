@@ -37,7 +37,6 @@ Only problems seen on current builds are listed here. Problems that have been fi
 - **Photoshop can crash at the Type tool now and then** (Adobe Error Report). We saw it in 2 of about 100 lab runs and are still looking for the cause.
 - **A click on the main window while the Image Size dialog is open brings the main window to the front.** Windows keeps the dialog in front.
 - **Liquify's round brush outline can move less smoothly than on Windows.**
-- **The top edge of the main window can't be grabbed to resize it.** Use a corner or another edge.
 
 ## Premiere Pro
 
