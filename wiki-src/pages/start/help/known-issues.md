@@ -10,7 +10,7 @@ Only problems seen on current builds are listed here. Problems that have been fi
 
 - **At a display scale that isn't a Windows step, parts of the interface land slightly off.** In Premiere Pro, the marked in/out range on the timeline ruler drifts to the right of the selection. Set your desktop to 100, 125, 150, 175, 200, 225, 250 or 300% (see [Choosing a display scale](/wiki/start/basics/display-scale/)). This comes from inside the app, not from Neutron.
 - **With your panel at the top, a window or dialog that remembers its place can open one panel's height lower than you left it, once, the first time after the update.** Move it and it reopens where you leave it. KDE Plasma only.
-- **Resizing a window from its top or left edge can snap it back to where it was.** The other edges work. A fix is coming in the next update. KDE Plasma only.
+- **A window you snap to a screen edge and then drag off comes back at the full-screen size,** instead of the size it had before. KDE Plasma only.
 - **Color emoji are not drawn in program windows** (Cavalry, for one).
 - **On an X11 session, Neutron stays Experimental:** the window fixes in beta 2 are made for Wayland.
 
@@ -38,6 +38,7 @@ Only problems seen on current builds are listed here. Problems that have been fi
 - **Photoshop can crash at the Type tool now and then** (Adobe Error Report). We saw it in 2 of about 100 lab runs and are still looking for the cause.
 - **A click on the main window while the Image Size dialog is open brings the main window to the front.** Windows keeps the dialog in front.
 - **Liquify's round brush outline can move less smoothly than on Windows.**
+- **The top edge of the main window can't be grabbed to resize it.** Use a corner or another edge.
 
 ## Premiere Pro
 
