@@ -228,6 +228,8 @@ https://neutronproject.org/wiki/start/basics/install-collider/
 
 **Collider** is the graphical front door to the whole stack. Download it, click **Set up**, and it installs everything underneath it — the [Neutron](https://neutronproject.org/wiki/neutron/) compatibility engine, its patched Wine runtime and the Mud Hut installer — with no terminal needed. From then on you install and launch your Adobe apps from Collider. This page walks the whole thing end to end.
 
+Only download from hereNeutron is only published at neutronproject.org and github.com/Nico-LaFoucate. A fake copy on GitHub hands out malware (report). Copies anywhere else aren’t ours: don’t download Neutron from them.
+
 Beta — read this firstNeutron is in beta. It's developed on CachyOS with KDE Plasma (Wayland), and users also run it on Fedora, Ubuntu, Bazzite, Nobara and Arch, under GNOME and Hyprland as well as KDE, on NVIDIA, AMD and Intel GPUs. Things break, and you must bring your own legally licensed Adobe software.
 
 ## Before you begin

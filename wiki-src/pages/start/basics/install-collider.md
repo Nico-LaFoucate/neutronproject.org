@@ -7,6 +7,8 @@ description: Install Neutron on Linux and get Adobe Photoshop, Premiere Pro and 
 
 **Collider** is the graphical front door to the whole stack. Download it, click **Set up**, and it installs everything underneath it — the [Neutron](/wiki/neutron/) compatibility engine, its patched Wine runtime and the Mud Hut installer — with no terminal needed. From then on you install and launch your Adobe apps from Collider. This page walks the whole thing end to end.
 
+<div class="callout"><p class="k">Only download from here</p><p>Neutron is only published at <strong>neutronproject.org</strong> and <strong>github.com/Nico-LaFoucate</strong>. A fake copy on GitHub hands out malware (<a href="https://github.com/Nico-LaFoucate/Neutron/discussions/65">report</a>). Copies anywhere else aren&rsquo;t ours: don&rsquo;t download Neutron from them.</p></div>
+
 <div class="callout"><p class="k">Beta — read this first</p><p>Neutron is in beta. It's developed on CachyOS with KDE Plasma (Wayland), and users also run it on Fedora, Ubuntu, Bazzite, Nobara and Arch, under GNOME and Hyprland as well as KDE, on NVIDIA, AMD and Intel GPUs. Things break, and you must bring your own <strong>legally licensed</strong> Adobe software.</p></div>
 
 ## Before you begin
