@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capabilities — Neutron Wiki</title>
-<meta name="description" content="Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop&#x27;s language.">
+<meta name="description" content="Three ways to get Adobe apps in, Bridge and InCopy, removing an app, and apps in your desktop&#x27;s language.">
 <link rel="canonical" href="https://neutronproject.org/wiki/mudhut/features/placeholder/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Neutron">
 <meta property="og:title" content="Capabilities — Neutron Wiki">
-<meta property="og:description" content="Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop&#x27;s language.">
+<meta property="og:description" content="Three ways to get Adobe apps in, Bridge and InCopy, removing an app, and apps in your desktop&#x27;s language.">
 <meta property="og:url" content="https://neutronproject.org/wiki/mudhut/features/placeholder/">
 <meta property="og:image" content="https://neutronproject.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wiki","item":"https://neutronproject.org/wiki/"},{"@type":"ListItem","position":2,"name":"Mud Hut","item":"https://neutronproject.org/wiki/mudhut/"},{"@type":"ListItem","position":3,"name":"Features","item":"https://neutronproject.org/wiki/mudhut/features/"},{"@type":"ListItem","position":4,"name":"Capabilities","item":"https://neutronproject.org/wiki/mudhut/features/placeholder/"}]},{"@type":"TechArticle","headline":"Capabilities","description":"Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop's language.","url":"https://neutronproject.org/wiki/mudhut/features/placeholder/","inLanguage":"en-US","isPartOf":{"@id":"https://neutronproject.org/#website"},"about":{"@id":"https://neutronproject.org/#software"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wiki","item":"https://neutronproject.org/wiki/"},{"@type":"ListItem","position":2,"name":"Mud Hut","item":"https://neutronproject.org/wiki/mudhut/"},{"@type":"ListItem","position":3,"name":"Features","item":"https://neutronproject.org/wiki/mudhut/features/"},{"@type":"ListItem","position":4,"name":"Capabilities","item":"https://neutronproject.org/wiki/mudhut/features/placeholder/"}]},{"@type":"TechArticle","headline":"Capabilities","description":"Three ways to get Adobe apps in, Bridge and InCopy, removing an app, and apps in your desktop's language.","url":"https://neutronproject.org/wiki/mudhut/features/placeholder/","inLanguage":"en-US","isPartOf":{"@id":"https://neutronproject.org/#website"},"about":{"@id":"https://neutronproject.org/#software"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,7 +80,7 @@
 <nav class="crumb"><a href="/wiki/">Wiki</a> <span class="sep">/</span><a href="/wiki/mudhut/">Mud Hut</a> <span class="sep">/</span><a href="/wiki/mudhut/features/">Features</a> <span class="sep">/</span><span>Capabilities</span></nav>
 <div><span class="badge b-feature">Feature</span></div>
 <h1 class="title">Capabilities</h1>
-<p class="subtitle">Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop&#x27;s language.</p>
+<p class="subtitle">Three ways to get Adobe apps in, Bridge and InCopy, removing an app, and apps in your desktop&#x27;s language.</p>
 <p>Mud Hut installs Adobe apps three ways. None of them needs an Adobe sign-in to install.</p>
 <ul>
 <li><strong>Copy from an existing Windows install</strong> — point it at a licensed Windows Adobe install (a dual-boot drive, a backup, or a mounted C: drive) and copy the app in.</li>
@@ -89,6 +89,8 @@
 </ul>
 <h2>Bridge and InCopy</h2>
 <p>Adobe Bridge 2027 and Adobe InCopy 2027 can be installed with <code>mudhut install bridge</code> and <code>mudhut install incopy</code>. Both are on Neutron's tested list: Bridge 17.0.0.92 and InCopy 22.0.0.104. Bridge is Adobe's file browser and brings Camera Raw with it; InCopy is InDesign's companion for editors. They need Mud Hut 0.3.13 or later (<code>neutron update</code> installs it).</p>
+<h2>Remove an app</h2>
+<p><code>mudhut remove &lt;app&gt;</code> removes one Adobe app from a prefix the way Creative Cloud's Remove does: Adobe's own uninstaller runs, and your settings, presets and plug-ins stay. For example <code>mudhut remove mediaencoder --prefix &lt;your Adobe prefix&gt;</code>. With two versions of an app installed, say which one with <code>--version</code> (its year, like <code>2026</code>). <code>--dry-run</code> shows what would be removed and changes nothing. Close your Adobe apps first. An app copied over from Windows (not installed by Adobe's installer) can't be removed this way and is left in place. This needs Mud Hut 0.3.14 (<code>neutron update</code> installs it); with Neutron 1.0.0-beta.50 the app's menu entry goes too.</p>
 <h2>Apps in your desktop's language</h2>
 <p>When Adobe offers an app in the language your desktop uses, Mud Hut installs it in that language, the way Creative Cloud does on Windows. When Adobe has no build in it, the app installs in English and Mud Hut says so.</p>
 <ul>

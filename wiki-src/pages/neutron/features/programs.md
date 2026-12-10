@@ -20,6 +20,14 @@ Neutron installs other Windows programs into your Adobe prefix, the way programs
 - `neutron programs list` shows the programs installed this way.
 - `neutron programs launch <program>` starts one the way its menu entry does. Use its id or its name, as `neutron programs list` shows them.
 
+## Remove a program
+
+`neutron programs remove <program>` uninstalls a program the way Windows' Apps settings does: Neutron runs the program's own uninstaller (a Windows Installer program through `msiexec`), then removes its app-menu entry. Its uninstaller decides which files go; Neutron deletes none, and shared parts other programs use (Visual C++ runtimes, Wine Mono, .NET) stay. Close the program first. This needs Neutron 1.0.0-beta.50 or newer.
+
+- `--quiet` runs it without its window where the program's installer recorded a quiet command.
+- A program whose uninstaller is missing or fails: `--forget` removes only its menu entry and leaves its files.
+- Adobe apps are removed with `mudhut remove <app>` (see [Mud Hut](/wiki/mudhut/features/placeholder/)).
+
 ## Microsoft .NET Framework 4.8
 
 `neutron programs dotnet` adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. `neutron programs install` says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.

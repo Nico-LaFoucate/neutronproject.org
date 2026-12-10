@@ -41,7 +41,7 @@ Per-app status: https://neutronproject.org/#status (the status board). The whole
 ## Mud Hut
 
 - [What Mud Hut is](https://neutronproject.org/wiki/mudhut/overview/what-it-is/): Installs Adobe apps without hand-building a prefix.
-- [Capabilities](https://neutronproject.org/wiki/mudhut/features/placeholder/): Three ways to get Adobe apps in, Bridge and InCopy, and apps in your desktop's language.
+- [Capabilities](https://neutronproject.org/wiki/mudhut/features/placeholder/): Three ways to get Adobe apps in, Bridge and InCopy, removing an app, and apps in your desktop's language.
 - [Common install problems](https://neutronproject.org/wiki/mudhut/troubleshooting/placeholder/): When an install doesn’t go cleanly.
 
 ## Photoshop
