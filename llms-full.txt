@@ -49,6 +49,7 @@ Neutron has three parts: the `neutron` command line with its Wine runtime (the e
 - **InCopy** (Works): InDesign's companion for editors. On Neutron's tested list.
 - **Lightroom CC** (Works): The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.
 - **Acrobat** (Experimental): Acrobat's Protected Mode sandbox cannot run under Wine, and with it on Acrobat does not open, so Neutron turns Protected Mode off when it sets up the prefix and at each launch.
+- **Dynamic Link** (Works): Works between Premiere Pro and After Effects on this release too.
 
 ### Windows programs (beta 2)
 
