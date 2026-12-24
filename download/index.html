@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Neutron for Linux</title>
+<meta name="description" content="Download Collider, the desktop app that installs Neutron and runs Adobe Photoshop, Premiere Pro and other creative apps on Linux. Requirements and first steps.">
+<link rel="canonical" href="https://neutronproject.org/download/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="Download Neutron for Linux">
+<meta property="og:description" content="Download Collider, the desktop app that installs Neutron and runs Adobe Photoshop, Premiere Pro and other creative apps on Linux. Requirements and first steps.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neutron">
+<meta property="og:url" content="https://neutronproject.org/download/">
+<meta property="og:image" content="https://neutronproject.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neutron: your creative apps, running on Linux.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.5;color:var(--ink-dim);margin:0 0 28px}
+.file{font-size:14px;color:var(--ink-dim);margin:14px 0 0;overflow-wrap:anywhere}
+.panel{background:var(--paper-2);border:1px solid #2B3957;border-radius:6px;padding:clamp(20px,3vw,28px)}
+.panel h2,.needs h2{font-size:clamp(32px,3.4vw,44px)}
+.panel [data-steps]{margin-top:22px}
+.panel h3{font-size:17px;font-weight:600;margin:0 0 10px}
+.panel ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.panel li{padding-left:6px;color:var(--ink-dim)}
+.panel li b{color:var(--ink);font-weight:600}
+.js .panel{min-height:390px}
+.js .panel h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.needs .tbl th{width:27%;font-weight:600;padding-block:14px}
+.needs .tbl td{color:var(--ink-dim);padding-block:14px}
+pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper-2);border:1px solid #2B3957;border-radius:6px;font:14px/1.7 var(--f-mono)}
+</style>
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="mark">
+      <svg width="24" height="22" viewBox="0 0 26 22" aria-hidden="true">
+        <ellipse cx="7" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <ellipse cx="19" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <circle cx="13" cy="11" r="5.2" fill="#0A0E16"/>
+        <circle cx="13" cy="11" r="4" fill="#E9EEF6"/>
+        <circle cx="21.5" cy="4.5" r="1.8" fill="#FC3D21"/>
+      </svg>
+      NEUTRON
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a class="lnk" href="/#status">Apps</a>
+      <a class="lnk" href="/#setup">Setup</a>
+      <a class="lnk" href="/#why">Why Linux</a>
+      <a class="lnk" href="/wiki/">Wiki</a>
+      <a class="lnk" href="/#support">Support</a>
+      <a class="lnk" href="https://github.com/Nico-LaFoucate/Neutron">GitHub</a>
+    </nav>
+    <a class="btn btn-a" href="/download/" aria-current="page">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h1 class="page">Download Collider</h1>
+      <p class="lead">It's one file. Open it, click Set up, and it installs everything Neutron needs. Then you pick your apps.</p>
+      <a class="btn btn-a btn-lg" href="https://github.com/Nico-LaFoucate/Collider/releases/latest/download/Collider-x86_64.AppImage">Download for Linux</a>
+      <p class="file">Collider-x86_64.AppImage, from <span class="nw">github.com/Nico-LaFoucate</span></p>
+      <p class="warn"><strong>Only download Neutron from neutronproject.org or <span class="nw">github.com/Nico-LaFoucate</span>.</strong> A fake copy on GitHub hands out malware. Copies anywhere else aren&rsquo;t ours.</p>
+    </div>
+    <div class="panel" id="open">
+      <h2>Open the file</h2>
+      <p class="txt" style="margin:0 0 14px">Open it from your Downloads folder, not from the browser's download list.<span id="ask" hidden> Which desktop do you use?</span></p>
+      <div class="pills" id="desks" role="group" aria-label="Your desktop" hidden>
+          <button type="button" data-desk="kde" aria-pressed="true">KDE Plasma</button>
+          <button type="button" data-desk="gnome" aria-pressed="false">GNOME</button>
+          <button type="button" data-desk="cinnamon" aria-pressed="false">Cinnamon</button>
+          <button type="button" data-desk="cosmic" aria-pressed="false">COSMIC</button>
+      </div>
+        <div data-steps="kde"><h3>KDE Plasma</h3><ol><li>In Dolphin, double-click the file.</li><li>Click <b>Launch</b>, then <b>Continue</b>.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
+        <div data-steps="gnome"><h3>GNOME</h3><ol><li>In Files, right-click the file and choose <b>Properties</b>. On Ubuntu, skip Open With Disk Image Mounter.</li><li>Scroll down and turn on <b>Executable as Program</b>.</li><li>Close the window, then double-click the file.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
+        <div data-steps="cinnamon"><h3>Cinnamon</h3><ol><li>In the file manager, right-click the file and choose <b>Properties</b>.</li><li>Open <b>Permissions</b> and tick <b>Allow executing file as program</b>.</li><li>Close the window, then double-click the file.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
+        <div data-steps="cosmic"><h3>COSMIC</h3><ol><li>In COSMIC Files, double-click the file.</li><li>Click <b>Set and launch</b>.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="needs" style="border-bottom:0">
+  <div class="wrap grid2">
+    <div>
+      <h2>Will it run on your computer?</h2>
+      <table class="tbl"><tbody>
+        <tr><th scope="row">Linux</th><td>64-bit Ubuntu 24.04 or later, Fedora 40 or later, openSUSE Tumbleweed, or current Arch, CachyOS or Manjaro.</td></tr>
+        <tr><th scope="row">Desktop</th><td>KDE Plasma, GNOME or Hyprland on Wayland. X11 sessions, such as Linux Mint's default, are experimental.</td></tr>
+        <tr><th scope="row">Graphics</th><td>NVIDIA, AMD or Intel, with current drivers. <a class="ln" href="/wiki/start/basics/install-collider/">Notes for your card</a></td></tr>
+        <tr><th scope="row">Display scale</th><td>100, 125, 150, 175, 200, 225, 250 or 300%. <a class="ln" href="/wiki/start/basics/display-scale/">Choosing a display scale</a></td></tr>
+        <tr><th scope="row">Disk space</th><td>About 8 GB, plus your Adobe apps.</td></tr>
+        <tr><th scope="row">Adobe</th><td>Your own subscription. You sign in inside each app.</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h2>Prefer a terminal?</h2>
+      <p class="txt" style="margin:0 0 16px">These two commands do the same thing. If packages are missing, setup shows you the command and asks before installing them.</p>
+      <pre>curl -LO https://github.com/Nico-LaFoucate/neutron/releases/latest/download/neutron
+python3 neutron setup</pre>
+      <h2 style="margin-top:48px">What setup downloads</h2>
+      <p class="txt" style="margin:0">Neutron's Wine runtime and Mud Hut from GitHub, the Visual C++ runtimes and GDI+ from Microsoft, Microsoft's core fonts from a pinned mirror, and the Creative Cloud package from Adobe.</p>
+      <p class="txt" style="margin:28px 0 0">The <a class="ln" href="/wiki/start/basics/install-collider/">full install guide</a> covers every step. Stuck? Read <a class="ln" href="/wiki/start/help/troubleshooting/">Troubleshooting</a> or <a class="ln" href="/wiki/start/help/report-a-problem/">report a problem</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="/download/">Download</a>
+      <a href="/status/">Status board</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/wiki/start/help/faq/">Common questions</a>
+      <a href="/wiki/start/help/known-issues/">Known issues</a>
+      <a href="https://github.com/Nico-LaFoucate/Neutron/issues">Report a bug</a>
+      <a href="/architecture/">Architecture</a>
+      <a href="/wiki/project/press/press-kit/">Press kit</a>
+    </div>
+    <p class="disclaimer">Neutron and neutron-wine: LGPL-2.1-or-later. Collider and Mud Hut: Apache 2.0.</p>
+    <p class="disclaimer">Neutron is an independent project by Nico LaFoucate and Ficus Media Group. Adobe and its product names are trademarks of Adobe Inc. Neutron is not affiliated with or endorsed by Adobe. You must own a valid license for any Adobe software you run. Neutron distributes no Adobe code and modifies no Adobe software.*</p>
+    <p class="disclaimer">Wiki + site text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Logos and Neutron/Collider/Mud Hut branding: reserved. Site code (HTML/CSS/JS): <a href="https://opensource.org/license/mit">MIT</a>.</p>
+    <p class="disclaimer">* Neutron never modifies Adobe's program files; it changes one display setting in Adobe's own preferences (DS.DisableDirectXDisplay in Debug Database.txt) and adds three compatibility flags to aescripts panels' manifest.xml (original backed up).</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+<script>
+/* One desktop's steps at a time. Without JavaScript all four show, each under its name. */
+(function(){
+  var box = document.getElementById('open'), desks = document.getElementById('desks');
+  document.documentElement.classList.add('js');
+  desks.hidden = document.getElementById('ask').hidden = false;
+  function show(k){
+    desks.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.desk === k); });
+    box.querySelectorAll('[data-steps]').forEach(function(d){ d.hidden = d.dataset.steps !== k; });
+  }
+  desks.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) show(b.dataset.desk); });
+  show('kde');
+})();
+</script>
+</body>
+</html>

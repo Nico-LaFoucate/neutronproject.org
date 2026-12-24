@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status board: Adobe and Windows apps on Linux with Neutron</title>
+<meta name="description" content="What works in each app, by release: Photoshop, Premiere Pro, After Effects and the rest of Creative Cloud 2027, 2026 and 2025, plus DaVinci Resolve, VEGAS Pro, Pro Tools and more.">
+<link rel="canonical" href="https://neutronproject.org/status/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="Status board: Adobe and Windows apps on Linux with Neutron">
+<meta property="og:description" content="What works in each app, by release: Photoshop, Premiere Pro, After Effects and the rest of Creative Cloud 2027, 2026 and 2025, plus DaVinci Resolve, VEGAS Pro, Pro Tools and more.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neutron">
+<meta property="og:url" content="https://neutronproject.org/status/">
+<meta property="og:image" content="https://neutronproject.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neutron: your creative apps, running on Linux.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="mark">
+      <svg width="24" height="22" viewBox="0 0 26 22" aria-hidden="true">
+        <ellipse cx="7" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <ellipse cx="19" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <circle cx="13" cy="11" r="5.2" fill="#0A0E16"/>
+        <circle cx="13" cy="11" r="4" fill="#E9EEF6"/>
+        <circle cx="21.5" cy="4.5" r="1.8" fill="#FC3D21"/>
+      </svg>
+      NEUTRON
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a class="lnk" href="/#status" aria-current="true">Apps</a>
+      <a class="lnk" href="/#setup">Setup</a>
+      <a class="lnk" href="/#why">Why Linux</a>
+      <a class="lnk" href="/wiki/">Wiki</a>
+      <a class="lnk" href="/#support">Support</a>
+      <a class="lnk" href="https://github.com/Nico-LaFoucate/Neutron">GitHub</a>
+    </nav>
+    <a class="btn btn-a" href="/download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section id="status">
+  <div class="wrap">
+    <p class="eyebrow">Application support</p>
+    <h1 class="page">What actually works</h1>
+    <p class="sec-note">Status reflects real use on the reference environment, not theoretical compatibility. Support is tracked per release — a fix landing on one version does not automatically carry to the next.</p>
+
+    <div class="board">
+      <div class="board-head">
+        <span class="live">Status board</span>
+        <div class="relpick">
+          <label for="release">Release</label>
+          <select id="release" aria-label="Select Creative Cloud release">
+            <option value="2025">Creative Cloud 2025</option>
+            <option value="2026">Creative Cloud 2026</option>
+            <option value="2027" selected>Creative Cloud 2027</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ================= CC 2025 ================= -->
+      <div class="relset" data-rel="2025" hidden>
+        <div class="row">
+          <div class="app">Premiere Pro <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Stable for editing and delivery. Used for paid client work. Playback pacing, panel rendering, and native export muxing are all solved.</div>
+        </div>
+        <div class="row">
+          <div class="app">Photoshop <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Stable for day-to-day work.</div>
+        </div>
+        <div class="row">
+          <div class="app">Lightroom Classic <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Stable for cataloging, developing, and export. The interface takes several seconds to paint in when the app starts; this comes from inside the app, not from Neutron.</div>
+        </div>
+        <div class="row">
+          <div class="app">Illustrator <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Documents open and the artboard, panels and toolbars render correctly. A whole-window shear — the interface skewed a little further with every row — turned out to be Wine discarding the stride Illustrator supplies with its bitmaps.</div>
+        </div>
+        <div class="row">
+          <div class="app">Animate <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Canvas, panels and playback all work. Its home screen is sometimes blank — a bug that also happens on Windows — so start from File → New.</div>
+        </div>
+        <div class="row">
+          <div class="app">After Effects <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">The composition viewer and its on-canvas overlays render, at display refresh rate.</div>
+        </div>
+        <div class="row">
+          <div class="app">Media Encoder <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Renders and displays correctly, and a full export completed and muxed properly end to end. Usable for real encoding work.</div>
+        </div>
+        <div class="row">
+          <div class="app">Audition <span class="tier t-likely">Likely</span></div>
+          <div class="bar"><span class="seg on-likely"></span><span class="seg on-likely"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+          <div class="detail">Tested on Creative Cloud 2026 (see the 2026 tab). Its fixes are in Neutron's Wine, so the 2025 build should run as well, but it hasn't been tried.</div>
+        </div>
+        <div class="row">
+          <div class="app">InDesign <span class="tier t-likely">Likely</span></div>
+          <div class="bar"><span class="seg on-likely"></span><span class="seg on-likely"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+          <div class="detail">Tested on Creative Cloud 2026 (see the 2026 tab). Its fixes are in Neutron's Wine, so the 2025 build should run as well, but it hasn't been tried.</div>
+        </div>
+        <div class="row">
+          <div class="app">Lightroom CC <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.</div>
+        </div>
+        <div class="row row-feature">
+          <div class="app">Dynamic Link <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">A full round trip between Premiere Pro and After Effects works, and either app can open the other from its Dynamic Link menu (runtime 11.10-118 or later). Comps update live across the link.</div>
+        </div>
+      </div>
+
+      <!-- ================= CC 2026 ================= -->
+      <div class="relset" data-rel="2026" hidden>
+        <div class="row">
+          <div class="app">Photoshop <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Stable for day-to-day work on this release.</div>
+        </div>
+        <div class="row">
+          <div class="app">Premiere Pro <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release. It inherited the 2025 fixes without needing new engine work.</div>
+        </div>
+        <div class="row">
+          <div class="app">Lightroom Classic <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Installed and launches on this release.</div>
+        </div>
+        <div class="row">
+          <div class="app">Illustrator <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Installs and runs on this release.</div>
+        </div>
+        <div class="row">
+          <div class="app">Animate <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Adobe stopped updating Animate in 2024, so Creative Cloud 2026 installs the same app as 2025. It runs on this release: canvas, panels and playback all work. Its home screen is sometimes blank — a bug that also happens on Windows — so start from File → New.</div>
+        </div>
+        <div class="row">
+          <div class="app">After Effects <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Installs and runs on this release. It has been used for day-to-day work.</div>
+        </div>
+        <div class="row">
+          <div class="app">Media Encoder <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Installs and runs on this release.</div>
+        </div>
+        <div class="row">
+          <div class="app">Audition <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release: recording, playback and effects work, and its Learn panel renders.</div>
+        </div>
+        <div class="row">
+          <div class="app">InDesign <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release: new documents, typing and the Type → Font menu work.</div>
+        </div>
+        <div class="row">
+          <div class="app">Lightroom CC <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.</div>
+        </div>
+        <div class="row row-feature">
+          <div class="app">Dynamic Link <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">A full round trip between Premiere Pro and After Effects works on this release, and either app can open the other from its Dynamic Link menu — tested both ways (runtime 11.10-118 or later).</div>
+        </div>
+      </div>
+
+      <!-- ================= CC 2027 ================= -->
+      <div class="relset" data-rel="2027">
+        <div class="row">
+          <div class="app">Photoshop <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release the same as 2026. Its tip videos play with runtime 11.10-206 or later.</div>
+        </div>
+        <div class="row">
+          <div class="app">Premiere Pro <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release the same as 2026: projects, playback, Effect Controls and export.</div>
+        </div>
+        <div class="row">
+          <div class="app">Lightroom Classic <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Lightroom Classic 16 runs the same as 15.6: Library, Develop, AI Denoise, export and Edit In.</div>
+        </div>
+        <div class="row">
+          <div class="app">Illustrator <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release the same as 2026. Installing it needs Mud Hut 0.3.11 or later (neutron update installs it).</div>
+        </div>
+        <div class="row">
+          <div class="app">Animate <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release the same as 2026: canvas, drawing, frames and playback.</div>
+        </div>
+        <div class="row">
+          <div class="app">After Effects <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release the same as 2026: compositions, preview and Render Queue export. With After Effects 2026 installed beside it, use Neutron 1.0.0-beta.42 or later.</div>
+        </div>
+        <div class="row">
+          <div class="app">Media Encoder <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release the same as 2026: queue and export.</div>
+        </div>
+        <div class="row">
+          <div class="app">Audition <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release the same as 2026: playback with level meters, effects and multitrack sessions.</div>
+        </div>
+        <div class="row">
+          <div class="app">InDesign <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Runs on this release: new documents, typing, the Type → Font menu and PDF export. On its first launch InDesign analyzes every installed font once for its Find Similar Fonts feature. This runs in the background on one CPU core for about 10 to 15 minutes, and InDesign can be used meanwhile. If InDesign is closed before it finishes, it starts over on the next launch.</div>
+        </div>
+        <div class="row">
+          <div class="app">Bridge <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Adobe's file browser, which brings Camera Raw with it. On Neutron's tested list. Camera Raw from Bridge runs at about 60 frames per second when you pan or drag a slider.</div>
+        </div>
+        <div class="row">
+          <div class="app">InCopy <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">InDesign's companion for editors. On Neutron's tested list.</div>
+        </div>
+        <div class="row">
+          <div class="app">Lightroom CC <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">The cloud app, distinct from Lightroom Classic. Lightroom 10 needs runtime 11.10-206 or later; earlier runtimes stop at startup. Its cloud and local libraries open, photos can be edited, and its round buttons draw correctly.</div>
+        </div>
+        <div class="row">
+          <div class="app">Acrobat <span class="tier t-exp">Experimental</span></div>
+          <div class="bar"><span class="seg on-exp"></span><span class="seg on-exp"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+          <div class="detail">Acrobat's Protected Mode sandbox cannot run under Wine, and with it on Acrobat does not open, so Neutron turns Protected Mode off when it sets up the prefix and at each launch.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board board-programs">
+      <div class="board-head">
+        <span class="live">Windows programs</span>
+        <span>Beta 2</span>
+      </div>
+        <div class="row">
+          <div class="app">Avid Media Composer <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Starts and gets past every start-up step. Tested in our lab and on our own desktop.</div>
+        </div>
+        <div class="row">
+          <div class="app">Avid Pro Tools <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Audio devices work in exclusive mode, and files dragged in from your file manager import. Tested in our lab and on our own desktop.</div>
+        </div>
+        <div class="row">
+          <div class="app">FL Studio 2026 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Tested in our lab.</div>
+        </div>
+        <div class="row">
+          <div class="app">VEGAS Pro 2027 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">It needs Microsoft .NET Framework 4.8, which Neutron adds on request. On NVIDIA, clips decode on the GPU and &ldquo;Hardware Encoder: NVIDIA&rdquo; renders on the GPU.</div>
+        </div>
+        <div class="row">
+          <div class="app">Toon Boom Harmony 27.1 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Moving it to another monitor lays it out for that monitor's scale.</div>
+        </div>
+        <div class="row">
+          <div class="app">Toon Boom Storyboard Pro 27.1 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Tested in our lab.</div>
+        </div>
+        <div class="row">
+          <div class="app">AutoCAD 2027 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Installs from Autodesk's web installer, and the Autodesk sign-in comes back from your browser.</div>
+        </div>
+        <div class="row">
+          <div class="app">DaVinci Resolve 21.2 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Editing, playback, and rendering to DNxHR, H.264 and H.265.</div>
+        </div>
+        <div class="row">
+          <div class="app">Affinity <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">The UI and the canvas both draw, and the Welcome window stays in front of the main window.</div>
+        </div>
+        <div class="row">
+          <div class="app">Cavalry <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Its sign-in comes back from your browser.</div>
+        </div>
+        <div class="row">
+          <div class="app">Ableton Live 12 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Its sign-in comes back from your browser.</div>
+        </div>
+        <div class="row">
+          <div class="app">vMix 29 <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Recording (MP4, AVI and the FFMPEG page) and GT Title Designer work.</div>
+        </div>
+        <div class="row">
+          <div class="app">CapCut <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">On NVIDIA, it exports H.264 and H.265.</div>
+        </div>
+        <div class="row">
+          <div class="app">Filmora <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">It keeps GPU acceleration on.</div>
+        </div>
+        <div class="row">
+          <div class="app">VSDC <span class="tier t-beta">Works</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg on-beta"></span></div>
+          <div class="detail">Tested in our lab.</div>
+        </div>
+        <div class="row">
+          <div class="app">Topaz Photo <span class="tier t-none">Up to sign-in</span></div>
+          <div class="bar"><span class="seg on-beta"></span><span class="seg on-beta"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+          <div class="detail">Installs and opens; we tested it up to sign-in.</div>
+        </div>
+    </div>
+    <p class="board-more">Other Windows programs go into your Adobe prefix, the way programs share one Windows install, and each gets its own entry in your app menu. These were tested in our lab during the beta 2 work, the Avid apps also on our own desktop. <a href="/wiki/neutron/features/programs/">Installing Windows programs →</a></p>
+
+    <div class="legend">
+      <span><i class="chip" style="background:#2BB673"></i>Works — usable for real work</span>
+      <span><i class="chip" style="background:var(--amber)"></i>Partial — launches, major gaps</span>
+      <span><i class="chip" style="background:#5B87C4"></i>Likely — inherited fixes, unverified</span>
+      <span><i class="chip" style="background:#FF4F33"></i>Not working — confirmed broken</span>
+      <span><i class="chip" style="background:var(--line-soft);border:1px solid var(--line)"></i>Untested — assume broken</span>
+      <span><i class="chip" style="background:#9B7BEA"></i>Planned — not supported yet</span>
+      <span><i class="chip" style="background:var(--sky)"></i>Experimental — runs, with caveats</span>
+    </div>
+
+    <p class="board-more">Beyond the apps: installs and updates straight from Adobe, GPU acceleration, pen tablets, plugins and more. <a href="/wiki/start/basics/what-neutron-does/">What Neutron does today →</a></p>
+    <p class="board-more">On Linux: <a href="/wiki/photoshop/status/overview/">Photoshop</a> · <a href="/wiki/premiere/status/overview/">Premiere Pro</a> · <a href="/wiki/aftereffects/status/overview/">After Effects</a> · <a href="/wiki/lightroom/status/overview/">Lightroom Classic</a> · <a href="/wiki/start/help/faq/">Common questions</a> · <a href="/wiki/start/basics/tested-builds/">Tested Adobe builds</a></p>
+    <p class="board-more">Running it on your own setup? <a href="https://github.com/Nico-LaFoucate/Neutron/discussions/new?category=compatibility-reports">Share a compatibility report</a> · <a href="https://github.com/Nico-LaFoucate/Neutron/discussions/categories/compatibility-reports">Read reports from users</a></p>
+
+    <div class="reqs">
+      <div class="req">
+        <span class="reqkey">Display server</span>
+        <div class="reqval">
+          <p><b>Wayland.</b> Every fix here is developed and verified on a Wayland session. On an X11 session, Neutron stays Experimental: the window fixes in beta 2 are made for Wayland.</p>
+          <details class="why">
+            <summary>Why Wayland, specifically</summary>
+            <p>X11 applies a single global scaling factor across every connected display, so a mixed-resolution setup can only ever be correct on one of them. A colorist running a 4K reference monitor beside a 1080p interface display, or an illustrator working across a laptop panel and a pen display, hits that limit immediately — and it is architectural, not a bug awaiting a fix. Multi-monitor at differing resolutions and scales is ordinary in professional creative work, so Wayland is the target.</p>
+          </details>
+        </div>
+      </div>
+
+      <ul class="specstrip">
+        <li><span>Reference environment</span> CachyOS · KDE Plasma (Wayland) · RTX 5070 on nvidia-open · ntsync kernel</li>
+        <li><span>Other setups</span> Users also run Neutron on Fedora, Ubuntu, Bazzite, Nobara and Arch, under GNOME and Hyprland, on NVIDIA, AMD and Intel GPUs. On AMD, Photoshop and Premiere Pro 2026 use the GPU; on Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics. <a href="https://github.com/Nico-LaFoucate/Neutron/issues">Reports welcome</a></li>
+        <li><span>Licensing</span> Bring your own Adobe subscription — no Adobe code is distributed</li>
+      </ul>
+    </div>
+  </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="/download/">Download</a>
+      <a href="/status/">Status board</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/wiki/start/help/faq/">Common questions</a>
+      <a href="/wiki/start/help/known-issues/">Known issues</a>
+      <a href="https://github.com/Nico-LaFoucate/Neutron/issues">Report a bug</a>
+      <a href="/architecture/">Architecture</a>
+      <a href="/wiki/project/press/press-kit/">Press kit</a>
+    </div>
+    <p class="disclaimer">Neutron and neutron-wine: LGPL-2.1-or-later. Collider and Mud Hut: Apache 2.0.</p>
+    <p class="disclaimer">Neutron is an independent project by Nico LaFoucate and Ficus Media Group. Adobe and its product names are trademarks of Adobe Inc. Neutron is not affiliated with or endorsed by Adobe. You must own a valid license for any Adobe software you run. Neutron distributes no Adobe code and modifies no Adobe software.*</p>
+    <p class="disclaimer">Wiki + site text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Logos and Neutron/Collider/Mud Hut branding: reserved. Site code (HTML/CSS/JS): <a href="https://opensource.org/license/mit">MIT</a>.</p>
+    <p class="disclaimer">* Neutron never modifies Adobe's program files; it changes one display setting in Adobe's own preferences (DS.DisableDirectXDisplay in Debug Database.txt) and adds three compatibility flags to aescripts panels' manifest.xml (original backed up).</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+<script>
+(function(){
+  var sel = document.getElementById('release');
+  if(!sel) return;
+  var sets = document.querySelectorAll('.relset');
+  function show(v){
+    for (var i=0;i<sets.length;i++){
+      sets[i].hidden = (sets[i].getAttribute('data-rel') !== v);
+    }
+  }
+  sel.addEventListener('change', function(){ show(sel.value); });
+  show(sel.value);
+})();
+</script>
+</body>
+</html>

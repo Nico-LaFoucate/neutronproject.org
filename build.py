@@ -2,7 +2,8 @@
 """Build the Neutron wiki: Markdown in wiki-src/ -> static pages in wiki/.
 
     python3 build.py           regenerate wiki/, sitemap.xml, llms.txt and llms-full.txt
-    python3 build.py --check   exit 1 if the committed output is out of date
+    python3 build.py --check   exit 1 if the committed output is out of date, or if the home page's
+                               app tables disagree with the full board in status/index.html
 
 Edit wiki-src/, never wiki/: everything under wiki/ is generated and overwritten.
 
@@ -38,6 +39,8 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "wiki-src"
 OUT = ROOT / "wiki"
 SITEMAP = ROOT / "sitemap.xml"
+# Hand-written pages beside the home page (site.css, site.js); listed in the sitemap.
+PAGES = ["/download/", "/status/", "/why-linux/", "/architecture/"]
 
 BADGE = {"fix": "Fixed", "feature": "Feature", "issue": "Known issue", "guide": "Guide", "stub": "Being written"}
 STUB = ('<div class="stub-note"><b>This page is being written.</b> The structure is in place; the content '
@@ -362,7 +365,7 @@ def redirect_script(routes):
 def build():
     nav, sections = load()
     template = (SRC / "template.html").read_text(encoding="utf-8")
-    files, index, routes, sitemap_urls = {}, [], [], ["/", url()]
+    files, index, routes, sitemap_urls = {}, [], [], ["/"] + PAGES + [url()]
 
     def emit(route, title, description, content, head_extra="", in_sitemap=True, trail=(), article=None):
         rel = Path(*route, "index.html") if route else Path("index.html")
@@ -472,8 +475,8 @@ def md_text(md):
 
 
 def status_board():
-    """The home page's status board as Markdown (it is the canonical per-app status)."""
-    page_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    """The status board (/status/) as Markdown (it is the canonical per-app status)."""
+    page_html = (ROOT / "status" / "index.html").read_text(encoding="utf-8")
     out = []
     for rel in re.findall(r'data-rel="(\d{4})"', page_html):
         block = re.search(r'data-rel="%s".*?(?=data-rel="\d{4}"|<div class="board board-programs"|<div class="legend")' % rel,
@@ -491,6 +494,27 @@ def status_board():
             out.append("- **%s** (%s): %s" % (plain(app), plain(tier), plain(det)))
         out.append("")
     return "\n".join(out).strip()
+
+
+def board_mismatches():
+    """Differences between the home page's short app tables and the full board on /status/."""
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    board, rel = {}, None
+    for line in status_board().split("\n"):
+        if line.startswith("### "):
+            rel = line.split()[-1] if "Creative Cloud" in line else "programs"
+        m = re.match(r"- \*\*(.+?)\*\* \((.+?)\)", line)
+        if m:
+            board[(m.group(1), rel)] = m.group(2)
+    short = {}
+    for table, cols in (("home-adobe", ["2027", "2026", "2025"]), ("home-programs", ["programs"])):
+        body = re.search(r'id="%s".*?<tbody>(.*?)</tbody>' % table, home, re.S).group(1)
+        for name, cells in re.findall(r"<tr.*?<b>(.*?)</b>.*?</th>(.*?)</tr>", body, re.S):
+            for col, cell in zip(cols, re.findall(r"<td[^>]*>(.*?)</td>", cells, re.S)):
+                if "Not listed" not in cell:
+                    short[(plain(name), col)] = plain(cell)
+    return ["%s (%s): home page says %s, /status/ says %s" % (k[0], k[1], short.get(k, "nothing"), board.get(k, "nothing"))
+            for k in sorted(set(short) | set(board)) if short.get(k) != board.get(k)]
 
 
 def llms_index(sections):
@@ -542,8 +566,12 @@ def main():
         for name, text in llms.items():
             if not (ROOT / name).exists() or (ROOT / name).read_text(encoding="utf-8") != text:
                 problems.append("%s is out of date" % name)
+        mismatches = board_mismatches()
+        if mismatches:
+            print("The home page and /status/ disagree; edit both by hand\n  " + "\n  ".join(mismatches))
         if problems:
             print("Out of date; run python3 build.py\n  " + "\n  ".join(problems))
+        if problems or mismatches:
             return 1
         print("wiki/ is up to date (%d files)" % len(files))
         return 0

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Neutron is built: engine, launcher and installer</title>
+<meta name="description" content="Neutron, Collider and Mud Hut: what each part does, where the compatibility fixes live, and how the pieces fit together.">
+<link rel="canonical" href="https://neutronproject.org/architecture/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="How Neutron is built: engine, launcher and installer">
+<meta property="og:description" content="Neutron, Collider and Mud Hut: what each part does, where the compatibility fixes live, and how the pieces fit together.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neutron">
+<meta property="og:url" content="https://neutronproject.org/architecture/">
+<meta property="og:image" content="https://neutronproject.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neutron: your creative apps, running on Linux.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="mark">
+      <svg width="24" height="22" viewBox="0 0 26 22" aria-hidden="true">
+        <ellipse cx="7" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <ellipse cx="19" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <circle cx="13" cy="11" r="5.2" fill="#0A0E16"/>
+        <circle cx="13" cy="11" r="4" fill="#E9EEF6"/>
+        <circle cx="21.5" cy="4.5" r="1.8" fill="#FC3D21"/>
+      </svg>
+      NEUTRON
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a class="lnk" href="/#status">Apps</a>
+      <a class="lnk" href="/#setup">Setup</a>
+      <a class="lnk" href="/#why">Why Linux</a>
+      <a class="lnk" href="/wiki/">Wiki</a>
+      <a class="lnk" href="/#support">Support</a>
+      <a class="lnk" href="https://github.com/Nico-LaFoucate/Neutron">GitHub</a>
+    </nav>
+    <a class="btn btn-a" href="/download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section id="projects" style="background:rgba(15,21,34,.72)">
+  <div class="wrap">
+    <p class="eyebrow">Three projects, one stack</p>
+    <h1 class="page">How the pieces divide</h1>
+    <p class="sec-note">Each project owns one job and does not reach into the others. That separation is deliberate: it keeps compatibility work testable without a GUI, and keeps the launcher replaceable.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-top">
+          <h3>Neutron</h3>
+          <span class="role">Engine</span>
+        </div>
+        <span class="lic">LGPL-2.1-or-later</span>
+        <p>Neutron-Wine, DXVK, vkd3d-proton, a DirectComposition bridge, and an nvcuda wrapper — plus every Adobe-specific fix, from locale loader patches to display handling. Everything is exposed through a command-line interface. No GUI required. The patched runtime lives in <a href="https://github.com/Nico-LaFoucate/neutron-wine">neutron-wine</a>.</p>
+        <a class="go" href="https://github.com/Nico-LaFoucate/Neutron">github.com/Nico-LaFoucate/Neutron →</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <h3>Collider</h3>
+          <span class="role">Launcher</span>
+        </div>
+        <span class="lic">Apache 2.0</span>
+        <p>A desktop application that finds your installed apps, checks that a prefix is healthy, launches it, and supervises it until it exits. It calls the Neutron CLI for anything compatibility-related and holds no fixes of its own.</p>
+        <a class="go" href="https://github.com/Nico-LaFoucate/Collider">github.com/Nico-LaFoucate/Collider →</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <h3>Mud Hut</h3>
+          <span class="role">Installer</span>
+        </div>
+        <span class="lic">Apache 2.0</span>
+        <p>A command-line installer that gets Adobe applications onto your machine without hand-building a prefix. Collider runs it from its Mud Hut tab, and it runs standalone for anyone who prefers a terminal.</p>
+        <a class="go" href="https://github.com/Nico-LaFoucate/Mud-Hut">github.com/Nico-LaFoucate/Mud-Hut →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="mission">
+  <div class="wrap">
+    <p class="eyebrow">Architecture</p>
+    <h2>Where the fixes live</h2>
+    <p class="sec-note">Adobe's apps aren't broken: they run fine on Windows. Wherever they misbehave under Wine, the gap is on Wine's side, and that's where Neutron patches. One rule holds the project together: the launcher never touches compatibility.</p>
+
+<figure class="arch">
+<svg class="arch-wide" viewBox="0 0 1000 870" role="img" aria-labelledby="archtitle archdesc">
+  <title id="archtitle">Neutron architecture</title>
+  <desc id="archdesc">Three entry points — the Collider GUI launcher, the Mud Hut installer, or a terminal — all call the Neutron command line interface. A contract boundary separates them from the engine: nothing above the line owns compatibility logic. Below it, Neutron owns prefixes, environment, registry and Wine binary selection. Neutron drives the runtime, in which Neutron-Wine hosts the Adobe application alongside DXVK, vkd3d-proton, a DirectComposition bridge and an nvcuda wrapper. The runtime sits on Vulkan, the GPU, and the Linux kernel.</desc>
+
+  <!-- ============================================================
+       TIER 1 — COCKPIT
+       ============================================================ -->
+  <text class="zone mid" x="500" y="46">COCKPIT</text>
+  <text class="zonesub mid" x="500" y="66">entry points</text>
+  <line class="rule" x1="60" y1="84" x2="940" y2="84"/>
+
+  <rect class="box" x="60" y="110" width="270" height="76"/>
+  <text class="nm mid" x="195" y="146">Collider</text>
+  <text class="sub mid" x="195" y="168">GUI launcher · Apache 2.0</text>
+
+  <rect class="box" x="365" y="110" width="270" height="76"/>
+  <text class="nm mid" x="500" y="146">Mud Hut</text>
+  <text class="sub mid" x="500" y="168">CLI installer</text>
+
+  <rect class="box box-ghost" x="670" y="110" width="270" height="76"/>
+  <text class="nm nm-ghost mid" x="805" y="146">your terminal</text>
+  <text class="sub mid" x="805" y="168">neutron, invoked directly</text>
+
+  <!-- feeds: down, along a single bus, into one spine -->
+  <path class="wire" d="M195,186 V214"/>
+  <path class="wire" d="M500,186 V214"/>
+  <path class="wire" d="M805,186 V214"/>
+  <path class="wire" d="M195,214 H805"/>
+  <path class="wire" d="M500,214 V250"/>
+  <polygon class="head" points="500,260 493,246 507,246"/>
+
+  <!-- ============================================================
+       BOUNDARY — its own band, nothing else lives here
+       ============================================================ -->
+  <line class="bound" x1="60" y1="292" x2="372" y2="292"/>
+  <line class="bound" x1="628" y1="292" x2="940" y2="292"/>
+  <rect class="boundtag" x="388" y="278" width="224" height="28" rx="2"/>
+  <text class="boundtxt mid" x="500" y="297">CONTRACT · neutron CLI</text>
+  <text class="boundnote mid" x="500" y="326">nothing above owns compatibility logic</text>
+
+  <!-- ============================================================
+       TIER 2 — ENGINE
+       ============================================================ -->
+  <text class="zone zone-hot mid" x="500" y="352">ENGINE</text>
+  <text class="zonesub mid" x="500" y="372">Neutron · LGPL-2.1-or-later</text>
+  <line class="rule rule-hot" x1="60" y1="390" x2="940" y2="390"/>
+
+  <rect class="box box-hot" x="60" y="416" width="880" height="80"/>
+  <text class="nm nm-hot mid" x="500" y="452">neutron</text>
+  <text class="sub sub-hot mid" x="500" y="476">prefixes · environment · registry · Wine binary selection · per-app launch settings</text>
+
+  <path class="wire" d="M500,496 V532"/>
+  <polygon class="head" points="500,542 493,528 507,528"/>
+
+  <!-- ============================================================
+       TIER 3 — RUNTIME
+       ============================================================ -->
+  <rect class="shell" x="60" y="560" width="880" height="150"/>
+  <text class="shellname mid" x="500" y="596">Neutron-Wine</text>
+  
+  <line class="rule rule-inner" x1="84" y1="614" x2="916" y2="614"/>
+
+  <rect class="app" x="66" y="638" width="270" height="52" rx="2"/>
+  <text class="appnm mid" x="201" y="660">Adobe application</text>
+  <text class="appsub mid" x="201" y="678">the apps on the status board</text>
+
+  <rect class="chip" x="360" y="646" width="122" height="36" rx="2"/>
+  <text class="chiptxt" x="421" y="669">DXVK</text>
+
+  <rect class="chip" x="506" y="646" width="160" height="36" rx="2"/>
+  <text class="chiptxt" x="586" y="669">vkd3d-proton</text>
+
+  <rect class="chip" x="690" y="646" width="150" height="36" rx="2"/>
+  <text class="chiptxt" x="765" y="669">dcomp bridge</text>
+
+  <rect class="chip" x="864" y="646" width="70" height="36" rx="2"/>
+  <text class="chiptxt" x="899" y="669">nvcuda</text>
+
+  <path class="wire" d="M500,710 V746"/>
+  <polygon class="head" points="500,756 493,742 507,742"/>
+
+  <!-- ============================================================
+       TIER 4 — SUBSTRATE
+       ============================================================ -->
+  <line class="rule" x1="60" y1="774" x2="940" y2="774"/>
+  <text class="zone mid" x="500" y="806">SUBSTRATE</text>
+  <text class="base mid" x="500" y="836">Vulkan  ·  your GPU  ·  Linux kernel</text>
+  
+  
+  
+  
+  
+  
+</svg>
+
+<svg class="arch-narrow" viewBox="0 0 420 1000" role="img" aria-labelledby="archtitle2 archdesc2">
+  <title id="archtitle2">Neutron architecture</title>
+  <desc id="archdesc2">Three entry points — the Collider GUI launcher, the Mud Hut installer, or a terminal — all call the Neutron command line interface. A contract boundary separates them from the engine: nothing above the line owns compatibility logic. Below it, Neutron owns prefixes, environment, registry and Wine binary selection, and drives the runtime, in which Neutron-Wine hosts the Adobe application alongside DXVK, vkd3d-proton, a DirectComposition bridge and an nvcuda wrapper. The runtime sits on Vulkan, the GPU, and the Linux kernel.</desc>
+
+  <!-- COCKPIT -->
+  <text class="zone mid" x="210" y="26">COCKPIT</text>
+  <text class="zonesub mid" x="210" y="44">entry points</text>
+  <line class="rule" x1="24" y1="60" x2="396" y2="60"/>
+
+  <rect class="box" x="24" y="80" width="372" height="58"/>
+  <text class="nm mid" x="210" y="108">Collider</text>
+  <text class="sub mid" x="210" y="127">GUI launcher · Apache 2.0</text>
+
+  <rect class="box" x="24" y="150" width="372" height="58"/>
+  <text class="nm mid" x="210" y="178">Mud Hut</text>
+  <text class="sub mid" x="210" y="197">CLI installer</text>
+
+  <rect class="box box-ghost" x="24" y="220" width="372" height="58"/>
+  <text class="nm nm-ghost mid" x="210" y="248">your terminal</text>
+  <text class="sub mid" x="210" y="267">neutron, invoked directly</text>
+
+  <path class="wire" d="M210,278 V308"/>
+  <polygon class="head" points="210,318 203,304 217,304"/>
+
+  <!-- BOUNDARY -->
+  <line class="bound" x1="24" y1="348" x2="102" y2="348"/>
+  <line class="bound" x1="318" y1="348" x2="396" y2="348"/>
+  <rect class="boundtag" x="110" y="334" width="200" height="28" rx="2"/>
+  <text class="boundtxt mid" x="210" y="353">CONTRACT · neutron CLI</text>
+  <text class="boundnote mid" x="210" y="382">nothing above owns compatibility logic</text>
+
+  <!-- ENGINE -->
+  <text class="zone zone-hot mid" x="210" y="424">ENGINE</text>
+  <text class="zonesub mid" x="210" y="442">Neutron · LGPL-2.1-or-later</text>
+  <line class="rule rule-hot" x1="24" y1="458" x2="396" y2="458"/>
+
+  <rect class="box box-hot" x="24" y="478" width="372" height="96"/>
+  <text class="nm nm-hot mid" x="210" y="510">neutron</text>
+  <text class="sub mid" x="210" y="532">prefixes · environment · registry</text>
+  <text class="sub mid" x="210" y="550">Wine binary selection · per-app launch settings</text>
+
+  <path class="wire" d="M210,574 V604"/>
+  <polygon class="head" points="210,614 203,600 217,600"/>
+
+  <!-- RUNTIME -->
+  <rect class="shell" x="24" y="632" width="372" height="238"/>
+  <text class="shellname mid" x="210" y="664">Neutron-Wine</text>
+  <line class="rule rule-inner" x1="44" y1="680" x2="376" y2="680"/>
+
+  <rect class="app" x="44" y="698" width="332" height="52" rx="2"/>
+  <text class="appnm mid" x="210" y="720">Adobe application</text>
+  <text class="appsub mid" x="210" y="738">the apps on the status board</text>
+
+  <rect class="chip" x="44" y="764" width="160" height="34" rx="2"/>
+  <text class="chiptxt" x="124" y="786">DXVK</text>
+  <rect class="chip" x="216" y="764" width="160" height="34" rx="2"/>
+  <text class="chiptxt" x="296" y="786">vkd3d-proton</text>
+  <rect class="chip" x="44" y="810" width="160" height="34" rx="2"/>
+  <text class="chiptxt" x="124" y="832">dcomp bridge</text>
+  <rect class="chip" x="216" y="810" width="160" height="34" rx="2"/>
+  <text class="chiptxt" x="296" y="832">nvcuda</text>
+
+  <path class="wire" d="M210,870 V900"/>
+  <polygon class="head" points="210,910 203,896 217,896"/>
+
+  <!-- SUBSTRATE -->
+  <line class="rule" x1="24" y1="930" x2="396" y2="930"/>
+  <text class="zone mid" x="210" y="958">SUBSTRATE</text>
+  <text class="base mid" x="210" y="984">Vulkan · your GPU · Linux kernel</text>
+</svg>
+<figcaption>The dashed line is the whole design. Collider and Mud Hut can be replaced, rewritten, or removed without touching a single compatibility fix — and every fix Neutron gains reaches all three entry points at once. Calls travel down; status comes back as JSON.</figcaption>
+</figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="/download/">Download</a>
+      <a href="/status/">Status board</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/wiki/start/help/faq/">Common questions</a>
+      <a href="/wiki/start/help/known-issues/">Known issues</a>
+      <a href="https://github.com/Nico-LaFoucate/Neutron/issues">Report a bug</a>
+      <a href="/architecture/">Architecture</a>
+      <a href="/wiki/project/press/press-kit/">Press kit</a>
+    </div>
+    <p class="disclaimer">Neutron and neutron-wine: LGPL-2.1-or-later. Collider and Mud Hut: Apache 2.0.</p>
+    <p class="disclaimer">Neutron is an independent project by Nico LaFoucate and Ficus Media Group. Adobe and its product names are trademarks of Adobe Inc. Neutron is not affiliated with or endorsed by Adobe. You must own a valid license for any Adobe software you run. Neutron distributes no Adobe code and modifies no Adobe software.*</p>
+    <p class="disclaimer">Wiki + site text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Logos and Neutron/Collider/Mud Hut branding: reserved. Site code (HTML/CSS/JS): <a href="https://opensource.org/license/mit">MIT</a>.</p>
+    <p class="disclaimer">* Neutron never modifies Adobe's program files; it changes one display setting in Adobe's own preferences (DS.DisableDirectXDisplay in Debug Database.txt) and adds three compatibility flags to aescripts panels' manifest.xml (original backed up).</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

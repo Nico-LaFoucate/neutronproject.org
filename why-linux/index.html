@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Linux for creative work: Neutron</title>
+<meta name="description" content="The apps were the only reason you stayed. The case for moving a creative workstation to Linux, now that Adobe&#x27;s apps run there.">
+<link rel="canonical" href="https://neutronproject.org/why-linux/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="Why Linux for creative work: Neutron">
+<meta property="og:description" content="The apps were the only reason you stayed. The case for moving a creative workstation to Linux, now that Adobe&#x27;s apps run there.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neutron">
+<meta property="og:url" content="https://neutronproject.org/why-linux/">
+<meta property="og:image" content="https://neutronproject.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neutron: your creative apps, running on Linux.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="mark">
+      <svg width="24" height="22" viewBox="0 0 26 22" aria-hidden="true">
+        <ellipse cx="7" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <ellipse cx="19" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <circle cx="13" cy="11" r="5.2" fill="#0A0E16"/>
+        <circle cx="13" cy="11" r="4" fill="#E9EEF6"/>
+        <circle cx="21.5" cy="4.5" r="1.8" fill="#FC3D21"/>
+      </svg>
+      NEUTRON
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a class="lnk" href="/#status">Apps</a>
+      <a class="lnk" href="/#setup">Setup</a>
+      <a class="lnk" href="/#why" aria-current="true">Why Linux</a>
+      <a class="lnk" href="/wiki/">Wiki</a>
+      <a class="lnk" href="/#support">Support</a>
+      <a class="lnk" href="https://github.com/Nico-LaFoucate/Neutron">GitHub</a>
+    </nav>
+    <a class="btn btn-a" href="/download/">Download</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why Linux</p>
+    <h1 class="page">The apps were the only<br>reason you stayed.</h1>
+    <p class="sec-note">Adobe's own forums have carried the same request for eight years running, from paying subscribers. The wording barely changes: I want to move to Linux, and Creative Cloud is the only thing stopping me. Neutron exists because that sentence should have an answer.</p>
+
+    <div class="reasons">
+
+      <article class="reason">
+        <span class="rnum">R1</span>
+        <div>
+          <h3>You already decided. Your apps were the lock.</h3>
+          <p>Nobody needs to be sold on this. Designers, editors, and students have been saying it publicly for years — one subscriber put it as plainly as it can be put: the only reason they still run Windows is Creative Cloud, and they'd drop it the day the suite ran elsewhere. The workarounds people reach for — a virtual machine, a second computer, dual booting — all cost either money or momentum. Neutron is the attempt to remove the lock rather than route around it.</p>
+        </div>
+      </article>
+
+      <article class="reason">
+        <span class="rnum">R2</span>
+        <div>
+          <h3>Your hardware shouldn't expire on someone else's schedule.</h3>
+          <p>Windows 10 support ended and took a generation of capable workstations with it — machines that fail an upgrade check over a firmware module, not over performance. The Mac side of the trade has its own version: sealed machines, memory soldered at purchase, and the standing advice to buy every upgrade you might ever need on day one because you will never add one later. Between the two, a working editor is asked to replace an entire computer to solve what used to be a $90 problem.</p>
+          <p>Linux installs on the machine that got left behind. Add memory when a timeline demands it. Change the GPU. Add drives. Keep the tower for a decade and repair it in place. If you're currently weighing an expensive Mac refresh against moving to PC, this is the third option — the same apps, on hardware you specify.</p>
+        </div>
+      </article>
+
+      <article class="reason">
+        <span class="rnum">R3</span>
+        <div>
+          <h3>The workstation should work for you.</h3>
+          <p>Consumer Windows now ships telemetry you can reduce but not switch off, promotional content threaded through the shell, and updates that arrive on Microsoft's timetable rather than yours. For a hobbyist that's an irritation. Mid-render, mid-deadline, on a machine you bought for one purpose, it's billable time. A Linux workstation runs the processes you put there and reboots when you say so.</p>
+        </div>
+      </article>
+
+      <article class="reason">
+        <span class="rnum">R4</span>
+        <div>
+          <h3>Most of the pro stack is already here.</h3>
+          <p>Resolve ships a native Linux build and has for years. Blender, Houdini, Nuke, Krita, Inkscape, ffmpeg, and the entire color and encoding toolchain are native, and Autodesk Flame has run on Linux for decades — colorists and finishers have quietly worked this way the whole time. For most creative pipelines, the missing pieces were Adobe and a handful of Windows-only tools — Pro Tools, Ableton Live, FL Studio, VEGAS Pro, Affinity, Toon Boom. Neutron runs those too.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="caveat">Worth saying plainly: this is a compatibility layer, not a native port. It is beta software and still has rough edges. The <a class="ln" href="/status/">status board</a> is the honest version.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="/download/">Download</a>
+      <a href="/status/">Status board</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/wiki/start/help/faq/">Common questions</a>
+      <a href="/wiki/start/help/known-issues/">Known issues</a>
+      <a href="https://github.com/Nico-LaFoucate/Neutron/issues">Report a bug</a>
+      <a href="/architecture/">Architecture</a>
+      <a href="/wiki/project/press/press-kit/">Press kit</a>
+    </div>
+    <p class="disclaimer">Neutron and neutron-wine: LGPL-2.1-or-later. Collider and Mud Hut: Apache 2.0.</p>
+    <p class="disclaimer">Neutron is an independent project by Nico LaFoucate and Ficus Media Group. Adobe and its product names are trademarks of Adobe Inc. Neutron is not affiliated with or endorsed by Adobe. You must own a valid license for any Adobe software you run. Neutron distributes no Adobe code and modifies no Adobe software.*</p>
+    <p class="disclaimer">Wiki + site text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Logos and Neutron/Collider/Mud Hut branding: reserved. Site code (HTML/CSS/JS): <a href="https://opensource.org/license/mit">MIT</a>.</p>
+    <p class="disclaimer">* Neutron never modifies Adobe's program files; it changes one display setting in Adobe's own preferences (DS.DisableDirectXDisplay in Debug Database.txt) and adds three compatibility flags to aescripts panels' manifest.xml (original backed up).</p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>
