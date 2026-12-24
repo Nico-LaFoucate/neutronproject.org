@@ -77,14 +77,14 @@ pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background
   <div class="wrap grid2">
     <div>
       <h1 class="page">Download Collider</h1>
-      <p class="lead">It's one file. Open it, click Set up, and it installs everything Neutron needs. Then you pick your apps.</p>
+      <p class="lead">Collider is Neutron's desktop app. Open it, click Set up, and it installs everything Neutron needs. Then you can start adding your apps.</p>
       <a class="btn btn-a btn-lg" href="https://github.com/Nico-LaFoucate/Collider/releases/latest/download/Collider-x86_64.AppImage">Download for Linux</a>
       <p class="file">Collider-x86_64.AppImage, from <span class="nw">github.com/Nico-LaFoucate</span></p>
       <p class="warn"><strong>Only download Neutron from neutronproject.org or <span class="nw">github.com/Nico-LaFoucate</span>.</strong> A fake copy on GitHub hands out malware. Copies anywhere else aren&rsquo;t ours.</p>
     </div>
     <div class="panel" id="open">
-      <h2>Open the file</h2>
-      <p class="txt" style="margin:0 0 14px">Open it from your Downloads folder, not from the browser's download list.<span id="ask" hidden> Which desktop do you use?</span></p>
+      <h2>How to open it</h2>
+      <p class="txt" style="margin:0 0 14px">Open it from your Downloads folder. Clicking it in your browser's download list may not work.<span id="ask" hidden> Which desktop do you use?</span></p>
       <div class="pills" id="desks" role="group" aria-label="Your desktop" hidden>
           <button type="button" data-desk="kde" aria-pressed="true">KDE Plasma</button>
           <button type="button" data-desk="gnome" aria-pressed="false">GNOME</button>
@@ -92,8 +92,8 @@ pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background
           <button type="button" data-desk="cosmic" aria-pressed="false">COSMIC</button>
       </div>
         <div data-steps="kde"><h3>KDE Plasma</h3><ol><li>In Dolphin, double-click the file.</li><li>Click <b>Launch</b>, then <b>Continue</b>.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
-        <div data-steps="gnome"><h3>GNOME</h3><ol><li>In Files, right-click the file and choose <b>Properties</b>. On Ubuntu, skip Open With Disk Image Mounter.</li><li>Scroll down and turn on <b>Executable as Program</b>.</li><li>Close the window, then double-click the file.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
-        <div data-steps="cinnamon"><h3>Cinnamon</h3><ol><li>In the file manager, right-click the file and choose <b>Properties</b>.</li><li>Open <b>Permissions</b> and tick <b>Allow executing file as program</b>.</li><li>Close the window, then double-click the file.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
+        <div data-steps="gnome"><h3>GNOME</h3><ol><li>In Files, right-click the file and choose <b>Properties</b>. On Ubuntu, ignore the option that says Open With Disk Image Mounter.</li><li>Scroll down and turn on <b>Executable as Program</b>.</li><li>Close the window, then double-click the file.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
+        <div data-steps="cinnamon"><h3>Cinnamon</h3><ol><li>In the file manager, right-click the file and choose <b>Properties</b>.</li><li>Open <b>Permissions</b> and check <b>Allow executing file as program</b>.</li><li>Close the window, then double-click the file.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
         <div data-steps="cosmic"><h3>COSMIC</h3><ol><li>In COSMIC Files, double-click the file.</li><li>Click <b>Set and launch</b>.</li><li>Collider opens. Click <b>Set up</b>.</li></ol></div>
     </div>
   </div>
@@ -105,21 +105,21 @@ pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background
       <h2>Will it run on your computer?</h2>
       <table class="tbl"><tbody>
         <tr><th scope="row">Linux</th><td>64-bit Ubuntu 24.04 or later, Fedora 40 or later, openSUSE Tumbleweed, or current Arch, CachyOS or Manjaro.</td></tr>
-        <tr><th scope="row">Desktop</th><td>KDE Plasma, GNOME or Hyprland on Wayland. X11 sessions, such as Linux Mint's default, are experimental.</td></tr>
+        <tr><th scope="row">Desktop</th><td>KDE Plasma, GNOME or Hyprland on Wayland. X11, which Linux Mint uses by default, is experimental.</td></tr>
         <tr><th scope="row">Graphics</th><td>NVIDIA, AMD or Intel, with current drivers. <a class="ln" href="/wiki/start/basics/install-collider/">Notes for your card</a></td></tr>
         <tr><th scope="row">Display scale</th><td>100, 125, 150, 175, 200, 225, 250 or 300%. <a class="ln" href="/wiki/start/basics/display-scale/">Choosing a display scale</a></td></tr>
         <tr><th scope="row">Disk space</th><td>About 8 GB, plus your Adobe apps.</td></tr>
-        <tr><th scope="row">Adobe</th><td>Your own subscription. You sign in inside each app.</td></tr>
+        <tr><th scope="row">Adobe</th><td>Your own subscription. You sign in to each app the same way you do on Windows.</td></tr>
       </tbody></table>
     </div>
     <div>
       <h2>Prefer a terminal?</h2>
-      <p class="txt" style="margin:0 0 16px">These two commands do the same thing. If packages are missing, setup shows you the command and asks before installing them.</p>
+      <p class="txt" style="margin:0 0 16px">These two commands do the same setup and install Collider too. If you're missing any packages, it shows you the command and asks before installing them.</p>
       <pre>curl -LO https://github.com/Nico-LaFoucate/neutron/releases/latest/download/neutron
 python3 neutron setup</pre>
       <h2 style="margin-top:48px">What setup downloads</h2>
-      <p class="txt" style="margin:0">Neutron's Wine runtime and Mud Hut from GitHub, the Visual C++ runtimes and GDI+ from Microsoft, Microsoft's core fonts from a pinned mirror, and the Creative Cloud package from Adobe.</p>
-      <p class="txt" style="margin:28px 0 0">The <a class="ln" href="/wiki/start/basics/install-collider/">full install guide</a> covers every step. Stuck? Read <a class="ln" href="/wiki/start/help/troubleshooting/">Troubleshooting</a> or <a class="ln" href="/wiki/start/help/report-a-problem/">report a problem</a>.</p>
+      <p class="txt" style="margin:0">Neutron's own version of Wine and Mud Hut, the Adobe installer, come from GitHub. The Visual C++ runtimes and GDI+ come from Microsoft, and the Creative Cloud package comes from Adobe. Microsoft's core fonts are the original installers, downloaded from a mirror.</p>
+      <p class="txt" style="margin:28px 0 0">The <a class="ln" href="/wiki/start/basics/install-collider/">full install guide</a> walks you through every step. If something goes wrong, check <a class="ln" href="/wiki/start/help/troubleshooting/">Troubleshooting</a> or <a class="ln" href="/wiki/start/help/report-a-problem/">report a problem</a>.</p>
     </div>
   </div>
 </section>
