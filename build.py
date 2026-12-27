@@ -467,10 +467,14 @@ def absolute(md):
 
 def md_text(md):
     """An article's source as clean Markdown: HTML blocks become text, list items stay list items."""
+    # Code spans stay as written: `neutron doctor --prefix <prefix>` must not lose its placeholder to the tag patterns.
+    code = []
+    md = re.sub(r"`[^`\n]+`", lambda m: code.append(m.group(0)) or "\0%d\0" % (len(code) - 1), md)
     t = re.sub(r"<li>\s*", "- ", md)
     t = re.sub(r"</li>|</?(ol|ul|div|p|span|strong|em|b|i|details|summary)\b[^>]*>", "", t)
     t = re.sub(r"<[^>]+>", "", t)
     t = html.unescape(t)
+    t = re.sub(r"\0(\d+)\0", lambda m: code[int(m.group(1))], t)
     return absolute(re.sub(r"\n{3,}", "\n\n", t).strip())
 
 

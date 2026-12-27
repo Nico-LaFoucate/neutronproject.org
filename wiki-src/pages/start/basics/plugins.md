@@ -17,7 +17,7 @@ Neutron puts each plugin where its Windows installer would, inside the prefix yo
 
 **Scripts** (`.jsx`, `.jsxbin`): Collider asks which app the script is for.
 
-**A vendor's installer** (`.exe`, `.msi`): close the Adobe apps first. The installer opens its own window; click through it as you would on Windows. Collider waits until the installer and anything it opens afterward (a readme, for example) have closed.
+**A vendor's installer** (`.exe`, `.msi`): close the Adobe apps first. The installer opens its own window; click through it as you would on Windows. Collider waits until the installer has finished. A program it starts at the end can stay open.
 
 The page also lists what the prefix already holds, and has an **Open folder** button for each plugin folder, so you can add a plugin by hand.
 
@@ -35,10 +35,10 @@ They work on the prefix selected in Collider; add `--prefix <path>` to pick anot
 All inside the prefix:
 
 - **`.aex` or `.prm` files, or a folder of them:** `Program Files\Adobe\Common\Plug-ins\7.0\MediaCore`, shared by After Effects, Premiere Pro and Media Encoder.
-- **Photoshop plugin files** (`.8bf` and the other `.8b*` types), or a folder holding one with the files it needs: Photoshop's `Plug-ins` folder.
+- **Photoshop plugin files** (`.8bf` and the other `.8b*` types), or a folder holding a `.8bf` or `.8li` with the files it needs: Photoshop's `Plug-ins` folder.
 - **`.aip` files:** Illustrator's `Plug-ins` folder.
 - **An extension package (`.zxp`):** `Program Files (x86)\Common Files\Adobe\CEP\extensions`, in a folder named after the extension.
-- **A UXP plugin (`.ccx`):** `Program Files\Common Files\Adobe\UXP\Plugins\External`, in a folder named after the plugin and its version.
+- **A UXP plugin (`.ccx`):** `users\<your user name>\AppData\Roaming\Adobe\UXP\Plugins\External`, in a folder named after the plugin and its version. `neutron plugins folder` prints the exact path.
 - **A script (`.jsx`, `.jsxbin`):** the scripts folder of the app you choose (for After Effects, `ScriptUI Panels`).
 - **A VST3 plugin (`.vst3` file or folder):** `Program Files\Common Files\VST3`.
 - **A vendor's installer (`.exe`, `.msi`):** wherever the installer puts it.
@@ -65,7 +65,7 @@ Photoshop's newer plugins come as `.ccx` files. Neutron unpacks one into the fol
 
 Tested with an open-source plugin (Auto-Photoshop-StableDiffusion): it installed, appeared under **Plugins**, and its panel opened.
 
-If the Creative Cloud app ever installed UXP plugins into the prefix, it left a plugin list behind, and Photoshop then loads only the plugins on that list. Neutron says so when it installs a `.ccx` into such a prefix.
+This also works in a prefix where the Creative Cloud app installed UXP plugins. Only if Adobe left a plugin list for your own user in the prefix does the app load just the plugins on that list. Neutron says so when it installs a `.ccx` there.
 
 ## Extension packages (.zxp)
 

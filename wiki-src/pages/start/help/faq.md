@@ -20,7 +20,7 @@ These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Compo
 
 ### Do I need Adobe apps or an Adobe subscription to run other Windows programs?
 
-No. Other Windows programs don't need any Adobe app or an Adobe account. Each program needs its own license from its maker, as on Windows.
+No. Other Windows programs don't need any Adobe app or an Adobe account. If you don't have an Adobe prefix, first click **Set up a prefix for other programs** in Collider, or run `neutron prefix create`. Each program needs its own license from its maker, as on Windows.
 
 ### Do I need Windows or a virtual machine?
 
@@ -44,7 +44,7 @@ Neutron is developed on CachyOS with KDE Plasma (Wayland). Users also run it on 
 
 ### Does it work with AMD or Intel GPUs?
 
-Yes. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU (Premiere through AMD's ROCm OpenCL), and Illustrator 2026 runs. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics, with Intel's OpenCL runtime and media driver installed. [Installing Collider](/wiki/start/basics/install-collider/) lists what to install for each.
+Yes. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU (Premiere through AMD's ROCm OpenCL or Mesa's OpenCL), and Illustrator 2026 runs. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics, with Intel's OpenCL runtime and media driver installed. [Installing Collider](/wiki/start/basics/install-collider/) lists what to install for each.
 
 ### Do plugins work?
 
@@ -64,4 +64,4 @@ I build Neutron with Claude, Anthropic's AI coding assistant, and the commits it
 
 ### Does Neutron modify Adobe's software?
 
-Neutron never modifies Adobe's program files. It changes one display setting in Adobe's own preferences, and adds three compatibility flags to aescripts panels (the original is backed up).
+Neutron never modifies Adobe's program files. It changes a few of the apps' own settings, such as display, pen input and Acrobat's Protected Mode, which it turns off.

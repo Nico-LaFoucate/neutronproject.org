@@ -86,7 +86,7 @@
 <div><span class="badge b-feature">Feature</span></div>
 <h1 class="title">Windows programs</h1>
 <p class="subtitle">Other Windows programs beside the Adobe apps, in the same prefix.</p>
-<p>Neutron installs other Windows programs into your Adobe prefix, the way programs share one Windows install. Each program gets its own entry in your app menu. This needs Neutron 1.0.0-beta.44 or newer, and the fixes for these programs are in runtime 11.10-238. In Collider, use <strong>Install a program…</strong> under All apps > Programs (see <a class="ln" href="/wiki/collider/features/app-widgets/">Per-app widgets</a>).</p>
+<p>Neutron installs other Windows programs into your Adobe prefix, the way programs share one Windows install. Without Adobe apps, make an empty prefix first: click <strong>Set up a prefix for other programs</strong> in Collider, or run <code>neutron prefix create</code>. Each program gets its own entry in your app menu. This needs Neutron 1.0.0-beta.44 or newer, and the fixes for these programs are in runtime 11.10-238. In Collider, use <strong>Install a program…</strong> under All apps > Programs (see <a class="ln" href="/wiki/collider/features/app-widgets/">Per-app widgets</a>).</p>
 <h2>Install a program</h2>
 <p><code>neutron programs install &lt;installer&gt;</code> runs the program's <code>.exe</code> or <code>.msi</code> installer in the prefix, and each program the installer puts in the Start menu gets its own entry in your app menu.</p>
 <ul>
@@ -104,10 +104,10 @@
 <ul>
 <li><code>--quiet</code> runs it without its window where the program's installer recorded a quiet command.</li>
 <li>A program whose uninstaller is missing or fails: <code>--forget</code> removes only its menu entry and leaves its files.</li>
-<li>Adobe apps are removed with <code>mudhut remove &lt;app&gt;</code> (see <a class="ln" href="/wiki/mudhut/features/placeholder/">Mud Hut</a>).</li>
+<li>Adobe apps are removed with <code>mudhut remove &lt;app&gt; --prefix &lt;your Adobe prefix&gt;</code> (see <a class="ln" href="/wiki/mudhut/features/placeholder/">Mud Hut</a>).</li>
 </ul>
 <h2>Microsoft .NET Framework 4.8</h2>
-<p><code>neutron programs dotnet</code> adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. <code>neutron programs install</code> says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.</p>
+<p><code>neutron programs dotnet</code> adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. Close every app and program in the prefix first. <code>neutron programs install</code> says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.</p>
 <h2>Tested programs</h2>
 <p>These were tested in our lab during the beta 2 work, the Avid apps also on our own desktop:</p>
 <ul>

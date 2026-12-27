@@ -18,9 +18,10 @@ You'll want these in place first:
 - **A 64-bit Linux distribution with glibc 2.39 or newer**: Ubuntu 24.04 or later, Fedora 40 or later, current Arch, CachyOS or Manjaro, or openSUSE Tumbleweed.
 - **A Wayland session, or X11 (experimental).** Neutron is made for Wayland. X11 sessions, such as Linux Mint's default, run with experimental support: Neutron's fixes for Wayland are off there.
 - **KDE Plasma, GNOME or Hyprland.** Neutron is developed on KDE Plasma, and users also run it under GNOME and Hyprland. [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues) from other desktops.
-- **A Vulkan-capable GPU with current drivers.** NVIDIA, AMD or Intel. On NVIDIA, use the open driver. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU and Illustrator 2026 runs; Premiere needs AMD's ROCm OpenCL (`neutron doctor` checks for it). Hardware video encoding on AMD is new; on Fedora and openSUSE it needs the full Mesa from RPM Fusion or Packman. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics with Intel's OpenCL runtime and media driver installed (on Fedora: `intel-opencl intel-compute-runtime intel-media-driver`). [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
+- **A Vulkan-capable GPU with current drivers.** NVIDIA, AMD or Intel. On NVIDIA, use the open driver. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU and Illustrator 2026 runs; Premiere needs an OpenCL driver: AMD's ROCm OpenCL or Mesa's (`opencl-mesa` on Arch, `mesa-libOpenCL` on Fedora, `mesa-opencl-icd` on Ubuntu). On cards ROCm doesn't support, such as RX 5000, Vega and Polaris, use Mesa's and don't install ROCm. `neutron doctor` checks for it. Hardware video encoding on AMD is new; on Fedora and openSUSE it needs the full Mesa from RPM Fusion or Packman. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics with Intel's OpenCL runtime and media driver installed (on Fedora: `intel-opencl intel-compute-runtime intel-media-driver`). [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
 - **32-bit (multilib) system and graphics libraries**: Adobe's apps start 32-bit helper processes. If the 32-bit C library is missing, setup installs it for you.
 - **Python 3** and **cabextract**. If cabextract is missing, setup installs it for you.
+- On Bazzite and other image-based systems, and on Arch without the multilib repository, setup can't install missing packages for you. It shows what to do instead. On image-based systems, restart afterward and click **Set up** again.
 - **Your own licensed Adobe apps.** You sign in inside each app, the same as on Windows.
 - **A display scale that's a Windows step** (100, 125, 150, 175, 200, 225, 250 or 300%). See [Choosing a display scale](/wiki/start/basics/display-scale/).
 - **Free disk space:** About 8 GB, plus your Adobe apps.
@@ -46,6 +47,8 @@ Setup downloads neutron-wine and the Mud Hut installer from GitHub, Microsoft's 
 python3 neutron setup</div>
 
 `neutron setup` does the same and installs Collider with a menu entry. If packages are missing, it shows the command and asks before installing them. It may ask for your password once.
+
+If your terminal says `neutron: command not found`, log out and back in. If it still does, run it as `~/.local/bin/neutron`, or add `~/.local/bin` to your PATH.
 
 ## Step 2 — Add your Adobe apps
 
@@ -79,7 +82,7 @@ What's planned but not built yet is listed under [Planned](/wiki/start/basics/pl
 
 **Neutron:** `neutron update` (or **Update Neutron** in Collider's Preferences) updates everything and moves your prefixes to the new runtime.
 
-**Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** updates every verified update in a prefix. Nothing updates on its own. Builds Neutron hasn't verified yet are marked "not yet verified" and need one more confirmation. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails; **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
+**Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** updates every tested update in a prefix. Nothing updates on its own. Builds Neutron hasn't tested yet are marked "not yet tested" and need one more confirmation. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails; **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
 
 **Uninstalling:** `neutron uninstall` (or **Uninstall…**) removes Neutron; it asks before deleting any prefix, and keeps them unless you say so. ntsync stays on.
 

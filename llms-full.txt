@@ -133,7 +133,7 @@ Neutron is developed on CachyOS with KDE Plasma (Wayland). Users also run it on 
 ## How it's built
 
 - **Fixes go into the engine.** When an Adobe app misbehaves, the fix goes into Neutron's own Wine, which carries more than 260 patches written for these apps. Each one is documented with the test that proved it. Because the fix lives in Wine, Adobe's next update doesn't undo it.
-- **Adobe's files are left alone.** Neutron never modifies Adobe's program files. It changes one display setting in Adobe's own preferences, and adds three compatibility flags to aescripts panels (the original is backed up).
+- **Adobe's files are left alone.** Neutron never modifies Adobe's program files. It changes a few of the apps' own settings, such as display, pen input and Acrobat's Protected Mode, which it turns off.
 - **Open source and free.** Neutron and its Wine runtime are LGPL-2.1; Collider and Mud Hut are Apache-2.0.
 
 ## How fast it moves
@@ -240,9 +240,10 @@ You'll want these in place first:
 - **A 64-bit Linux distribution with glibc 2.39 or newer**: Ubuntu 24.04 or later, Fedora 40 or later, current Arch, CachyOS or Manjaro, or openSUSE Tumbleweed.
 - **A Wayland session, or X11 (experimental).** Neutron is made for Wayland. X11 sessions, such as Linux Mint's default, run with experimental support: Neutron's fixes for Wayland are off there.
 - **KDE Plasma, GNOME or Hyprland.** Neutron is developed on KDE Plasma, and users also run it under GNOME and Hyprland. [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues) from other desktops.
-- **A Vulkan-capable GPU with current drivers.** NVIDIA, AMD or Intel. On NVIDIA, use the open driver. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU and Illustrator 2026 runs; Premiere needs AMD's ROCm OpenCL (`neutron doctor` checks for it). Hardware video encoding on AMD is new; on Fedora and openSUSE it needs the full Mesa from RPM Fusion or Packman. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics with Intel's OpenCL runtime and media driver installed (on Fedora: `intel-opencl intel-compute-runtime intel-media-driver`). [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
+- **A Vulkan-capable GPU with current drivers.** NVIDIA, AMD or Intel. On NVIDIA, use the open driver. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU and Illustrator 2026 runs; Premiere needs an OpenCL driver: AMD's ROCm OpenCL or Mesa's (`opencl-mesa` on Arch, `mesa-libOpenCL` on Fedora, `mesa-opencl-icd` on Ubuntu). On cards ROCm doesn't support, such as RX 5000, Vega and Polaris, use Mesa's and don't install ROCm. `neutron doctor` checks for it. Hardware video encoding on AMD is new; on Fedora and openSUSE it needs the full Mesa from RPM Fusion or Packman. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics with Intel's OpenCL runtime and media driver installed (on Fedora: `intel-opencl intel-compute-runtime intel-media-driver`). [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
 - **32-bit (multilib) system and graphics libraries**: Adobe's apps start 32-bit helper processes. If the 32-bit C library is missing, setup installs it for you.
 - **Python 3** and **cabextract**. If cabextract is missing, setup installs it for you.
+- On Bazzite and other image-based systems, and on Arch without the multilib repository, setup can't install missing packages for you. It shows what to do instead. On image-based systems, restart afterward and click **Set up** again.
 - **Your own licensed Adobe apps.** You sign in inside each app, the same as on Windows.
 - **A display scale that's a Windows step** (100, 125, 150, 175, 200, 225, 250 or 300%). See [Choosing a display scale](https://neutronproject.org/wiki/start/basics/display-scale/).
 - **Free disk space:** About 8 GB, plus your Adobe apps.
@@ -268,6 +269,8 @@ curl -LO https://github.com/Nico-LaFoucate/neutron/releases/latest/download/neut
 python3 neutron setup
 
 `neutron setup` does the same and installs Collider with a menu entry. If packages are missing, it shows the command and asks before installing them. It may ask for your password once.
+
+If your terminal says `neutron: command not found`, log out and back in. If it still does, run it as `~/.local/bin/neutron`, or add `~/.local/bin` to your PATH.
 
 ## Step 2 — Add your Adobe apps
 
@@ -301,7 +304,7 @@ What's planned but not built yet is listed under [Planned](https://neutronprojec
 
 **Neutron:** `neutron update` (or **Update Neutron** in Collider's Preferences) updates everything and moves your prefixes to the new runtime.
 
-**Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** updates every verified update in a prefix. Nothing updates on its own. Builds Neutron hasn't verified yet are marked "not yet verified" and need one more confirmation. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails; **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
+**Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** updates every tested update in a prefix. Nothing updates on its own. Builds Neutron hasn't tested yet are marked "not yet tested" and need one more confirmation. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails; **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
 
 **Uninstalling:** `neutron uninstall` (or **Uninstall…**) removes Neutron; it asks before deleting any prefix, and keeps them unless you say so. ntsync stays on.
 
@@ -350,7 +353,7 @@ The app opens to its normal Adobe home screen and asks you to **sign in with you
 
 You sign in inside the Adobe app, the same as on Windows. Neutron never touches your Adobe account or login. Sign-in happens in an embedded browser window, so give it a moment to load.
 
-You bring the licenseNeutron distributes no Adobe software and circumvents nothing. You run the genuine app, signed into your own valid subscription. Neutron never modifies Adobe's program files; it changes one display setting in Adobe's own preferences (DS.DisableDirectXDisplay in Debug Database.txt) and adds three compatibility flags to aescripts panels' manifest.xml (original backed up).
+You bring the licenseNeutron distributes no Adobe software and circumvents nothing. You run the genuine app, signed into your own valid subscription. Neutron never modifies Adobe's program files. It changes a few of the apps' own settings, such as the display setting DS.DisableDirectXDisplay in Debug Database.txt, the pen setting UseSystemStylus in Photoshop's PSUserConfig.txt, and Acrobat's Protected Mode, which it turns off.
 
 ## What “working” looks like
 
@@ -380,7 +383,7 @@ GPU acceleration is on by default. Video export needs no hand-holding: Premiere 
 
 This is beta software, so a few things are worth checking:
 
-- **If an app won't start or the GPU isn't used,** run the health check, `neutron doctor --prefix `; see [Troubleshooting](https://neutronproject.org/wiki/start/help/troubleshooting/).
+- **If an app won't start or the GPU isn't used,** run the health check, `neutron doctor --prefix <prefix>`; see [Troubleshooting](https://neutronproject.org/wiki/start/help/troubleshooting/).
 - **For anything app-specific** — a feature that's grayed out, a panel that misbehaves — check [Known issues](https://neutronproject.org/wiki/start/help/known-issues/) and that app's page under **Applications**.
 - **A given feature may simply not be validated yet.** The [status board](https://neutronproject.org/#status) is the honest, current picture of what's been confirmed.
 - **To report a problem,** see [Report a problem](https://neutronproject.org/wiki/start/help/report-a-problem/): each part of Neutron has its own issue tracker.
@@ -410,7 +413,7 @@ Neutron puts each plugin where its Windows installer would, inside the prefix yo
 
 **Scripts** (`.jsx`, `.jsxbin`): Collider asks which app the script is for.
 
-**A vendor's installer** (`.exe`, `.msi`): close the Adobe apps first. The installer opens its own window; click through it as you would on Windows. Collider waits until the installer and anything it opens afterward (a readme, for example) have closed.
+**A vendor's installer** (`.exe`, `.msi`): close the Adobe apps first. The installer opens its own window; click through it as you would on Windows. Collider waits until the installer has finished. A program it starts at the end can stay open.
 
 The page also lists what the prefix already holds, and has an **Open folder** button for each plugin folder, so you can add a plugin by hand.
 
@@ -421,17 +424,17 @@ neutron plugins install --app aftereffects MyPanel.jsx
 neutron plugins list
 neutron plugins folder
 
-They work on the prefix selected in Collider; add `--prefix ` to pick another. `neutron plugins folder` prints the Linux path of each plugin folder.
+They work on the prefix selected in Collider; add `--prefix <path>` to pick another. `neutron plugins folder` prints the Linux path of each plugin folder.
 
 ## Where each kind goes
 
 All inside the prefix:
 
 - **`.aex` or `.prm` files, or a folder of them:** `Program Files\Adobe\Common\Plug-ins\7.0\MediaCore`, shared by After Effects, Premiere Pro and Media Encoder.
-- **Photoshop plugin files** (`.8bf` and the other `.8b*` types), or a folder holding one with the files it needs: Photoshop's `Plug-ins` folder.
+- **Photoshop plugin files** (`.8bf` and the other `.8b*` types), or a folder holding a `.8bf` or `.8li` with the files it needs: Photoshop's `Plug-ins` folder.
 - **`.aip` files:** Illustrator's `Plug-ins` folder.
 - **An extension package (`.zxp`):** `Program Files (x86)\Common Files\Adobe\CEP\extensions`, in a folder named after the extension.
-- **A UXP plugin (`.ccx`):** `Program Files\Common Files\Adobe\UXP\Plugins\External`, in a folder named after the plugin and its version.
+- **A UXP plugin (`.ccx`):** `users\<your user name>\AppData\Roaming\Adobe\UXP\Plugins\External`, in a folder named after the plugin and its version. `neutron plugins folder` prints the exact path.
 - **A script (`.jsx`, `.jsxbin`):** the scripts folder of the app you choose (for After Effects, `ScriptUI Panels`).
 - **A VST3 plugin (`.vst3` file or folder):** `Program Files\Common Files\VST3`.
 - **A vendor's installer (`.exe`, `.msi`):** wherever the installer puts it.
@@ -456,7 +459,7 @@ Photoshop's newer plugins come as `.ccx` files. Neutron unpacks one into the fol
 
 Tested with an open-source plugin (Auto-Photoshop-StableDiffusion): it installed, appeared under **Plugins**, and its panel opened.
 
-If the Creative Cloud app ever installed UXP plugins into the prefix, it left a plugin list behind, and Photoshop then loads only the plugins on that list. Neutron says so when it installs a `.ccx` into such a prefix.
+This also works in a prefix where the Creative Cloud app installed UXP plugins. Only if Adobe left a plugin list for your own user in the prefix does the app load just the plugins on that list. Neutron says so when it installs a `.ccx` there.
 
 ## Extension packages (.zxp)
 
@@ -496,7 +499,7 @@ Yes, with Neutron. It runs Photoshop, Premiere Pro, After Effects, Illustrator, 
 
 ### Can I run other Windows programs, like DaVinci Resolve, Pro Tools or Ableton Live?
 
-Yes. Neutron installs other Windows programs into the same prefix as your Adobe apps, the way programs share one Windows install, and each gets its own entry in your app menu. Install one from Collider (**Install a program…** under All apps > Programs) or with `neutron programs install `. It needs Neutron 1.0.0-beta.44 or newer. See [Windows programs](https://neutronproject.org/wiki/neutron/features/programs/).
+Yes. Neutron installs other Windows programs into the same prefix as your Adobe apps, the way programs share one Windows install, and each gets its own entry in your app menu. Install one from Collider (**Install a program…** under All apps > Programs) or with `neutron programs install <installer>`. It needs Neutron 1.0.0-beta.44 or newer. See [Windows programs](https://neutronproject.org/wiki/neutron/features/programs/).
 
 ### Which Windows programs have been tested?
 
@@ -504,7 +507,7 @@ These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Compo
 
 ### Do I need Adobe apps or an Adobe subscription to run other Windows programs?
 
-No. Other Windows programs don't need any Adobe app or an Adobe account. Each program needs its own license from its maker, as on Windows.
+No. Other Windows programs don't need any Adobe app or an Adobe account. If you don't have an Adobe prefix, first click **Set up a prefix for other programs** in Collider, or run `neutron prefix create`. Each program needs its own license from its maker, as on Windows.
 
 ### Do I need Windows or a virtual machine?
 
@@ -528,7 +531,7 @@ Neutron is developed on CachyOS with KDE Plasma (Wayland). Users also run it on 
 
 ### Does it work with AMD or Intel GPUs?
 
-Yes. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU (Premiere through AMD's ROCm OpenCL), and Illustrator 2026 runs. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics, with Intel's OpenCL runtime and media driver installed. [Installing Collider](https://neutronproject.org/wiki/start/basics/install-collider/) lists what to install for each.
+Yes. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU (Premiere through AMD's ROCm OpenCL or Mesa's OpenCL), and Illustrator 2026 runs. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics, with Intel's OpenCL runtime and media driver installed. [Installing Collider](https://neutronproject.org/wiki/start/basics/install-collider/) lists what to install for each.
 
 ### Do plugins work?
 
@@ -548,7 +551,7 @@ I build Neutron with Claude, Anthropic's AI coding assistant, and the commits it
 
 ### Does Neutron modify Adobe's software?
 
-Neutron never modifies Adobe's program files. It changes one display setting in Adobe's own preferences, and adds three compatibility flags to aescripts panels (the original is backed up).
+Neutron never modifies Adobe's program files. It changes a few of the apps' own settings, such as display, pen input and Acrobat's Protected Mode, which it turns off.
 
 ---
 
@@ -615,12 +618,14 @@ https://neutronproject.org/wiki/start/help/troubleshooting/
 
 ## Start with the health check
 
-Run `neutron doctor --prefix `. It checks the things that can stop an app from launching or running, and says what to do about each. Collider shows the same checks for the prefix you're using. Before an app's first launch, a line may say it's pending until that first launch; that's normal.
+Run `neutron doctor --prefix <prefix>`. It checks the things that can stop an app from launching or running, and says what to do about each. Collider shows the same checks for the prefix you're using. Before an app's first launch, a line may say it's pending until that first launch; that's normal.
+
+If your terminal says `neutron: command not found`, log out and back in. If it still does, run it as `~/.local/bin/neutron`, or add `~/.local/bin` to your PATH.
 
 ## An app refuses to launch
 
 - **"No Wayland or X11 session detected":** start the app from your desktop (Collider or the application menu), not over SSH or from a script.
-- **The runtime and the prefix don't match** (after a new runtime was installed): run `neutron update`, or `neutron prefix provision ` for one prefix.
+- **The runtime and the prefix don't match** (after a new runtime was installed): run `neutron update`, or `neutron prefix provision <prefix>` for one prefix.
 - **Mud Hut says neutron-wine isn't installed:** run `neutron setup` first.
 
 ## A plugin won't activate, or keeps asking to be activated again
@@ -629,7 +634,7 @@ Some license servers block VPN addresses. Activate the plugin with your VPN off,
 
 ## An extension panel is blank
 
-If a panel that worked goes blank after the extension updates itself, run `neutron prefix provision `, then restart the app. For other blank panels, see [Plugins and extensions](https://neutronproject.org/wiki/neutron/features/plugins/).
+Run `neutron doctor --prefix <prefix>`: it says when an extension's files are missing or changed. If it names your panel's extension, install the extension again from its vendor and restart the app. If it doesn't, [report it](https://neutronproject.org/wiki/start/help/report-a-problem/) with the panel's name.
 
 ## Still stuck
 
@@ -729,7 +734,7 @@ Third-party plugins are in daily use: Captioneer and other third-party panels in
 
 To add plugins, see [Installing plugins](https://neutronproject.org/wiki/start/basics/plugins/).
 
-Most panels work. If one comes up blank, [report it](https://neutronproject.org/wiki/start/help/report-a-problem/) with the panel's name; some need a per-vendor compatibility fix. If a panel that worked goes blank after the extension updates itself, run `neutron prefix provision `, then restart the app.
+Most panels work. If one is blank or doesn't open, run `neutron doctor --prefix <prefix>`: it says when an extension's files are missing or changed. If it names your panel's extension, install the extension again from its vendor and restart the app. If it doesn't, [report it](https://neutronproject.org/wiki/start/help/report-a-problem/) with the panel's name.
 
 The aescripts + aeplugins manager runs. Installing plugins through it into your Adobe apps hasn't been tested yet; [reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
 
@@ -743,11 +748,11 @@ https://neutronproject.org/wiki/neutron/features/programs/
 
 *Other Windows programs beside the Adobe apps, in the same prefix.*
 
-Neutron installs other Windows programs into your Adobe prefix, the way programs share one Windows install. Each program gets its own entry in your app menu. This needs Neutron 1.0.0-beta.44 or newer, and the fixes for these programs are in runtime 11.10-238. In Collider, use **Install a program…** under All apps > Programs (see [Per-app widgets](https://neutronproject.org/wiki/collider/features/app-widgets/)).
+Neutron installs other Windows programs into your Adobe prefix, the way programs share one Windows install. Without Adobe apps, make an empty prefix first: click **Set up a prefix for other programs** in Collider, or run `neutron prefix create`. Each program gets its own entry in your app menu. This needs Neutron 1.0.0-beta.44 or newer, and the fixes for these programs are in runtime 11.10-238. In Collider, use **Install a program…** under All apps > Programs (see [Per-app widgets](https://neutronproject.org/wiki/collider/features/app-widgets/)).
 
 ## Install a program
 
-`neutron programs install ` runs the program's `.exe` or `.msi` installer in the prefix, and each program the installer puts in the Start menu gets its own entry in your app menu.
+`neutron programs install <installer>` runs the program's `.exe` or `.msi` installer in the prefix, and each program the installer puts in the Start menu gets its own entry in your app menu.
 
 - **A program another program installs gets its menu entry too.** While a program you started through Neutron runs, and once more after it closes, Neutron adds what it puts in the Start menu. VEGAS Pro installed from Boris FX Hub gets its entry about 20 seconds after the Hub installs it, while the Hub is still open.
 - **Sign-in links come back to the program.** When a program signs in through your browser (Cavalry, Ableton Live, the Mister Horse Product Manager, AutoCAD's Autodesk sign-in), the browser hands the link back to that program, as on Windows.
@@ -756,19 +761,19 @@ Neutron installs other Windows programs into your Adobe prefix, the way programs
 ## List and launch
 
 - `neutron programs list` shows the programs installed this way.
-- `neutron programs launch ` starts one the way its menu entry does. Use its id or its name, as `neutron programs list` shows them.
+- `neutron programs launch <program>` starts one the way its menu entry does. Use its id or its name, as `neutron programs list` shows them.
 
 ## Remove a program
 
-`neutron programs remove ` uninstalls a program the way Windows' Apps settings does: Neutron runs the program's own uninstaller (a Windows Installer program through `msiexec`), then removes its app-menu entry. Its uninstaller decides which files go; Neutron deletes none, and shared parts other programs use (Visual C++ runtimes, Wine Mono, .NET) stay. Close the program first. This needs Neutron 1.0.0-beta.50 or newer.
+`neutron programs remove <program>` uninstalls a program the way Windows' Apps settings does: Neutron runs the program's own uninstaller (a Windows Installer program through `msiexec`), then removes its app-menu entry. Its uninstaller decides which files go; Neutron deletes none, and shared parts other programs use (Visual C++ runtimes, Wine Mono, .NET) stay. Close the program first. This needs Neutron 1.0.0-beta.50 or newer.
 
 - `--quiet` runs it without its window where the program's installer recorded a quiet command.
 - A program whose uninstaller is missing or fails: `--forget` removes only its menu entry and leaves its files.
-- Adobe apps are removed with `mudhut remove ` (see [Mud Hut](https://neutronproject.org/wiki/mudhut/features/placeholder/)).
+- Adobe apps are removed with `mudhut remove <app> --prefix <your Adobe prefix>` (see [Mud Hut](https://neutronproject.org/wiki/mudhut/features/placeholder/)).
 
 ## Microsoft .NET Framework 4.8
 
-`neutron programs dotnet` adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. `neutron programs install` says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.
+`neutron programs dotnet` adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. Close every app and program in the prefix first. `neutron programs install` says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.
 
 ## Tested programs
 
@@ -860,7 +865,7 @@ Reading Photoshop.exe’s version — measuredBefore — “image” mapping121.
 
 Same version out, same everything — the menu just opens instantly now. The change lives in Wine itself, so it speeds up anything that reads version info from a large file. Shipped in runtime `11.10-12`.
 
-Diagnose this class yourselfIf an Adobe app pauses with no error while building a menu or a picker — especially anything that detects other installed apps — suspect repeated reads of a large binary. Launch with WINEDEBUG=+timestamp,+file and watch for the same big .exe opened over and over, with tens-of-ms gaps, right where it hangs. The gaps are the cost; the repetition is the multiplier.
+Diagnose this class yourselfIf an Adobe app pauses with no error while building a menu or a picker — especially anything that detects other installed apps — suspect repeated reads of a large binary. Launch with neutron launch <app> --console --debug +timestamp,+file and watch for the same big .exe opened over and over, with tens-of-ms gaps, right where it hangs. The gaps are the cost; the repetition is the multiplier.
 
 ---
 
@@ -874,7 +879,7 @@ Neutron ships Wine the Proton-GE way. The **neutron-wine** repo is the *recipe* 
 
 Versions look like `11.10-12`: the `11.10` tracks the upstream Wine base, and the `-12` is the Neutron revision — it bumps whenever the patch set changes. Because every runtime is reproducible from the tracked patch set, a fix is never a hand-swapped binary; it is a patch that rebuilds cleanly into the next release.
 
-Each prefix is tied to the runtime it was set up with, and an app won't launch against a different one. `neutron update` installs the newest runtime and moves your prefixes to it; for a single prefix, run `neutron prefix provision `.
+Each prefix is tied to the runtime it was set up with, and an app won't launch against a different one. `neutron update` installs the newest runtime and moves your prefixes to it; for a single prefix, run `neutron prefix provision <prefix>`.
 
 ---
 
@@ -888,19 +893,19 @@ These are for testing and troubleshooting. The normal guides never need them, an
 
 ## Turn one fix off
 
-`neutron launch  --without ` launches with one of Neutron's shipped fixes turned off, for that launch only. `neutron gates` lists the fixes you can turn off. Use it to check whether a fix is behind a problem you're seeing.
+`neutron launch <app> --without <fix>` launches with one of Neutron's shipped fixes turned off, for that launch only. Close every app in the prefix first: some fixes are read only when the prefix starts. `neutron gates` lists the fixes you can turn off. Use it to check whether a fix is behind a problem you're seeing.
 
 **Risk:** with the fix off, the app can misbehave in exactly the way that fix exists to prevent.
 
 ## Launch on a different runtime
 
-`neutron launch  --allow-restamp` launches even when the installed runtime isn't the one the prefix was set up with.
+`neutron launch <app> --allow-restamp` launches even when the installed runtime isn't the one the prefix was set up with.
 
-**Risk:** Wine updates the prefix and reverts Neutron's patched files in it, so apps can break until you run `neutron prefix provision `. Use it only when you're deliberately moving a prefix to a new runtime; `neutron update` normally does that for you.
+**Risk:** Wine updates the prefix and reverts Neutron's patched files in it, so apps can break until you run `neutron prefix provision <prefix>`. Use it only when you're deliberately moving a prefix to a new runtime; `neutron update` normally does that for you.
 
 ## Pick a runtime version
 
-Set `NEUTRON_WINE_VERSION=` to use a specific installed neutron-wine runtime instead of the newest one. The app menu entries pin their version the same way.
+Set `NEUTRON_WINE_VERSION=<version>` to use a specific installed neutron-wine runtime instead of the newest one. The app menu entries pin their version the same way.
 
 **Risk:** a prefix set up with a different runtime refuses to launch on it (see `--allow-restamp`).
 
@@ -983,11 +988,11 @@ Mud Hut installs Adobe apps three ways. None of them needs an Adobe sign-in to i
 
 ## Bridge and InCopy
 
-Adobe Bridge 2027 and Adobe InCopy 2027 can be installed with `mudhut install bridge` and `mudhut install incopy`. Both are on Neutron's tested list: Bridge 17.0.0.92 and InCopy 22.0.0.104. Bridge is Adobe's file browser and brings Camera Raw with it; InCopy is InDesign's companion for editors. They need Mud Hut 0.3.13 or later (`neutron update` installs it).
+Install Adobe Bridge 2027 and Adobe InCopy 2027 from Collider's Mud Hut tab, or in a terminal with `mudhut install bridge --method download --prefix <your Adobe prefix>` and `mudhut install incopy --method download --prefix <your Adobe prefix>`. Both are on Neutron's tested list: Bridge 17.0.0.92 and InCopy 22.0.0.104. Bridge is Adobe's file browser and brings Camera Raw with it; InCopy is InDesign's companion for editors. They need Mud Hut 0.3.13 or later (`neutron update` installs it).
 
 ## Remove an app
 
-`mudhut remove ` removes one Adobe app from a prefix the way Creative Cloud's Remove does: Adobe's own uninstaller runs, and your settings, presets and plug-ins stay. For example `mudhut remove mediaencoder --prefix `. With two versions of an app installed, say which one with `--version` (its year, like `2026`). `--dry-run` shows what would be removed and changes nothing. Close your Adobe apps first. An app copied over from Windows (not installed by Adobe's installer) can't be removed this way and is left in place. This needs Mud Hut 0.3.14 (`neutron update` installs it); with Neutron 1.0.0-beta.50 the app's menu entry goes too.
+`mudhut remove <app> --prefix <your Adobe prefix>` removes one Adobe app from a prefix the way Creative Cloud's Remove does: Adobe's own uninstaller runs, and your settings, presets and plug-ins stay. For example `mudhut remove mediaencoder --prefix <your Adobe prefix>`. With two versions of an app installed, say which one with `--version` (its year, like `2026`). `--dry-run` shows what would be removed and changes nothing. Close your Adobe apps first. An app copied over from Windows (not installed by Adobe's installer) can't be removed this way and is left in place. This needs Mud Hut 0.3.14 (`neutron update` installs it); with Neutron 1.0.0-beta.50 the app's menu entry goes too.
 
 ## Apps in your desktop's language
 
@@ -1029,6 +1034,8 @@ Neutron runs Adobe Photoshop on Linux: Photoshop 2027, 2026 and 2025, installed 
 ## Get it running
 
 [Install Collider](https://neutronproject.org/wiki/start/basics/install-collider/), install Photoshop from its Mud Hut tab, then see [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/). Current problems across the apps are listed under [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
+
+Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For Photoshop 2026, use a terminal: `mudhut install photoshop --method download --version 27 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
 
 ---
 
@@ -1080,11 +1087,13 @@ Neutron runs Adobe Premiere Pro on Linux: Premiere Pro 2027, 2026 and 2025, inst
 - **Dynamic Link** with After Effects, in both directions.
 - **Panels**: Captioneer and other third-party panels are in daily use.
 - **VST3 audio plugins**: tested with FabFilter Pro-Q 4 and plugdata. Load a new one with Premiere's Audio Plug-in Manager: see [Installing plugins](https://neutronproject.org/wiki/start/basics/plugins/).
-- **GPUs**: NVIDIA, AMD and Intel. On AMD, Premiere Pro 2026 uses the GPU through AMD's ROCm OpenCL. On Intel, it runs very well on Iris Xe graphics with Intel's OpenCL runtime.
+- **GPUs**: NVIDIA, AMD and Intel. On AMD, Premiere Pro 2026 uses the GPU through AMD's ROCm OpenCL or Mesa's OpenCL. On Intel, it runs very well on Iris Xe graphics with Intel's OpenCL runtime.
 
 ## Get it running
 
 [Install Collider](https://neutronproject.org/wiki/start/basics/install-collider/), install Premiere Pro from its Mud Hut tab, then see [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/). Current problems, such as a 2026 thumbnail that can show "Media pending" after a project is reopened, are listed under [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
+
+Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For Premiere Pro 2026, use a terminal: `mudhut install premiere --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
 
 ---
 
@@ -1106,6 +1115,8 @@ Neutron runs Adobe After Effects on Linux: After Effects 2027, 2026 and 2025, in
 ## Get it running
 
 [Install Collider](https://neutronproject.org/wiki/start/basics/install-collider/), install After Effects from its Mud Hut tab, then see [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/). Current problems across the apps are listed under [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
+
+Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For After Effects 2026, use a terminal: `mudhut install aftereffects --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
 
 ---
 

@@ -88,7 +88,7 @@
 <p class="subtitle">Switches for testing and troubleshooting. Each one has a cost.</p>
 <p>These are for testing and troubleshooting. The normal guides never need them, and each one can make things worse.</p>
 <h2>Turn one fix off</h2>
-<p><code>neutron launch &lt;app&gt; --without &lt;fix&gt;</code> launches with one of Neutron's shipped fixes turned off, for that launch only. <code>neutron gates</code> lists the fixes you can turn off. Use it to check whether a fix is behind a problem you're seeing.</p>
+<p><code>neutron launch &lt;app&gt; --without &lt;fix&gt;</code> launches with one of Neutron's shipped fixes turned off, for that launch only. Close every app in the prefix first: some fixes are read only when the prefix starts. <code>neutron gates</code> lists the fixes you can turn off. Use it to check whether a fix is behind a problem you're seeing.</p>
 <p><strong>Risk:</strong> with the fix off, the app can misbehave in exactly the way that fix exists to prevent.</p>
 <h2>Launch on a different runtime</h2>
 <p><code>neutron launch &lt;app&gt; --allow-restamp</code> launches even when the installed runtime isn't the one the prefix was set up with.</p>

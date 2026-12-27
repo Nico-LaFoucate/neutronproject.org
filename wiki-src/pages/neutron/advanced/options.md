@@ -8,7 +8,7 @@ These are for testing and troubleshooting. The normal guides never need them, an
 
 ## Turn one fix off
 
-`neutron launch <app> --without <fix>` launches with one of Neutron's shipped fixes turned off, for that launch only. `neutron gates` lists the fixes you can turn off. Use it to check whether a fix is behind a problem you're seeing.
+`neutron launch <app> --without <fix>` launches with one of Neutron's shipped fixes turned off, for that launch only. Close every app in the prefix first: some fixes are read only when the prefix starts. `neutron gates` lists the fixes you can turn off. Use it to check whether a fix is behind a problem you're seeing.
 
 **Risk:** with the fix off, the app can misbehave in exactly the way that fix exists to prevent.
 

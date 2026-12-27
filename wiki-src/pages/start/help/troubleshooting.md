@@ -8,6 +8,8 @@ sub: First steps when something goes wrong.
 
 Run `neutron doctor --prefix <prefix>`. It checks the things that can stop an app from launching or running, and says what to do about each. Collider shows the same checks for the prefix you're using. Before an app's first launch, a line may say it's pending until that first launch; that's normal.
 
+If your terminal says `neutron: command not found`, log out and back in. If it still does, run it as `~/.local/bin/neutron`, or add `~/.local/bin` to your PATH.
+
 ## An app refuses to launch
 
 - **"No Wayland or X11 session detected":** start the app from your desktop (Collider or the application menu), not over SSH or from a script.
@@ -20,7 +22,7 @@ Some license servers block VPN addresses. Activate the plugin with your VPN off,
 
 ## An extension panel is blank
 
-If a panel that worked goes blank after the extension updates itself, run `neutron prefix provision <prefix>`, then restart the app. For other blank panels, see [Plugins and extensions](/wiki/neutron/features/plugins/).
+Run `neutron doctor --prefix <prefix>`: it says when an extension's files are missing or changed. If it names your panel's extension, install the extension again from its vendor and restart the app. If it doesn't, [report it](/wiki/start/help/report-a-problem/) with the panel's name.
 
 ## Still stuck
 

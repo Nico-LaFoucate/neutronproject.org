@@ -17,3 +17,5 @@ Neutron runs Adobe After Effects on Linux: After Effects 2027, 2026 and 2025, in
 ## Get it running
 
 [Install Collider](/wiki/start/basics/install-collider/), install After Effects from its Mud Hut tab, then see [Running your first app](/wiki/start/basics/first-app/). Current problems across the apps are listed under [Known issues](/wiki/start/help/known-issues/).
+
+Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For After Effects 2026, use a terminal: `mudhut install aftereffects --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.

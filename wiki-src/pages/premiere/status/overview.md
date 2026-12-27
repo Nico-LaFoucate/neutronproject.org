@@ -14,8 +14,10 @@ Neutron runs Adobe Premiere Pro on Linux: Premiere Pro 2027, 2026 and 2025, inst
 - **Dynamic Link** with After Effects, in both directions.
 - **Panels**: Captioneer and other third-party panels are in daily use.
 - **VST3 audio plugins**: tested with FabFilter Pro-Q 4 and plugdata. Load a new one with Premiere's Audio Plug-in Manager: see [Installing plugins](/wiki/start/basics/plugins/).
-- **GPUs**: NVIDIA, AMD and Intel. On AMD, Premiere Pro 2026 uses the GPU through AMD's ROCm OpenCL. On Intel, it runs very well on Iris Xe graphics with Intel's OpenCL runtime.
+- **GPUs**: NVIDIA, AMD and Intel. On AMD, Premiere Pro 2026 uses the GPU through AMD's ROCm OpenCL or Mesa's OpenCL. On Intel, it runs very well on Iris Xe graphics with Intel's OpenCL runtime.
 
 ## Get it running
 
 [Install Collider](/wiki/start/basics/install-collider/), install Premiere Pro from its Mud Hut tab, then see [Running your first app](/wiki/start/basics/first-app/). Current problems, such as a 2026 thumbnail that can show "Media pending" after a project is reopened, are listed under [Known issues](/wiki/start/help/known-issues/).
+
+Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For Premiere Pro 2026, use a terminal: `mudhut install premiere --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.

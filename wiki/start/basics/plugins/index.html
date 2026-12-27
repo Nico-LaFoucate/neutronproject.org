@@ -90,7 +90,7 @@
 <li>Restart the Adobe app to load what you added.</li>
 </ol>
 <p><strong>Scripts</strong> (<code>.jsx</code>, <code>.jsxbin</code>): Collider asks which app the script is for.</p>
-<p><strong>A vendor's installer</strong> (<code>.exe</code>, <code>.msi</code>): close the Adobe apps first. The installer opens its own window; click through it as you would on Windows. Collider waits until the installer and anything it opens afterward (a readme, for example) have closed.</p>
+<p><strong>A vendor's installer</strong> (<code>.exe</code>, <code>.msi</code>): close the Adobe apps first. The installer opens its own window; click through it as you would on Windows. Collider waits until the installer has finished. A program it starts at the end can stay open.</p>
 <p>The page also lists what the prefix already holds, and has an <strong>Open folder</strong> button for each plugin folder, so you can add a plugin by hand.</p>
 <h2>From a terminal</h2>
 <div class="codebox">neutron plugins install &lt;file or folder&gt;...
@@ -102,10 +102,10 @@ neutron plugins folder</div>
 <p>All inside the prefix:</p>
 <ul>
 <li><strong><code>.aex</code> or <code>.prm</code> files, or a folder of them:</strong> <code>Program Files\Adobe\Common\Plug-ins\7.0\MediaCore</code>, shared by After Effects, Premiere Pro and Media Encoder.</li>
-<li><strong>Photoshop plugin files</strong> (<code>.8bf</code> and the other <code>.8b*</code> types), or a folder holding one with the files it needs: Photoshop's <code>Plug-ins</code> folder.</li>
+<li><strong>Photoshop plugin files</strong> (<code>.8bf</code> and the other <code>.8b*</code> types), or a folder holding a <code>.8bf</code> or <code>.8li</code> with the files it needs: Photoshop's <code>Plug-ins</code> folder.</li>
 <li><strong><code>.aip</code> files:</strong> Illustrator's <code>Plug-ins</code> folder.</li>
 <li><strong>An extension package (<code>.zxp</code>):</strong> <code>Program Files (x86)\Common Files\Adobe\CEP\extensions</code>, in a folder named after the extension.</li>
-<li><strong>A UXP plugin (<code>.ccx</code>):</strong> <code>Program Files\Common Files\Adobe\UXP\Plugins\External</code>, in a folder named after the plugin and its version.</li>
+<li><strong>A UXP plugin (<code>.ccx</code>):</strong> <code>users\&lt;your user name&gt;\AppData\Roaming\Adobe\UXP\Plugins\External</code>, in a folder named after the plugin and its version. <code>neutron plugins folder</code> prints the exact path.</li>
 <li><strong>A script (<code>.jsx</code>, <code>.jsxbin</code>):</strong> the scripts folder of the app you choose (for After Effects, <code>ScriptUI Panels</code>).</li>
 <li><strong>A VST3 plugin (<code>.vst3</code> file or folder):</strong> <code>Program Files\Common Files\VST3</code>.</li>
 <li><strong>A vendor's installer (<code>.exe</code>, <code>.msi</code>):</strong> wherever the installer puts it.</li>
@@ -123,7 +123,7 @@ neutron plugins folder</div>
 <h2>UXP plugins (.ccx)</h2>
 <p>Photoshop's newer plugins come as <code>.ccx</code> files. Neutron unpacks one into the folder Photoshop loads UXP plugins from, and replaces any other version of the same plugin. Restart Photoshop: the plugin is in the <strong>Plugins</strong> menu. This needs runtime 11.10-155 or newer.</p>
 <p>Tested with an open-source plugin (Auto-Photoshop-StableDiffusion): it installed, appeared under <strong>Plugins</strong>, and its panel opened.</p>
-<p>If the Creative Cloud app ever installed UXP plugins into the prefix, it left a plugin list behind, and Photoshop then loads only the plugins on that list. Neutron says so when it installs a <code>.ccx</code> into such a prefix.</p>
+<p>This also works in a prefix where the Creative Cloud app installed UXP plugins. Only if Adobe left a plugin list for your own user in the prefix does the app load just the plugins on that list. Neutron says so when it installs a <code>.ccx</code> there.</p>
 <h2>Extension packages (.zxp)</h2>
 <p>Neutron checks a package's signature before it installs it. A damaged package is refused, and the extension that was already installed stays as it was.</p>
 <p>A package that isn't signed at all is installed with a note: the Adobe apps list it under <strong>Window > Extensions</strong> but refuse to load it unless PlayerDebugMode is on, and its developer's instructions say how to turn that on. Tested in Premiere Pro with Adobe's own sample panel (PProPanel): it opened only after PlayerDebugMode was turned on.</p>

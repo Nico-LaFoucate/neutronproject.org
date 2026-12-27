@@ -5,7 +5,7 @@ sub: Other Windows programs beside the Adobe apps, in the same prefix.
 description: Install other Windows programs, such as DaVinci Resolve, VEGAS Pro, Avid Pro Tools and AutoCAD, into your Adobe prefix on Linux with Neutron.
 ---
 
-Neutron installs other Windows programs into your Adobe prefix, the way programs share one Windows install. Each program gets its own entry in your app menu. This needs Neutron 1.0.0-beta.44 or newer, and the fixes for these programs are in runtime 11.10-238. In Collider, use **Install a program…** under All apps > Programs (see [Per-app widgets](/wiki/collider/features/app-widgets/)).
+Neutron installs other Windows programs into your Adobe prefix, the way programs share one Windows install. Without Adobe apps, make an empty prefix first: click **Set up a prefix for other programs** in Collider, or run `neutron prefix create`. Each program gets its own entry in your app menu. This needs Neutron 1.0.0-beta.44 or newer, and the fixes for these programs are in runtime 11.10-238. In Collider, use **Install a program…** under All apps > Programs (see [Per-app widgets](/wiki/collider/features/app-widgets/)).
 
 ## Install a program
 
@@ -26,11 +26,11 @@ Neutron installs other Windows programs into your Adobe prefix, the way programs
 
 - `--quiet` runs it without its window where the program's installer recorded a quiet command.
 - A program whose uninstaller is missing or fails: `--forget` removes only its menu entry and leaves its files.
-- Adobe apps are removed with `mudhut remove <app>` (see [Mud Hut](/wiki/mudhut/features/placeholder/)).
+- Adobe apps are removed with `mudhut remove <app> --prefix <your Adobe prefix>` (see [Mud Hut](/wiki/mudhut/features/placeholder/)).
 
 ## Microsoft .NET Framework 4.8
 
-`neutron programs dotnet` adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. `neutron programs install` says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.
+`neutron programs dotnet` adds Microsoft .NET Framework 4.8 to the prefix. Windows has it built in; a prefix gets it only when you ask, because it downloads about 120 MB from Microsoft and takes a few minutes. Close every app and program in the prefix first. `neutron programs install` says when a program needs it, and so does Collider. VEGAS Pro 2027 needs it. It includes the Windows Runtime parts of Windows 10's .NET, which Affinity needs when its Canva sign-in comes back from the browser.
 
 ## Tested programs
 

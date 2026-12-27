@@ -12,11 +12,11 @@ Mud Hut installs Adobe apps three ways. None of them needs an Adobe sign-in to i
 
 ## Bridge and InCopy
 
-Adobe Bridge 2027 and Adobe InCopy 2027 can be installed with `mudhut install bridge` and `mudhut install incopy`. Both are on Neutron's tested list: Bridge 17.0.0.92 and InCopy 22.0.0.104. Bridge is Adobe's file browser and brings Camera Raw with it; InCopy is InDesign's companion for editors. They need Mud Hut 0.3.13 or later (`neutron update` installs it).
+Install Adobe Bridge 2027 and Adobe InCopy 2027 from Collider's Mud Hut tab, or in a terminal with `mudhut install bridge --method download --prefix <your Adobe prefix>` and `mudhut install incopy --method download --prefix <your Adobe prefix>`. Both are on Neutron's tested list: Bridge 17.0.0.92 and InCopy 22.0.0.104. Bridge is Adobe's file browser and brings Camera Raw with it; InCopy is InDesign's companion for editors. They need Mud Hut 0.3.13 or later (`neutron update` installs it).
 
 ## Remove an app
 
-`mudhut remove <app>` removes one Adobe app from a prefix the way Creative Cloud's Remove does: Adobe's own uninstaller runs, and your settings, presets and plug-ins stay. For example `mudhut remove mediaencoder --prefix <your Adobe prefix>`. With two versions of an app installed, say which one with `--version` (its year, like `2026`). `--dry-run` shows what would be removed and changes nothing. Close your Adobe apps first. An app copied over from Windows (not installed by Adobe's installer) can't be removed this way and is left in place. This needs Mud Hut 0.3.14 (`neutron update` installs it); with Neutron 1.0.0-beta.50 the app's menu entry goes too.
+`mudhut remove <app> --prefix <your Adobe prefix>` removes one Adobe app from a prefix the way Creative Cloud's Remove does: Adobe's own uninstaller runs, and your settings, presets and plug-ins stay. For example `mudhut remove mediaencoder --prefix <your Adobe prefix>`. With two versions of an app installed, say which one with `--version` (its year, like `2026`). `--dry-run` shows what would be removed and changes nothing. Close your Adobe apps first. An app copied over from Windows (not installed by Adobe's installer) can't be removed this way and is left in place. This needs Mud Hut 0.3.14 (`neutron update` installs it); with Neutron 1.0.0-beta.50 the app's menu entry goes too.
 
 ## Apps in your desktop's language
 
