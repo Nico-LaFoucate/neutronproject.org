@@ -113,8 +113,8 @@
 <p>Neutron is developed on CachyOS with KDE Plasma (Wayland). Users also run it on Fedora, Ubuntu, Bazzite, Nobara and Arch, under GNOME and Hyprland, on NVIDIA, AMD and Intel GPUs. Setup without a terminal is tested on Fedora 44, Ubuntu 26.04, Linux Mint 22.3 and Pop!_OS 24.04.</p>
 <h2>How it's built</h2>
 <ul>
-<li><strong>Fixes go into the engine.</strong> When an Adobe app misbehaves, the fix goes into Neutron's own Wine, which carries more than 260 patches written for these apps. Each one is documented with the test that proved it. Because the fix lives in Wine, Adobe's next update doesn't undo it.</li>
-<li><strong>Adobe's files are left alone.</strong> Neutron never modifies Adobe's program files. It changes a few of the apps' own settings, such as display, pen input and Acrobat's Protected Mode, which it turns off.</li>
+<li><strong>Fixes go into the engine.</strong> When an app misbehaves, the fix goes into Neutron's own Wine, which carries more than 260 patches written for these apps. Each one is documented with the test that proved it. Because the fix lives in Wine, the app's next update doesn't undo it.</li>
+<li><strong>Your apps' files are left alone.</strong> Neutron never modifies an app's program files. It changes a few of the apps' own settings, such as display, pen input and Acrobat's Protected Mode, which it turns off.</li>
 <li><strong>Open source and free.</strong> Neutron and its Wine runtime are LGPL-2.1; Collider and Mud Hut are Apache-2.0.</li>
 </ul>
 <h2>How fast it moves</h2>

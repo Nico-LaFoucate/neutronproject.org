@@ -62,6 +62,6 @@ Yes. Neutron is free and open source: Neutron and its Wine runtime are LGPL-2.1,
 
 I build Neutron with Claude, Anthropic's AI coding assistant, and the commits it helped write say so. I decide what gets fixed and how it gets fixed, and nothing ships until it's been tested on the real Adobe apps: each Wine patch is documented with the test that proved it, and I use Neutron for paid client work every day. All of it is open source, so anyone can read the code and the tests.
 
-### Does Neutron modify Adobe's software?
+### Does Neutron modify the apps?
 
-Neutron never modifies Adobe's program files. It changes a few of the apps' own settings, such as display, pen input and Acrobat's Protected Mode, which it turns off.
+Neutron never modifies an app's program files. It changes a few of the apps' own settings, such as display, pen input and Acrobat's Protected Mode, which it turns off.

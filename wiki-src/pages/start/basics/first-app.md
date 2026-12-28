@@ -12,7 +12,7 @@ The app opens to its normal Adobe home screen and asks you to **sign in with you
 
 You sign in inside the Adobe app, the same as on Windows. Neutron never touches your Adobe account or login. Sign-in happens in an embedded browser window, so give it a moment to load.
 
-<div class="callout"><p class="k">You bring the license</p><p>Neutron distributes no Adobe software and circumvents nothing. You run the genuine app, signed into your own valid subscription. Neutron never modifies Adobe's program files. It changes a few of the apps' own settings, such as the display setting <code>DS.DisableDirectXDisplay</code> in <code>Debug Database.txt</code>, the pen setting <code>UseSystemStylus</code> in Photoshop's <code>PSUserConfig.txt</code>, and Acrobat's Protected Mode, which it turns off.</p></div>
+<div class="callout"><p class="k">You bring the license</p><p>Neutron distributes no Adobe software and circumvents nothing. You run the genuine app, signed into your own valid subscription. Neutron never modifies an app's program files. It changes a few of the apps' own settings, such as the display setting <code>DS.DisableDirectXDisplay</code> in <code>Debug Database.txt</code>, the pen setting <code>UseSystemStylus</code> in Photoshop's <code>PSUserConfig.txt</code>, and Acrobat's Protected Mode, which it turns off.</p></div>
 
 ## What “working” looks like
 
