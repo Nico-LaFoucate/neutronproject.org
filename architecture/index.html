@@ -102,172 +102,96 @@
     <p class="sec-note">Adobe's apps aren't broken: they run fine on Windows. Wherever they misbehave under Wine, the gap is on Wine's side, and that's where Neutron patches. One rule holds the project together: the launcher never touches compatibility.</p>
 
 <figure class="arch">
-<svg class="arch-wide" viewBox="0 0 1000 870" role="img" aria-labelledby="archtitle archdesc">
-  <title id="archtitle">Neutron architecture</title>
-  <desc id="archdesc">Three entry points — the Collider GUI launcher, the Mud Hut installer, or a terminal — all call the Neutron command line interface. A contract boundary separates them from the engine: nothing above the line owns compatibility logic. Below it, Neutron owns prefixes, environment, registry and Wine binary selection. Neutron drives the runtime, in which Neutron-Wine hosts the Adobe application alongside DXVK, vkd3d-proton, a DirectComposition bridge and an nvcuda wrapper. The runtime sits on Vulkan, the GPU, and the Linux kernel.</desc>
-
-  <!-- ============================================================
-       TIER 1 — COCKPIT
-       ============================================================ -->
-  <text class="zone mid" x="500" y="46">COCKPIT</text>
-  <text class="zonesub mid" x="500" y="66">entry points</text>
-  <line class="rule" x1="60" y1="84" x2="940" y2="84"/>
-
-  <rect class="box" x="60" y="110" width="270" height="76"/>
-  <text class="nm mid" x="195" y="146">Collider</text>
-  <text class="sub mid" x="195" y="168">GUI launcher · Apache 2.0</text>
-
-  <rect class="box" x="365" y="110" width="270" height="76"/>
-  <text class="nm mid" x="500" y="146">Mud Hut</text>
-  <text class="sub mid" x="500" y="168">CLI installer</text>
-
-  <rect class="box box-ghost" x="670" y="110" width="270" height="76"/>
-  <text class="nm nm-ghost mid" x="805" y="146">your terminal</text>
-  <text class="sub mid" x="805" y="168">neutron, invoked directly</text>
-
-  <!-- feeds: down, along a single bus, into one spine -->
-  <path class="wire" d="M195,186 V214"/>
-  <path class="wire" d="M500,186 V214"/>
-  <path class="wire" d="M805,186 V214"/>
-  <path class="wire" d="M195,214 H805"/>
-  <path class="wire" d="M500,214 V250"/>
-  <polygon class="head" points="500,260 493,246 507,246"/>
-
-  <!-- ============================================================
-       BOUNDARY — its own band, nothing else lives here
-       ============================================================ -->
-  <line class="bound" x1="60" y1="292" x2="372" y2="292"/>
-  <line class="bound" x1="628" y1="292" x2="940" y2="292"/>
-  <rect class="boundtag" x="388" y="278" width="224" height="28" rx="2"/>
-  <text class="boundtxt mid" x="500" y="297">CONTRACT · neutron CLI</text>
-  <text class="boundnote mid" x="500" y="326">nothing above owns compatibility logic</text>
-
-  <!-- ============================================================
-       TIER 2 — ENGINE
-       ============================================================ -->
-  <text class="zone zone-hot mid" x="500" y="352">ENGINE</text>
-  <text class="zonesub mid" x="500" y="372">Neutron · LGPL-2.1-or-later</text>
-  <line class="rule rule-hot" x1="60" y1="390" x2="940" y2="390"/>
-
-  <rect class="box box-hot" x="60" y="416" width="880" height="80"/>
-  <text class="nm nm-hot mid" x="500" y="452">neutron</text>
-  <text class="sub sub-hot mid" x="500" y="476">prefixes · environment · registry · Wine binary selection · per-app launch settings</text>
-
-  <path class="wire" d="M500,496 V532"/>
-  <polygon class="head" points="500,542 493,528 507,528"/>
-
-  <!-- ============================================================
-       TIER 3 — RUNTIME
-       ============================================================ -->
-  <rect class="shell" x="60" y="560" width="880" height="150"/>
-  <text class="shellname mid" x="500" y="596">Neutron-Wine</text>
-  
-  <line class="rule rule-inner" x1="84" y1="614" x2="916" y2="614"/>
-
-  <rect class="app" x="66" y="638" width="270" height="52" rx="2"/>
-  <text class="appnm mid" x="201" y="660">Adobe application</text>
-  <text class="appsub mid" x="201" y="678">the apps on the status board</text>
-
-  <rect class="chip" x="360" y="646" width="122" height="36" rx="2"/>
-  <text class="chiptxt" x="421" y="669">DXVK</text>
-
-  <rect class="chip" x="506" y="646" width="160" height="36" rx="2"/>
-  <text class="chiptxt" x="586" y="669">vkd3d-proton</text>
-
-  <rect class="chip" x="690" y="646" width="150" height="36" rx="2"/>
-  <text class="chiptxt" x="765" y="669">dcomp bridge</text>
-
-  <rect class="chip" x="864" y="646" width="70" height="36" rx="2"/>
-  <text class="chiptxt" x="899" y="669">nvcuda</text>
-
-  <path class="wire" d="M500,710 V746"/>
-  <polygon class="head" points="500,756 493,742 507,742"/>
-
-  <!-- ============================================================
-       TIER 4 — SUBSTRATE
-       ============================================================ -->
-  <line class="rule" x1="60" y1="774" x2="940" y2="774"/>
-  <text class="zone mid" x="500" y="806">SUBSTRATE</text>
-  <text class="base mid" x="500" y="836">Vulkan  ·  your GPU  ·  Linux kernel</text>
-  
-  
-  
-  
-  
-  
+  <ul class="doors">
+    <li><b>Collider</b>Desktop app</li>
+    <li><b>Mud Hut</b>Adobe installer</li>
+    <li><b>Your terminal</b>Typed commands</li>
+  </ul>
+  <div class="hub">
+<svg class="field wide" viewBox="0 0 1000 400" role="img" aria-label="All three lead to neutron, the engine, which starts your app">
+  <path class="fl f1" d="M179.7,0 C179.7,124 333.444,180 500,200"/>
+  <path class="fl f1" d="M153.7,0 C153.7,124 319.924,180 500,200"/>
+  <path class="fl f2" d="M192.7,0 C192.7,124 340.204,180 500,200"/>
+  <path class="fl f2" d="M140.7,0 C140.7,124 313.164,180 500,200"/>
+  <path id="fw0" class="fl" d="M166.7,0 C166.7,124 326.684,180 500,200"/>
+  <path class="fl f1" d="M487,0 C487,124 493.24,180 500,200"/>
+  <path class="fl f1" d="M513,0 C513,124 506.76,180 500,200"/>
+  <path class="fl f2" d="M474,0 C474,124 486.48,180 500,200"/>
+  <path class="fl f2" d="M526,0 C526,124 513.52,180 500,200"/>
+  <path id="fw1" class="fl" d="M500,0 C500,124 500,180 500,200"/>
+  <path class="fl f1" d="M820.3,0 C820.3,124 666.556,180 500,200"/>
+  <path class="fl f1" d="M846.3,0 C846.3,124 680.076,180 500,200"/>
+  <path class="fl f2" d="M807.3,0 C807.3,124 659.796,180 500,200"/>
+  <path class="fl f2" d="M859.3,0 C859.3,124 686.836,180 500,200"/>
+  <path id="fw2" class="fl" d="M833.3,0 C833.3,124 673.316,180 500,200"/>
+  <path class="fl f1" d="M500,200 C255.6,220 30,276 30,400"/>
+  <path class="fl f1" d="M500,200 C337.24,220 187,276 187,400"/>
+  <path class="fl f1" d="M500,200 C418.36,220 343,276 343,400"/>
+  <path class="fl" d="M500,200 C500,220 500,276 500,400"/>
+  <path class="fl f1" d="M500,200 C581.64,220 657,276 657,400"/>
+  <path class="fl f1" d="M500,200 C662.76,220 813,276 813,400"/>
+  <path class="fl f1" d="M500,200 C744.4,220 970,276 970,400"/>
+  <circle class="mover" r="6.3"><animateMotion dur="9s" begin="0s" repeatCount="indefinite"><mpath href="#fw0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="9s" begin="0s" repeatCount="indefinite"/></circle>
+  <circle class="mover" r="6.3"><animateMotion dur="11s" begin="-4s" repeatCount="indefinite"><mpath href="#fw1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="11s" begin="-4s" repeatCount="indefinite"/></circle>
+  <circle class="mover" r="6.3"><animateMotion dur="10s" begin="-7s" repeatCount="indefinite"><mpath href="#fw2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="10s" begin="-7s" repeatCount="indefinite"/></circle>
+  <circle class="gap" cx="500" cy="200" r="88.2" stroke-width="13.4"/>
+  <circle class="nucleus" cx="500" cy="200" r="84"/>
+  <text x="500" y="216.56" font-size="46">neutron</text>
 </svg>
-
-<svg class="arch-narrow" viewBox="0 0 420 1000" role="img" aria-labelledby="archtitle2 archdesc2">
-  <title id="archtitle2">Neutron architecture</title>
-  <desc id="archdesc2">Three entry points — the Collider GUI launcher, the Mud Hut installer, or a terminal — all call the Neutron command line interface. A contract boundary separates them from the engine: nothing above the line owns compatibility logic. Below it, Neutron owns prefixes, environment, registry and Wine binary selection, and drives the runtime, in which Neutron-Wine hosts the Adobe application alongside DXVK, vkd3d-proton, a DirectComposition bridge and an nvcuda wrapper. The runtime sits on Vulkan, the GPU, and the Linux kernel.</desc>
-
-  <!-- COCKPIT -->
-  <text class="zone mid" x="210" y="26">COCKPIT</text>
-  <text class="zonesub mid" x="210" y="44">entry points</text>
-  <line class="rule" x1="24" y1="60" x2="396" y2="60"/>
-
-  <rect class="box" x="24" y="80" width="372" height="58"/>
-  <text class="nm mid" x="210" y="108">Collider</text>
-  <text class="sub mid" x="210" y="127">GUI launcher · Apache 2.0</text>
-
-  <rect class="box" x="24" y="150" width="372" height="58"/>
-  <text class="nm mid" x="210" y="178">Mud Hut</text>
-  <text class="sub mid" x="210" y="197">CLI installer</text>
-
-  <rect class="box box-ghost" x="24" y="220" width="372" height="58"/>
-  <text class="nm nm-ghost mid" x="210" y="248">your terminal</text>
-  <text class="sub mid" x="210" y="267">neutron, invoked directly</text>
-
-  <path class="wire" d="M210,278 V308"/>
-  <polygon class="head" points="210,318 203,304 217,304"/>
-
-  <!-- BOUNDARY -->
-  <line class="bound" x1="24" y1="348" x2="102" y2="348"/>
-  <line class="bound" x1="318" y1="348" x2="396" y2="348"/>
-  <rect class="boundtag" x="110" y="334" width="200" height="28" rx="2"/>
-  <text class="boundtxt mid" x="210" y="353">CONTRACT · neutron CLI</text>
-  <text class="boundnote mid" x="210" y="382">nothing above owns compatibility logic</text>
-
-  <!-- ENGINE -->
-  <text class="zone zone-hot mid" x="210" y="424">ENGINE</text>
-  <text class="zonesub mid" x="210" y="442">Neutron · LGPL-2.1-or-later</text>
-  <line class="rule rule-hot" x1="24" y1="458" x2="396" y2="458"/>
-
-  <rect class="box box-hot" x="24" y="478" width="372" height="96"/>
-  <text class="nm nm-hot mid" x="210" y="510">neutron</text>
-  <text class="sub mid" x="210" y="532">prefixes · environment · registry</text>
-  <text class="sub mid" x="210" y="550">Wine binary selection · per-app launch settings</text>
-
-  <path class="wire" d="M210,574 V604"/>
-  <polygon class="head" points="210,614 203,600 217,600"/>
-
-  <!-- RUNTIME -->
-  <rect class="shell" x="24" y="632" width="372" height="238"/>
-  <text class="shellname mid" x="210" y="664">Neutron-Wine</text>
-  <line class="rule rule-inner" x1="44" y1="680" x2="376" y2="680"/>
-
-  <rect class="app" x="44" y="698" width="332" height="52" rx="2"/>
-  <text class="appnm mid" x="210" y="720">Adobe application</text>
-  <text class="appsub mid" x="210" y="738">the apps on the status board</text>
-
-  <rect class="chip" x="44" y="764" width="160" height="34" rx="2"/>
-  <text class="chiptxt" x="124" y="786">DXVK</text>
-  <rect class="chip" x="216" y="764" width="160" height="34" rx="2"/>
-  <text class="chiptxt" x="296" y="786">vkd3d-proton</text>
-  <rect class="chip" x="44" y="810" width="160" height="34" rx="2"/>
-  <text class="chiptxt" x="124" y="832">dcomp bridge</text>
-  <rect class="chip" x="216" y="810" width="160" height="34" rx="2"/>
-  <text class="chiptxt" x="296" y="832">nvcuda</text>
-
-  <path class="wire" d="M210,870 V900"/>
-  <polygon class="head" points="210,910 203,896 217,896"/>
-
-  <!-- SUBSTRATE -->
-  <line class="rule" x1="24" y1="930" x2="396" y2="930"/>
-  <text class="zone mid" x="210" y="958">SUBSTRATE</text>
-  <text class="base mid" x="210" y="984">Vulkan · your GPU · Linux kernel</text>
+<svg class="field narrow" viewBox="0 0 360 250" role="img" aria-label="All three lead to neutron, the engine, which starts your app">
+  <path class="fl f1" d="M67,0 C67,77.5 121.24,112.5 180,125"/>
+  <path class="fl f1" d="M53,0 C53,77.5 113.96,112.5 180,125"/>
+  <path class="fl f2" d="M74,0 C74,77.5 124.88,112.5 180,125"/>
+  <path class="fl f2" d="M46,0 C46,77.5 110.32,112.5 180,125"/>
+  <path id="fn0" class="fl" d="M60,0 C60,77.5 117.6,112.5 180,125"/>
+  <path class="fl f1" d="M173,0 C173,77.5 176.36,112.5 180,125"/>
+  <path class="fl f1" d="M187,0 C187,77.5 183.64,112.5 180,125"/>
+  <path class="fl f2" d="M166,0 C166,77.5 172.72,112.5 180,125"/>
+  <path class="fl f2" d="M194,0 C194,77.5 187.28,112.5 180,125"/>
+  <path id="fn1" class="fl" d="M180,0 C180,77.5 180,112.5 180,125"/>
+  <path class="fl f1" d="M293,0 C293,77.5 238.76,112.5 180,125"/>
+  <path class="fl f1" d="M307,0 C307,77.5 246.04,112.5 180,125"/>
+  <path class="fl f2" d="M286,0 C286,77.5 235.12,112.5 180,125"/>
+  <path class="fl f2" d="M314,0 C314,77.5 249.68,112.5 180,125"/>
+  <path id="fn2" class="fl" d="M300,0 C300,77.5 242.4,112.5 180,125"/>
+  <path class="fl f1" d="M180,125 C92.64,137.5 12,172.5 12,250"/>
+  <path class="fl f1" d="M180,125 C121.76,137.5 68,172.5 68,250"/>
+  <path class="fl f1" d="M180,125 C150.88,137.5 124,172.5 124,250"/>
+  <path class="fl" d="M180,125 C180,137.5 180,172.5 180,250"/>
+  <path class="fl f1" d="M180,125 C209.12,137.5 236,172.5 236,250"/>
+  <path class="fl f1" d="M180,125 C238.24,137.5 292,172.5 292,250"/>
+  <path class="fl f1" d="M180,125 C267.36,137.5 348,172.5 348,250"/>
+  <circle class="mover" r="3.45"><animateMotion dur="9s" begin="0s" repeatCount="indefinite"><mpath href="#fn0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="9s" begin="0s" repeatCount="indefinite"/></circle>
+  <circle class="mover" r="3.45"><animateMotion dur="11s" begin="-4s" repeatCount="indefinite"><mpath href="#fn1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="11s" begin="-4s" repeatCount="indefinite"/></circle>
+  <circle class="mover" r="3.45"><animateMotion dur="10s" begin="-7s" repeatCount="indefinite"><mpath href="#fn2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="10s" begin="-7s" repeatCount="indefinite"/></circle>
+  <circle class="gap" cx="180" cy="125" r="48.3" stroke-width="7.36"/>
+  <circle class="nucleus" cx="180" cy="125" r="46"/>
+  <text x="180" y="134" font-size="25">neutron</text>
 </svg>
-<figcaption>The dashed line is the whole design. Collider and Mud Hut can be replaced, rewritten, or removed without touching a single compatibility fix — and every fix Neutron gains reaches all three entry points at once. Calls travel down; status comes back as JSON.</figcaption>
+    <div class="hubnotes">
+      <p>Three ways in, one engine.</p>
+      <p>It gives each app the right Wine and the right settings.</p>
+    </div>
+  </div>
+  <div class="slab s-app">
+    <h3>Your app</h3>
+    <p>The same Windows version you'd run on a PC. Adobe's program files are never changed.</p>
+  </div>
+  <div class="slab s-fix">
+    <h3>The fixes live here</h3>
+    <p>Neutron-Wine is Neutron's own version of Wine, with more than 260 patches written for these apps. These four work alongside it.</p>
+    <dl>
+      <div><dt>DXVK</dt><dd>Runs Direct3D 11 graphics on Vulkan.</dd></div>
+      <div><dt>vkd3d-proton</dt><dd>Does the same for Direct3D 12.</dd></div>
+      <div><dt>DirectComposition</dt><dd>Puts together the layers inside an app's window.</dd></div>
+      <div><dt>nvcuda</dt><dd>Lets the apps use CUDA on NVIDIA cards.</dd></div>
+    </dl>
+  </div>
+  <div class="slab s-pc">
+    <h3>Your Linux computer</h3>
+    <p>Vulkan, your graphics card and the Linux kernel.</p>
+  </div>
+  <figcaption>Collider and Mud Hut can be rewritten or replaced without touching a single fix. Every fix works no matter which way you open your apps.</figcaption>
 </figure>
   </div>
 </section>
