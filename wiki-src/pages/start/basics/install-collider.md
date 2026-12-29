@@ -24,7 +24,7 @@ You'll want these in place first:
 - On Bazzite and other image-based systems, and on Arch without the multilib repository, setup can't install missing packages for you. It shows what to do instead. On image-based systems, restart afterward and click **Set up** again.
 - **Your own licensed Adobe apps.** You sign in inside each app, the same as on Windows.
 - **A display scale that's a Windows step** (100, 125, 150, 175, 200, 225, 250 or 300%). See [Choosing a display scale](/wiki/start/basics/display-scale/).
-- **Free disk space:** About 8 GB, plus your Adobe apps.
+- **Free disk space:** About 3 GB, plus your apps. Most Adobe apps take 2 to 8 GB each, and need extra room while they install.
 
 ## Step 1 — Install Neutron
 
