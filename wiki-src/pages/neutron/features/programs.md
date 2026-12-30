@@ -47,6 +47,6 @@ These were tested in our lab during the beta 2 work, the Avid apps also on our o
 - **Ableton Live 12**: works.
 - **vMix 29**: works, including recording (MP4, AVI and the FFMPEG page) and GT Title Designer.
 - **CapCut, Filmora and VSDC**: work.
-- **Topaz Photo**: installs and opens; we tested it up to sign-in.
+- **Topaz Photo**: works, including the local models. A user confirmed it; we tested it up to sign-in ourselves.
 
 Their known issues are under Windows programs on [Known issues](/wiki/start/help/known-issues/).

@@ -68,7 +68,7 @@ Neutron has three parts: the `neutron` command line with its Wine runtime (the e
 - **CapCut** (Works): On NVIDIA, it exports H.264 and H.265.
 - **Filmora** (Works): It keeps GPU acceleration on.
 - **VSDC** (Works): Tested in our lab.
-- **Topaz Photo** (Up to sign-in): Installs and opens; we tested it up to sign-in.
+- **Topaz Photo** (Works): Confirmed by a user, including the local models.
 
 ---
 
@@ -426,7 +426,7 @@ Yes. Neutron installs other Windows programs into the same prefix as your Adobe 
 
 ### Which Windows programs have been tested?
 
-These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Composer, FL Studio 2026, Ableton Live 12, Toon Boom Harmony 27.1 and Storyboard Pro 27.1, AutoCAD 2027, Affinity, Cavalry, vMix 29, CapCut, Filmora and VSDC. Topaz Photo installs and opens; we tested it up to sign-in. The [status board](https://neutronproject.org/#status) has a line on each, and their known issues are on [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
+These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Composer, FL Studio 2026, Ableton Live 12, Toon Boom Harmony 27.1 and Storyboard Pro 27.1, AutoCAD 2027, Affinity, Cavalry, vMix 29, CapCut, Filmora, VSDC and Topaz Photo (confirmed by a user). The [status board](https://neutronproject.org/#status) has a line on each, and their known issues are on [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
 
 ### Do I need Adobe apps or an Adobe subscription to run other Windows programs?
 
@@ -713,7 +713,7 @@ These were tested in our lab during the beta 2 work, the Avid apps also on our o
 - **Ableton Live 12**: works.
 - **vMix 29**: works, including recording (MP4, AVI and the FFMPEG page) and GT Title Designer.
 - **CapCut, Filmora and VSDC**: work.
-- **Topaz Photo**: installs and opens; we tested it up to sign-in.
+- **Topaz Photo**: works, including the local models. A user confirmed it; we tested it up to sign-in ourselves.
 
 Their known issues are under Windows programs on [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
 
@@ -1062,7 +1062,7 @@ First public releaseOctober 8, 2026
 StatusBeta 2, released December 3, 2026: runtime 11.10-238, Neutron 1.0.0-beta.44, Mud Hut 0.3.13 and Collider 0.1.20
 PriceFree. You need your own Adobe subscription.
 AppsPhotoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate, on Creative Cloud 2027, 2026 and 2025. Dynamic Link works both ways between Premiere Pro and After Effects. Audition and InDesign run on 2027 and 2026, Bridge and InCopy on 2027. Lightroom (the cloud app) runs too. Acrobat is experimental. Status board
-Windows programsTested in our lab during the beta 2 work: Avid Media Composer and Pro Tools, FL Studio 2026, VEGAS Pro 2027, Toon Boom Harmony and Storyboard Pro 27.1, AutoCAD 2027, DaVinci Resolve 21.2, Affinity, Cavalry, Ableton Live 12, vMix 29, CapCut, Filmora and VSDC. Topaz Photo was tested up to sign-in. Windows programs
+Windows programsTested in our lab during the beta 2 work: Avid Media Composer and Pro Tools, FL Studio 2026, VEGAS Pro 2027, Toon Boom Harmony and Storyboard Pro 27.1, AutoCAD 2027, DaVinci Resolve 21.2, Affinity, Cavalry, Ableton Live 12, vMix 29, CapCut, Filmora and VSDC. A user confirmed Topaz Photo. Windows programs
 Used for paid client workPremiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder
 The three partsNeutron, the engine, with its own Wine runtime and a command line. Collider, the desktop app that sets everything up and launches the apps. Mud Hut, the installer that gets the apps from Adobe and keeps them updated.
 How it's madeNeutron is built with assistance from AI tools. However, every change and fix is proposed, tested and signed off on by human hands.
