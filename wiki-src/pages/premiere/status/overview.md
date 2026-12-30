@@ -20,4 +20,4 @@ Neutron runs Adobe Premiere Pro on Linux: Premiere Pro 2027, 2026 and 2025, inst
 
 [Install Collider](/wiki/start/basics/install-collider/), install Premiere Pro from its Mud Hut tab, then see [Running your first app](/wiki/start/basics/first-app/). Current problems, such as a 2026 thumbnail that can show "Media pending" after a project is reopened, are listed under [Known issues](/wiki/start/help/known-issues/).
 
-Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For Premiere Pro 2026, use a terminal: `mudhut install premiere --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
+Collider's Mud Hut tab downloads Adobe's newest version, now 2027. For Premiere Pro 2026, use a terminal: `mudhut install premiere --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.

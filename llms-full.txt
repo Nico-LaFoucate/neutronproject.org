@@ -112,9 +112,9 @@ More on each: [Photoshop](https://neutronproject.org/wiki/photoshop/status/overv
 ## Installing and updating
 
 - **Straight from Adobe.** Mud Hut downloads an app from Adobe and installs it with Adobe's own installer. It can also install from an offline package or `.iso`, or copy an existing Windows install. You don't need the Creative Cloud app.
-- **Updates that keep your setup.** Collider checks for Adobe updates when it starts and once a day while it's open, and updates apps in place, so your preferences, presets, plugins and sign-in stay as they are. **Update all** installs every tested update in a prefix.
+- **Updates that keep your setup.** Collider checks for Adobe updates when it starts and once a day while it's open, and updates apps in place, so your preferences, presets, plugins and sign-in stay as they are. **Update all** installs every update in a prefix.
 - **A way back.** Before each update, the old version is kept and put back automatically if anything fails. You can roll back later, too.
-- **Tested builds first.** Neutron publishes a signed list of the Adobe builds it has tested, and new installs use the newest tested build. A newer build is labeled "Not yet tested by Neutron", and you can still choose it.
+- **Adobe's newest version.** Installs and updates give you the newest version Adobe offers. If a version turns out to be broken on Neutron, Mud Hut skips it and tells you why.
 
 ## Working the way you do on Windows
 
@@ -141,83 +141,6 @@ Neutron is developed on CachyOS with KDE Plasma (Wayland). Users also run it on 
 Since its first public release on October 8, 2026: 113 releases across Neutron, its Wine runtime, Collider and Mud Hut, and 25 reported issues closed (as of October 27).
 
 Neutron is free. If it helps your work, you can [support it](https://neutronproject.org/#support).
-
----
-
-## Tested Adobe builds
-
-https://neutronproject.org/wiki/start/basics/tested-builds/
-
-*Every Adobe build Neutron has tested, with its date. Generated from the signed list Mud Hut installs from.*
-
-When you install or update an app, Mud Hut uses the newest build on this list. A newer build from Adobe is labeled "Not yet tested by Neutron" and stays your choice. This page is generated from the same signed list Mud Hut reads ([verified.json](https://github.com/Nico-LaFoucate/Mud-Hut/blob/main/ledger/verified.json)), last updated December 3, 2026.
-
-## After Effects
-
-- **After Effects 2027:** 27.0.0.78, tested November 14, 2026
-- **After Effects 2026:** 26.5.0.89, tested October 25, 2026
-- **After Effects 2026:** 26.3.0.87, tested October 16, 2026
-
-## Animate
-
-- **Animate 2027:** 27.0.0.33, tested November 14, 2026
-- **Animate 2024:** 24.0.15.5, tested October 25, 2026
-- **Animate 2024:** 24.0.13.5, tested October 16, 2026
-
-## Audition
-
-- **Audition 2027:** 27.0.0.67, tested November 14, 2026
-- **Audition 2026:** 26.5.0.82, tested October 28, 2026
-
-## Bridge
-
-- **Bridge 2027:** 17.0.0.92, tested December 3, 2026
-
-## Illustrator
-
-- **Illustrator 2027:** 31.0.0.84, tested November 14, 2026
-- **Illustrator 2026:** 30.8.2.7, tested October 25, 2026
-- **Illustrator 2026:** 30.6.0.109, tested October 16, 2026
-
-## InCopy
-
-- **InCopy 2027:** 22.0.0.104, tested December 3, 2026
-
-## InDesign
-
-- **InDesign 2027:** 22.0.0.104, tested November 14, 2026
-- **InDesign 2026:** 21.6.0.057, tested October 28, 2026
-
-## Lightroom
-
-- **Lightroom:** 10.0.202610291525, tested November 14, 2026
-- **Lightroom:** 9.6.202609231659, tested October 16, 2026
-
-## Lightroom Classic
-
-- **Lightroom Classic:** 16.0.0 (build 202611041403), tested November 14, 2026
-- **Lightroom Classic:** 15.6.0 (build 202609251514), tested October 16, 2026
-- **Lightroom Classic:** 15.4.1 (build 202606201310), tested October 16, 2026
-
-## Media Encoder
-
-- **Media Encoder 2027:** 27.0.0.72, tested November 14, 2026
-- **Media Encoder 2026:** 26.5.2.2, tested October 25, 2026
-- **Media Encoder 2026:** 26.3.1.1, tested October 16, 2026
-
-## Photoshop
-
-- **Photoshop 2027:** 28.0.0.20, tested November 14, 2026
-- **Photoshop 2026:** 27.11.0.26, tested October 16, 2026
-- **Photoshop 2026:** 27.8.0.13, tested October 16, 2026
-
-## Premiere Pro
-
-- **Premiere Pro 2027:** 27.0.0.88, tested November 14, 2026
-- **Premiere Pro 2026:** 26.5.2.5, tested October 25, 2026
-- **Premiere Pro 2026:** 26.3.0.93, tested October 16, 2026
-
-Per-app status, including what works in each app, is on the [status board](https://neutronproject.org/#status).
 
 ---
 
@@ -304,7 +227,7 @@ What's planned but not built yet is listed under [Planned](https://neutronprojec
 
 **Neutron:** `neutron update` (or **Update Neutron** in Collider's Preferences) updates everything and moves your prefixes to the new runtime.
 
-**Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** updates every tested update in a prefix. Nothing updates on its own. Builds Neutron hasn't tested yet are marked "not yet tested" and need one more confirmation. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails; **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
+**Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** installs every update in a prefix. Nothing updates on its own. If a version turns out to be broken on Neutron, it's skipped and Collider tells you why. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails; **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
 
 **Uninstalling:** `neutron uninstall` (or **Uninstall…**) removes Neutron; it asks before deleting any prefix, and keeps them unless you say so. ntsync stays on.
 
@@ -1035,7 +958,7 @@ Neutron runs Adobe Photoshop on Linux: Photoshop 2027, 2026 and 2025, installed 
 
 [Install Collider](https://neutronproject.org/wiki/start/basics/install-collider/), install Photoshop from its Mud Hut tab, then see [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/). Current problems across the apps are listed under [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
 
-Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For Photoshop 2026, use a terminal: `mudhut install photoshop --method download --version 27 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
+Collider's Mud Hut tab downloads Adobe's newest version, now 2027. For Photoshop 2026, use a terminal: `mudhut install photoshop --method download --version 27 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
 
 ---
 
@@ -1093,7 +1016,7 @@ Neutron runs Adobe Premiere Pro on Linux: Premiere Pro 2027, 2026 and 2025, inst
 
 [Install Collider](https://neutronproject.org/wiki/start/basics/install-collider/), install Premiere Pro from its Mud Hut tab, then see [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/). Current problems, such as a 2026 thumbnail that can show "Media pending" after a project is reopened, are listed under [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
 
-Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For Premiere Pro 2026, use a terminal: `mudhut install premiere --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
+Collider's Mud Hut tab downloads Adobe's newest version, now 2027. For Premiere Pro 2026, use a terminal: `mudhut install premiere --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
 
 ---
 
@@ -1116,7 +1039,7 @@ Neutron runs Adobe After Effects on Linux: After Effects 2027, 2026 and 2025, in
 
 [Install Collider](https://neutronproject.org/wiki/start/basics/install-collider/), install After Effects from its Mud Hut tab, then see [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/). Current problems across the apps are listed under [Known issues](https://neutronproject.org/wiki/start/help/known-issues/).
 
-Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For After Effects 2026, use a terminal: `mudhut install aftereffects --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
+Collider's Mud Hut tab downloads Adobe's newest version, now 2027. For After Effects 2026, use a terminal: `mudhut install aftereffects --method download --version 26 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
 
 ---
 
@@ -1140,7 +1063,6 @@ PriceFree. You need your own Adobe subscription.
 AppsPhotoshop, Premiere Pro, After Effects, Illustrator, Lightroom Classic, Media Encoder and Animate, on Creative Cloud 2027, 2026 and 2025. Dynamic Link works both ways between Premiere Pro and After Effects. Audition and InDesign run on 2027 and 2026, Bridge and InCopy on 2027. Lightroom (the cloud app) runs too. Acrobat is experimental. Status board
 Windows programsTested in our lab during the beta 2 work: Avid Media Composer and Pro Tools, FL Studio 2026, VEGAS Pro 2027, Toon Boom Harmony and Storyboard Pro 27.1, AutoCAD 2027, DaVinci Resolve 21.2, Affinity, Cavalry, Ableton Live 12, vMix 29, CapCut, Filmora and VSDC. Topaz Photo was tested up to sign-in. Windows programs
 Used for paid client workPremiere Pro, Photoshop, Lightroom Classic, After Effects and Media Encoder
-Adobe builds testedEach one listed with the date it was tested: Tested Adobe builds
 The three partsNeutron, the engine, with its own Wine runtime and a command line. Collider, the desktop app that sets everything up and launches the apps. Mud Hut, the installer that gets the apps from Adobe and keeps them updated.
 How it's madeNeutron is built with assistance from AI tools. However, every change and fix is proposed, tested and signed off on by human hands.
 Under the hoodNeutron's own Wine (Wine 11.10 with Staging and ntsync) carrying more than 260 patches written for these apps, plus DXVK and vkd3d-proton. Every patch is public and documented with the test that proved it.

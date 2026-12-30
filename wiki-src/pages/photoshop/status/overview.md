@@ -20,4 +20,4 @@ Neutron runs Adobe Photoshop on Linux: Photoshop 2027, 2026 and 2025, installed 
 
 [Install Collider](/wiki/start/basics/install-collider/), install Photoshop from its Mud Hut tab, then see [Running your first app](/wiki/start/basics/first-app/). Current problems across the apps are listed under [Known issues](/wiki/start/help/known-issues/).
 
-Collider's Mud Hut tab downloads the newest version Neutron has tested, now 2027. For Photoshop 2026, use a terminal: `mudhut install photoshop --method download --version 27 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
+Collider's Mud Hut tab downloads Adobe's newest version, now 2027. For Photoshop 2026, use a terminal: `mudhut install photoshop --method download --version 27 --prefix <your Adobe prefix>`. The 2025 version can be copied from an existing Windows install.
