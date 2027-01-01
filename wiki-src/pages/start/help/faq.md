@@ -16,7 +16,7 @@ Yes. Neutron installs other Windows programs into the same prefix as your Adobe 
 
 ### Which Windows programs have been tested?
 
-These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Composer, FL Studio 2026, Ableton Live 12, Toon Boom Harmony 27.1 and Storyboard Pro 27.1, AutoCAD 2027, Affinity, Cavalry, vMix 29, CapCut, Filmora and VSDC. Topaz Photo installs and opens; we tested it up to sign-in. The [status board](/#status) has a line on each, and their known issues are on [Known issues](/wiki/start/help/known-issues/).
+These work: DaVinci Resolve 21.2, VEGAS Pro 2027, Avid Pro Tools and Media Composer, FL Studio 2026, Ableton Live 12, Toon Boom Harmony 27.1 and Storyboard Pro 27.1, AutoCAD 2027, Affinity, Cavalry, vMix 29, CapCut, Filmora, VSDC and Topaz Photo (confirmed by a user). The [status board](/#status) has a line on each, and their known issues are on [Known issues](/wiki/start/help/known-issues/).
 
 ### Do I need Adobe apps or an Adobe subscription to run other Windows programs?
 

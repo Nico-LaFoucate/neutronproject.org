@@ -21,9 +21,9 @@ More on each: [Photoshop](/wiki/photoshop/status/overview/), [Premiere Pro](/wik
 ## Installing and updating
 
 - **Straight from Adobe.** Mud Hut downloads an app from Adobe and installs it with Adobe's own installer. It can also install from an offline package or `.iso`, or copy an existing Windows install. You don't need the Creative Cloud app.
-- **Updates that keep your setup.** Collider checks for Adobe updates when it starts and once a day while it's open, and updates apps in place, so your preferences, presets, plugins and sign-in stay as they are. **Update all** installs every tested update in a prefix.
-- **A way back.** Before each update, the old version is kept and put back automatically if anything fails. You can roll back later, too.
-- **Tested builds first.** Neutron publishes a signed list of the Adobe builds it has tested, and new installs use the newest tested build. A newer build is labeled "Not yet tested by Neutron", and you can still choose it.
+- **Updates that keep your setup.** Collider checks for Adobe updates when it starts and once a day while it's open, and updates apps in place, so your preferences, presets, plugins and sign-in stay as they are. **Update all** installs every update in a prefix.
+- **A way back.** Before each update, the old version is kept and put back automatically if anything fails. If the new version causes trouble later, choose **Go back to …** in the app's menu in Collider.
+- **Adobe's newest version.** Installs and updates give you the newest version Adobe offers. If a version turns out to be broken on Neutron, Mud Hut skips it and tells you why.
 
 ## Working the way you do on Windows
 
