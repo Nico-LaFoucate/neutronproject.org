@@ -160,7 +160,7 @@ Beta — read this firstNeutron is in beta. It's developed on CachyOS with KDE P
 
 You'll want these in place first:
 
-- **A 64-bit Linux distribution with glibc 2.39 or newer**: Ubuntu 24.04 or later, Fedora 40 or later, current Arch, CachyOS or Manjaro, or openSUSE Tumbleweed.
+- **A 64-bit Linux distribution with glibc 2.39 or newer**: Ubuntu 24.04 or later, Linux Mint 22, Pop!_OS 24.04, Debian 13, Fedora 40 or later, current Arch, CachyOS or Manjaro, or openSUSE Tumbleweed.
 - **A Wayland session, or X11 (experimental).** Neutron is made for Wayland. X11 sessions, such as Linux Mint's default, run with experimental support: Neutron's fixes for Wayland are off there.
 - **KDE Plasma, GNOME or Hyprland.** Neutron is developed on KDE Plasma, and users also run it under GNOME and Hyprland. [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues) from other desktops.
 - **A Vulkan-capable GPU with current drivers.** NVIDIA, AMD or Intel. On NVIDIA, use the open driver. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU and Illustrator 2026 runs; Premiere needs an OpenCL driver: AMD's ROCm OpenCL or Mesa's (`opencl-mesa` on Arch, `mesa-libOpenCL` on Fedora, `mesa-opencl-icd` on Ubuntu). On cards ROCm doesn't support, such as RX 5000, Vega and Polaris, use Mesa's and don't install ROCm. `neutron doctor` checks for it. Hardware video encoding on AMD is new; on Fedora and openSUSE it needs the full Mesa from RPM Fusion or Packman. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics with Intel's OpenCL runtime and media driver installed (on Fedora: `intel-opencl intel-compute-runtime intel-media-driver`). [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
@@ -185,6 +185,10 @@ Then open the file you downloaded, `Collider-x86_64.AppImage`, from the Download
 Collider opens. Click **Set up**. If your system is missing packages Neutron needs, Collider shows what it will install and the exact command, with an **Install and continue** button. Your system asks for your password once, and setup carries on. If ntsync is off, the same step turns it on; it makes the apps much faster.
 
 Setup downloads neutron-wine and the Mud Hut installer from GitHub, Microsoft's Visual C++ runtimes and GDI+ from Microsoft, Microsoft's core fonts (their original installers, from a pinned mirror), and Adobe's Creative Cloud package from Adobe. When it's done, Collider is in your app menu and you can delete the file you downloaded.
+
+### Or with your package manager
+
+On Ubuntu, Linux Mint, Pop!_OS, Debian, Arch, CachyOS, EndeavourOS and Manjaro, you can [install Neutron with apt or pacman](https://neutronproject.org/wiki/start/basics/install-packages/). Collider then updates with your system.
 
 ### Or in a terminal
 
@@ -229,6 +233,8 @@ What's planned but not built yet is listed under [Planned](https://neutronprojec
 
 **Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** installs every update in a prefix. Nothing updates on its own. If a version turns out to be broken on Neutron, it's skipped and Collider tells you why. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails. If the new version causes trouble later, choose **Go back to …** in the app's menu; apps updated after it go back too, and you can update those again. **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
 
+**Installed with apt or pacman?** See [Install with your package manager](https://neutronproject.org/wiki/start/basics/install-packages/): updating and removing work a little differently there.
+
 **Uninstalling:** `neutron uninstall` (or **Uninstall…**) removes Neutron; it asks before deleting any prefix, and keeps them unless you say so. ntsync stays on.
 
 ## Where this stands
@@ -236,6 +242,89 @@ What's planned but not built yet is listed under [Planned](https://neutronprojec
 The apps furthest along are [Premiere Pro](https://neutronproject.org/wiki/premiere/), [Photoshop](https://neutronproject.org/wiki/photoshop/), and [Lightroom Classic](https://neutronproject.org/wiki/lightroom/) — all beta, all used for paid client work. After Effects and Media Encoder have been used for paid client work too, and Illustrator, Animate, Audition and InDesign run. For the honest, current status of each, see the [status board](https://neutronproject.org/#status) on the home page.
 
 Once Collider is installed and an app launches, head to [Running your first app](https://neutronproject.org/wiki/start/basics/first-app/).
+
+---
+
+## Install with your package manager
+
+https://neutronproject.org/wiki/start/basics/install-packages/
+
+*For Ubuntu, Linux Mint, Pop!_OS, Debian, and Arch and its relatives.*
+
+Pick your system, open a terminal and paste the commands one at a time. They ask for your password.
+
+On another system, or if you'd rather not use a terminal, [download Collider](https://neutronproject.org/download/) instead. You get the same Neutron either way.
+
+## Ubuntu, Linux Mint, Pop!_OS, Debian
+
+Works on Ubuntu 24.04 and newer, Linux Mint 22, Pop!_OS 24.04 and Debian 13.
+
+wget https://packages.neutronproject.org/apt/neutron-repository.deb
+
+sudo apt install ./neutron-repository.deb
+
+sudo apt update && sudo apt install neutron-collider
+
+## Arch, CachyOS, EndeavourOS, Manjaro
+
+curl -O https://packages.neutronproject.org/arch/neutron-keyring.pkg.tar.zst && sudo pacman -U neutron-keyring.pkg.tar.zst
+
+Paste this second command only once:
+
+printf '\n[neutron]\nSigLevel = Required\nServer = https://packages.neutronproject.org/arch/$arch\n' | sudo tee -a /etc/pacman.conf
+
+sudo pacman -Syu neutron-collider
+
+## Then
+
+Open **Neutron Collider** from your app menu and click **Set up**. It downloads the parts that run your apps into your home folder. After that, add your apps with Step 2 of [Installing Collider](https://neutronproject.org/wiki/start/basics/install-collider/).
+
+**Did you already use Neutron?** Run `/usr/bin/neutron setup` once and answer yes. Your apps and settings stay. The old copies of Neutron's own programs are moved aside, not deleted.
+
+## Updates
+
+Collider, Mud Hut and the `neutron` command now update with your system, like your other apps.
+
+Neutron's own version of Wine is separate, because it lives in your home folder. To update it, click **Update Neutron** in Collider's Preferences, or run `neutron update`.
+
+## Remove it
+
+Removing the package leaves your Adobe apps, your settings and Neutron's Wine in your home folder. To delete those too, run `neutron uninstall` first. It asks before it deletes your apps.
+
+**Ubuntu, Linux Mint, Pop!_OS, Debian:**
+
+sudo apt remove neutron-collider
+
+**Arch, CachyOS, EndeavourOS, Manjaro:**
+
+sudo pacman -Rns neutron-collider neutron-keyring
+
+Then open `/etc/pacman.conf` and delete the three lines that start with `[neutron]`.
+
+## If something goes wrong
+
+### "libc6:i386 but it is not installable"
+
+This is on Ubuntu, Linux Mint, Pop!_OS and Debian. Your system doesn't have 32-bit libraries turned on. Run the three commands above from the start; the second one turns them on.
+
+### "unable to satisfy dependency 'lib32-wayland' required by neutron-collider"
+
+This is on Arch and its relatives. Your system doesn't have 32-bit libraries turned on. Open the settings file:
+
+sudo nano /etc/pacman.conf
+
+Find these two lines and remove the `#` in front of both:
+
+#[multilib]
+#Include = /etc/pacman.d/mirrorlist
+
+Save the file and run the third command again.
+
+## The signing key
+
+The packages are signed. This is the key's fingerprint, if you want to check it:
+
+EF88 22D8 2DAE 988C E4E2 9418 AD60 F1E1 12C3 2CEF
 
 ---
 
@@ -406,7 +495,7 @@ https://neutronproject.org/wiki/start/basics/planned/
 *What’s planned but not built yet. No dates.*
 
 - Per-app GPU and color controls
-- Distro packages (AUR)
+- A package on the AUR
 
 ---
 

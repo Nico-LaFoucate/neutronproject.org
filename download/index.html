@@ -104,7 +104,7 @@ pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background
     <div>
       <h2>Will it run on your computer?</h2>
       <table class="tbl"><tbody>
-        <tr><th scope="row">Linux</th><td>64-bit Ubuntu 24.04 or later, Fedora 40 or later, openSUSE Tumbleweed, or current Arch, CachyOS or Manjaro.</td></tr>
+        <tr><th scope="row">Linux</th><td>64-bit Ubuntu 24.04 or later, Linux Mint 22, Pop!_OS 24.04, Debian 13, Fedora 40 or later, openSUSE Tumbleweed, or current Arch, CachyOS or Manjaro.</td></tr>
         <tr><th scope="row">Desktop</th><td>KDE Plasma, GNOME or Hyprland on Wayland. X11, which Linux Mint uses by default, is experimental.</td></tr>
         <tr><th scope="row">Graphics</th><td>NVIDIA, AMD or Intel, with current drivers. <a class="ln" href="/wiki/start/basics/install-collider/">Notes for your card</a></td></tr>
         <tr><th scope="row">Display scale</th><td>100, 125, 150, 175, 200, 225, 250 or 300%. <a class="ln" href="/wiki/start/basics/display-scale/">Choosing a display scale</a></td></tr>
@@ -113,7 +113,10 @@ pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background
       </tbody></table>
     </div>
     <div>
-      <h2>Prefer a terminal?</h2>
+      <h2>Install with apt or pacman</h2>
+      <p class="txt" style="margin:0 0 20px">On Ubuntu, Linux Mint, Pop!_OS, Debian, Arch, CachyOS, EndeavourOS and Manjaro, you can install Neutron with your package manager. Collider then updates with your system.</p>
+      <p style="margin:0 0 48px"><a class="btn btn-b" href="/wiki/start/basics/install-packages/">See the commands</a></p>
+      <h2>Any system, from a terminal</h2>
       <p class="txt" style="margin:0 0 16px">These two commands do the same setup and install Collider too. If you're missing any packages, it shows you the command and asks before installing them.</p>
       <pre>curl -LO https://github.com/Nico-LaFoucate/neutron/releases/latest/download/neutron
 python3 neutron setup</pre>

@@ -15,7 +15,7 @@ description: Install Neutron on Linux and get Adobe Photoshop, Premiere Pro and 
 
 You'll want these in place first:
 
-- **A 64-bit Linux distribution with glibc 2.39 or newer**: Ubuntu 24.04 or later, Fedora 40 or later, current Arch, CachyOS or Manjaro, or openSUSE Tumbleweed.
+- **A 64-bit Linux distribution with glibc 2.39 or newer**: Ubuntu 24.04 or later, Linux Mint 22, Pop!_OS 24.04, Debian 13, Fedora 40 or later, current Arch, CachyOS or Manjaro, or openSUSE Tumbleweed.
 - **A Wayland session, or X11 (experimental).** Neutron is made for Wayland. X11 sessions, such as Linux Mint's default, run with experimental support: Neutron's fixes for Wayland are off there.
 - **KDE Plasma, GNOME or Hyprland.** Neutron is developed on KDE Plasma, and users also run it under GNOME and Hyprland. [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues) from other desktops.
 - **A Vulkan-capable GPU with current drivers.** NVIDIA, AMD or Intel. On NVIDIA, use the open driver. On AMD, Photoshop 2026 and Premiere Pro 2026 use the GPU and Illustrator 2026 runs; Premiere needs an OpenCL driver: AMD's ROCm OpenCL or Mesa's (`opencl-mesa` on Arch, `mesa-libOpenCL` on Fedora, `mesa-opencl-icd` on Ubuntu). On cards ROCm doesn't support, such as RX 5000, Vega and Polaris, use Mesa's and don't install ROCm. `neutron doctor` checks for it. Hardware video encoding on AMD is new; on Fedora and openSUSE it needs the full Mesa from RPM Fusion or Packman. On Intel, Premiere Pro runs very well and Photoshop works on Iris Xe graphics with Intel's OpenCL runtime and media driver installed (on Fedora: `intel-opencl intel-compute-runtime intel-media-driver`). [Reports welcome](https://github.com/Nico-LaFoucate/Neutron/issues).
@@ -40,6 +40,10 @@ Then open the file you downloaded, `Collider-x86_64.AppImage`, from the Download
 Collider opens. Click **Set up**. If your system is missing packages Neutron needs, Collider shows what it will install and the exact command, with an **Install and continue** button. Your system asks for your password once, and setup carries on. If ntsync is off, the same step turns it on; it makes the apps much faster.
 
 Setup downloads neutron-wine and the Mud Hut installer from GitHub, Microsoft's Visual C++ runtimes and GDI+ from Microsoft, Microsoft's core fonts (their original installers, from a pinned mirror), and Adobe's Creative Cloud package from Adobe. When it's done, Collider is in your app menu and you can delete the file you downloaded.
+
+### Or with your package manager
+
+On Ubuntu, Linux Mint, Pop!_OS, Debian, Arch, CachyOS, EndeavourOS and Manjaro, you can [install Neutron with apt or pacman](/wiki/start/basics/install-packages/). Collider then updates with your system.
 
 ### Or in a terminal
 
@@ -83,6 +87,8 @@ What's planned but not built yet is listed under [Planned](/wiki/start/basics/pl
 **Neutron:** `neutron update` (or **Update Neutron** in Collider's Preferences) updates everything and moves your prefixes to the new runtime.
 
 **Your Adobe apps:** Collider checks for Adobe app updates when it starts and once a day while it's open. An app's card shows its update, and **Update all** installs every update in a prefix. Nothing updates on its own. If a version turns out to be broken on Neutron, it's skipped and Collider tells you why. Updates go through Adobe's own installer, so your preferences, presets, plugins and Adobe sign-in stay as they are. A backup is kept before each update and put back automatically if anything fails. If the new version causes trouble later, choose **Go back to …** in the app's menu; apps updated after it go back too, and you can update those again. **Preferences → Adobe app updates** turns the check or the backup off. A new yearly version installs beside the old one, with the option to remove the old one. Close the Adobe apps in a prefix before updating it.
+
+**Installed with apt or pacman?** See [Install with your package manager](/wiki/start/basics/install-packages/): updating and removing work a little differently there.
 
 **Uninstalling:** `neutron uninstall` (or **Uninstall…**) removes Neutron; it asks before deleting any prefix, and keeps them unless you say so. ntsync stays on.
 

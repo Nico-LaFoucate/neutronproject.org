@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install with your package manager — Neutron Wiki</title>
+<meta name="description" content="Install Neutron on Ubuntu, Linux Mint, Pop!_OS, Debian, Arch, CachyOS, EndeavourOS or Manjaro with apt or pacman, and keep it updated with your system.">
+<link rel="canonical" href="https://neutronproject.org/wiki/start/basics/install-packages/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Neutron">
+<meta property="og:title" content="Install with your package manager — Neutron Wiki">
+<meta property="og:description" content="Install Neutron on Ubuntu, Linux Mint, Pop!_OS, Debian, Arch, CachyOS, EndeavourOS or Manjaro with apt or pacman, and keep it updated with your system.">
+<meta property="og:url" content="https://neutronproject.org/wiki/start/basics/install-packages/">
+<meta property="og:image" content="https://neutronproject.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wiki","item":"https://neutronproject.org/wiki/"},{"@type":"ListItem","position":2,"name":"Getting Started","item":"https://neutronproject.org/wiki/start/"},{"@type":"ListItem","position":3,"name":"Basics","item":"https://neutronproject.org/wiki/start/basics/"},{"@type":"ListItem","position":4,"name":"Install with your package manager","item":"https://neutronproject.org/wiki/start/basics/install-packages/"}]},{"@type":"TechArticle","headline":"Install with your package manager","description":"Install Neutron on Ubuntu, Linux Mint, Pop!_OS, Debian, Arch, CachyOS, EndeavourOS or Manjaro with apt or pacman, and keep it updated with your system.","url":"https://neutronproject.org/wiki/start/basics/install-packages/","inLanguage":"en-US","isPartOf":{"@id":"https://neutronproject.org/#website"},"about":{"@id":"https://neutronproject.org/#software"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wiki/wiki.css">
+<noscript><style>.grp-body[hidden]{display:block}.search{display:none}</style></noscript>
+</head>
+<body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="nav-in">
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰ Menu</button>
+    <a href="/" class="mark">
+      <svg width="24" height="22" viewBox="0 0 26 22" aria-hidden="true">
+        <ellipse cx="7" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <ellipse cx="19" cy="11" rx="6" ry="9.5" fill="none" stroke="#E9EEF6" stroke-width="1.5"/>
+        <circle cx="13" cy="11" r="5.2" fill="#0A0E16"/><circle cx="13" cy="11" r="4" fill="#E9EEF6"/>
+        <circle cx="21.5" cy="4.5" r="1.8" fill="#FC3D21"/>
+      </svg>NEUTRON
+    </a>
+    <a class="lnk hide-sm" href="/download/">Download</a>
+    <a class="lnk hide-sm" href="/#status">Status</a>
+    <a class="lnk hide-sm" href="/architecture/">Architecture</a>
+    <a class="lnk" href="/wiki/" aria-current="page">Wiki</a>
+    <a class="lnk hide-sm" href="https://github.com/Nico-LaFoucate/Neutron">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="scrim" id="scrim"></div>
+  <aside id="sidebar">
+<div class="search"><svg width="13" height="13" viewBox="0 0 13 13"><circle cx="5.5" cy="5.5" r="4" fill="none" stroke="#8B97AD" stroke-width="1.3"/><line x1="8.5" y1="8.5" x2="12" y2="12" stroke="#8B97AD" stroke-width="1.3"/></svg><input id="q" placeholder="Search the wiki…" autocomplete="off" aria-label="Search the wiki"></div>
+<div class="tree" id="tree">
+<div class="grp toggle" role="button" tabindex="0" aria-expanded="true" data-group="Start here" data-active><span class="chev">▾</span>Start here</div>
+<div class="grp-body">
+<div class="snode active"><a href="/wiki/start/">Getting Started<span class="kind">Guide</span></a></div>
+<div class="cat active"><a href="/wiki/start/basics/">Basics</a></div>
+<div class="arts"><a href="/wiki/start/basics/what-is-neutron/"><span class="dot guide"></span>What is Neutron?</a><a href="/wiki/start/basics/what-neutron-does/"><span class="dot guide"></span>What Neutron does today</a><a href="/wiki/start/basics/install-collider/"><span class="dot guide"></span>Installing Collider</a><a class="active" aria-current="page" href="/wiki/start/basics/install-packages/"><span class="dot guide"></span>Install with your package manager</a><a href="/wiki/start/basics/display-scale/"><span class="dot guide"></span>Choosing a display scale</a><a href="/wiki/start/basics/first-app/"><span class="dot guide"></span>Running your first app</a><a href="/wiki/start/basics/plugins/"><span class="dot guide"></span>Installing plugins</a><a href="/wiki/start/basics/planned/"><span class="dot guide"></span>Planned</a></div>
+<div class="cat"><a href="/wiki/start/help/">Help</a></div>
+</div>
+<div class="grp toggle" role="button" tabindex="0" aria-expanded="true" data-group="The stack"><span class="chev">▾</span>The stack</div>
+<div class="grp-body">
+<div class="snode"><a href="/wiki/neutron/">Neutron<span class="kind">Engine</span></a></div>
+<div class="snode"><a href="/wiki/collider/">Collider<span class="kind">Launcher</span></a></div>
+<div class="snode"><a href="/wiki/mudhut/">Mud Hut<span class="kind">Installer</span></a></div>
+</div>
+<div class="grp toggle" role="button" tabindex="0" aria-expanded="false" data-group="Applications"><span class="chev">▸</span>Applications</div>
+<div class="grp-body" hidden>
+<div class="snode"><a href="/wiki/photoshop/">Photoshop<span class="kind">Application</span></a></div>
+<div class="snode"><a href="/wiki/lightroom/">Lightroom Classic<span class="kind">Application</span></a></div>
+<div class="snode"><a href="/wiki/premiere/">Premiere Pro<span class="kind">Application</span></a></div>
+<div class="snode"><a href="/wiki/aftereffects/">After Effects<span class="kind">Application</span></a></div>
+</div>
+<div class="grp toggle" role="button" tabindex="0" aria-expanded="true" data-group="About"><span class="chev">▾</span>About</div>
+<div class="grp-body">
+<div class="snode"><a href="/wiki/project/">The project<span class="kind">About</span></a></div>
+</div>
+</div>
+  </aside>
+  <main class="content" id="content">
+<nav class="crumb"><a href="/wiki/">Wiki</a> <span class="sep">/</span><a href="/wiki/start/">Getting Started</a> <span class="sep">/</span><a href="/wiki/start/basics/">Basics</a> <span class="sep">/</span><span>Install with your package manager</span></nav>
+<div><span class="badge b-guide">Guide</span></div>
+<h1 class="title">Install with your package manager</h1>
+<p class="subtitle">For Ubuntu, Linux Mint, Pop!_OS, Debian, and Arch and its relatives.</p>
+<p>Pick your system, open a terminal and paste the commands one at a time. They ask for your password.</p>
+<p>On another system, or if you'd rather not use a terminal, <a class="ln" href="/download/">download Collider</a> instead. You get the same Neutron either way.</p>
+<h2>Ubuntu, Linux Mint, Pop!_OS, Debian</h2>
+<p>Works on Ubuntu 24.04 and newer, Linux Mint 22, Pop!_OS 24.04 and Debian 13.</p>
+<div class="codebox long">wget https://packages.neutronproject.org/apt/neutron-repository.deb</div>
+<div class="codebox long">sudo apt install ./neutron-repository.deb</div>
+<div class="codebox long">sudo apt update &amp;&amp; sudo apt install neutron-collider</div>
+<h2>Arch, CachyOS, EndeavourOS, Manjaro</h2>
+<div class="codebox long">curl -O https://packages.neutronproject.org/arch/neutron-keyring.pkg.tar.zst &amp;&amp; sudo pacman -U neutron-keyring.pkg.tar.zst</div>
+<p>Paste this second command only once:</p>
+<div class="codebox long">printf '\n[neutron]\nSigLevel = Required\nServer = https://packages.neutronproject.org/arch/$arch\n' | sudo tee -a /etc/pacman.conf</div>
+<div class="codebox long">sudo pacman -Syu neutron-collider</div>
+<h2>Then</h2>
+<p>Open <strong>Neutron Collider</strong> from your app menu and click <strong>Set up</strong>. It downloads the parts that run your apps into your home folder. After that, add your apps with Step 2 of <a class="ln" href="/wiki/start/basics/install-collider/">Installing Collider</a>.</p>
+<p><strong>Did you already use Neutron?</strong> Run <code>/usr/bin/neutron setup</code> once and answer yes. Your apps and settings stay. The old copies of Neutron's own programs are moved aside, not deleted.</p>
+<h2>Updates</h2>
+<p>Collider, Mud Hut and the <code>neutron</code> command now update with your system, like your other apps.</p>
+<p>Neutron's own version of Wine is separate, because it lives in your home folder. To update it, click <strong>Update Neutron</strong> in Collider's Preferences, or run <code>neutron update</code>.</p>
+<h2>Remove it</h2>
+<p>Removing the package leaves your Adobe apps, your settings and Neutron's Wine in your home folder. To delete those too, run <code>neutron uninstall</code> first. It asks before it deletes your apps.</p>
+<p><strong>Ubuntu, Linux Mint, Pop!_OS, Debian:</strong></p>
+<div class="codebox long">sudo apt remove neutron-collider</div>
+<p><strong>Arch, CachyOS, EndeavourOS, Manjaro:</strong></p>
+<div class="codebox long">sudo pacman -Rns neutron-collider neutron-keyring</div>
+<p>Then open <code>/etc/pacman.conf</code> and delete the three lines that start with <code>[neutron]</code>.</p>
+<h2>If something goes wrong</h2>
+<h3>"libc6:i386 but it is not installable"</h3>
+<p>This is on Ubuntu, Linux Mint, Pop!_OS and Debian. Your system doesn't have 32-bit libraries turned on. Run the three commands above from the start; the second one turns them on.</p>
+<h3>"unable to satisfy dependency 'lib32-wayland' required by neutron-collider"</h3>
+<p>This is on Arch and its relatives. Your system doesn't have 32-bit libraries turned on. Open the settings file:</p>
+<div class="codebox long">sudo nano /etc/pacman.conf</div>
+<p>Find these two lines and remove the <code>#</code> in front of both:</p>
+<div class="codebox long">#[multilib]
+#Include = /etc/pacman.d/mirrorlist</div>
+<p>Save the file and run the third command again.</p>
+<h2>The signing key</h2>
+<p>The packages are signed. This is the key's fingerprint, if you want to check it:</p>
+<div class="codebox long">EF88 22D8 2DAE 988C E4E2 9418 AD60 F1E1 12C3 2CEF</div>
+  </main>
+</div>
+
+<footer><div class="foot">
+  <a href="/">Home</a>
+  <a href="https://github.com/Nico-LaFoucate/Neutron">Neutron</a>
+  <a href="https://github.com/Nico-LaFoucate/Collider">Collider</a>
+  <a href="https://github.com/Nico-LaFoucate/Mud-Hut">Mud Hut</a>
+  <a href="/#support">Support</a>
+  <span class="sp">Neutron and neutron-wine LGPL-2.1-or-later · Collider and Mud Hut Apache 2.0</span>
+</div>
+<p class="legal">Neutron is an independent project by Nico LaFoucate and Ficus Media Group. Adobe and its product names are trademarks of Adobe Inc. Neutron is not affiliated with or endorsed by Adobe.</p>
+<p class="legal">Wiki + site text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Logos and Neutron/Collider/Mud Hut branding: reserved. Site code (HTML/CSS/JS): <a href="https://opensource.org/license/mit">MIT</a>.</p>
+</footer>
+
+<script src="/wiki/wiki.js"></script>
+</body>
+</html>
