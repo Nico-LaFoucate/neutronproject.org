@@ -56,7 +56,7 @@ If your terminal says `neutron: command not found`, log out and back in. If it s
 
 ## Step 2 — Add your Adobe apps
 
-Open **Neutron Collider** from your menu and go to its **Mud Hut** tab. Pick whichever matches how you already have your apps:
+Open **Collider** from your menu and go to its **Mud Hut** tab. Pick whichever matches how you already have your apps:
 
 - **Copy from an existing Windows install** — point Mud Hut at a licensed Windows Adobe install (a dual-boot drive, a backup, or a mounted C: drive) and copy the app in.
 - **Install from an offline package** — use an offline Adobe installer package or an `.iso` disc image you already have.

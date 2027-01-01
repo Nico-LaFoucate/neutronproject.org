@@ -201,7 +201,7 @@ If your terminal says `neutron: command not found`, log out and back in. If it s
 
 ## Step 2 — Add your Adobe apps
 
-Open **Neutron Collider** from your menu and go to its **Mud Hut** tab. Pick whichever matches how you already have your apps:
+Open **Collider** from your menu and go to its **Mud Hut** tab. Pick whichever matches how you already have your apps:
 
 - **Copy from an existing Windows install** — point Mud Hut at a licensed Windows Adobe install (a dual-boot drive, a backup, or a mounted C: drive) and copy the app in.
 - **Install from an offline package** — use an offline Adobe installer package or an `.iso` disc image you already have.
@@ -277,7 +277,7 @@ sudo pacman -Syu neutron-collider
 
 ## Then
 
-Open **Neutron Collider** from your app menu and click **Set up**. It downloads the parts that run your apps into your home folder. After that, add your apps with Step 2 of [Installing Collider](https://neutronproject.org/wiki/start/basics/install-collider/).
+Open **Collider** from your app menu and click **Set up**. It downloads the parts that run your apps into your home folder. After that, add your apps with Step 2 of [Installing Collider](https://neutronproject.org/wiki/start/basics/install-collider/).
 
 **Did you already use Neutron?** Run `/usr/bin/neutron setup` once and answer yes. Your apps and settings stay. The old copies of Neutron's own programs are moved aside, not deleted.
 

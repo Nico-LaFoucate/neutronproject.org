@@ -31,7 +31,7 @@ Paste this second command only once:
 
 ## Then
 
-Open **Neutron Collider** from your app menu and click **Set up**. It downloads the parts that run your apps into your home folder. After that, add your apps with Step 2 of [Installing Collider](/wiki/start/basics/install-collider/).
+Open **Collider** from your app menu and click **Set up**. It downloads the parts that run your apps into your home folder. After that, add your apps with Step 2 of [Installing Collider](/wiki/start/basics/install-collider/).
 
 **Did you already use Neutron?** Run `/usr/bin/neutron setup` once and answer yes. Your apps and settings stay. The old copies of Neutron's own programs are moved aside, not deleted.
 
