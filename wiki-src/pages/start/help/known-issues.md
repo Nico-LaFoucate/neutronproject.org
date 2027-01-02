@@ -10,6 +10,7 @@ Only problems seen on current builds are listed here. Problems that have been fi
 
 - **At a display scale that isn't a Windows step, parts of the interface land slightly off.** In Premiere Pro, the marked in/out range on the timeline ruler drifts to the right of the selection. Set your desktop to 100, 125, 150, 175, 200, 225, 250 or 300% (see [Choosing a display scale](/wiki/start/basics/display-scale/)). This comes from inside the app, not from Neutron.
 - **With your panel at the top, a window or dialog that remembers its place can open one panel's height lower than you left it, once, the first time after the update.** Move it and it reopens where you leave it. KDE Plasma only.
+- **If you turn on an Adobe font that Photoshop or InCopy already includes, such as Myriad Pro, while the app is open, text can fail or the app can freeze.** Restart the app and it works.
 - **Color emoji are not drawn in program windows** (Cavalry, for one).
 - **On an X11 session, Neutron stays Experimental:** the window fixes in beta 2 are made for Wayland.
 
