@@ -19,10 +19,6 @@ Only problems seen on current builds are listed here. Problems that have been fi
 - **The home screen is sometimes blank.** Start from File → New or File → Open. This is a bug that also happens on Windows.
 - **File → New does nothing for about the first 15 seconds after launch.** Wait, or try again after a moment. This comes from inside the app, not from Neutron.
 
-## InCopy
-
-- **InCopy can, rarely, open without drawing its page and then freeze when you switch back to it.** Restarting InCopy fixes it.
-
 ## InDesign
 
 - **InDesign's Home screen sometimes opens as an empty gray area** and draws a little later.
@@ -35,7 +31,6 @@ Only problems seen on current builds are listed here. Problems that have been fi
 ## Photoshop
 
 - **The Camera Raw Filter window can open with its title bar above the top of the screen, so it can't be moved.** Camera Raw still works: OK and Cancel are at the bottom, and F switches it to full screen. To get the title bar back, [report it](/wiki/start/help/report-a-problem/) and we'll fix the saved window position for you.
-- **Photoshop can crash at the Type tool now and then** (Adobe Error Report). We saw it in 2 of about 100 lab runs and are still looking for the cause.
 - **A click on the main window while the Image Size dialog is open brings the main window to the front.** Windows keeps the dialog in front.
 - **Liquify's round brush outline can move less smoothly than on Windows.**
 
